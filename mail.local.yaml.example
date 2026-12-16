@@ -1,0 +1,14 @@
+# Copy this file to mail.local.yaml (already gitignored) and fill in your own
+# values. Nothing here is committed, read by any tool but jobfinder/mail.py,
+# or sent anywhere except imap.mail.yahoo.com.
+#
+# app_password is NOT your regular Yahoo password - Yahoo blocks IMAP logins
+# with the account password once 2FA is on. Generate one at:
+#   Yahoo Account Security -> "Generate app password" -> name it "jobfinder"
+#
+# Either fill in this file, or set these two as environment variables instead
+# (JOBFINDER_YAHOO_EMAIL / JOBFINDER_YAHOO_APP_PASSWORD) - the environment
+# variables win if both are set.
+
+email: your-address@yahoo.com
+app_password: paste-the-16-character-app-password-here

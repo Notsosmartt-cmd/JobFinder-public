@@ -1,0 +1,42 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Your own files. Each starts from a committed *.example.* file (python -m jobfinder init).
+settings.local.yaml
+answers.local.yaml
+mail.local.yaml
+factbase.yaml
+essays/bank.yaml
+cover_letters/*
+!cover_letters/presets.example.yaml
+resumes/*
+!resumes/README.md
+private/
+
+# What JobFinder writes about your search.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+logs/
+out/
+exports/
+briefs/
+reports/
+outreach/
+daily_brief.md
+gaps.md
+market.md
+open_roles.md
+applications.csv
+
+# Keys.
+*key*.txt
+*.env
+.env*
+
+# Word's lock and temporary files.
+~$*
+~WR*.tmp

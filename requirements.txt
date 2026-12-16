@@ -1,0 +1,27 @@
+httpx>=0.27
+PyYAML>=6.0
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# The Mail tab's "Possibly missed" list (jobfinder/second_opinion.py): a text classifier trained on this machine.
+# Without it the list is empty and nothing else changes.
+scikit-learn>=1.3
+
+# Optional. The browser tier renders JS-heavy careers pages with these -
+# no Docker involved. After installing, run:  python -m playwright install chromium
+playwright>=1.40
+# The batch's watchdog (jobfinder/filler/run.py): asks a silent tab's page over its own DevTools socket and,
+# when Chrome itself stops answering, ends that Chrome by its debugging port.
+websocket-client>=1.6
+psutil>=5.9
+
+# Optional. Only needed for `poll --jobspy`, the LinkedIn/Indeed/Google sweep.
+python-jobspy>=1.1
+# Cover letters (jobfinder/coverletter.py): the per-posting .docx. The PDF is made by Microsoft Word when installed.
+python-docx>=1.1
+
+# Windows Credential Manager, for the passwords of candidate accounts (jobfinder/accounts.py).
+keyring>=25
+
+# Tests.
+pytest>=8

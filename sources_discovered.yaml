@@ -1,0 +1,3344 @@
+# Boards registered by board discovery (python -m jobfinder boards run). Rewritten by the program.
+companies:
+- name: 10a Labs
+  slug: 10alabs
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: 9to9 Software Solutions
+  slug: 9to9softwaresolutionsllc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: AbbVie
+  slug: abbvie
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ABC Legal Services
+  slug: abclegalservices
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Absolics
+  slug: absolicsinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ACLU - National Office
+  slug: aclu
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ACLU Kentucky
+  slug: acluinternships
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ACLU of Northern California
+  slug: aclunc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Acron Aviation
+  slug: acronaviation
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Addepar
+  slug: addepar1
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: AfterQuery
+  slug: AfterQuery
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: AgZen
+  slug: agzen
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: AiDash
+  slug: aidashinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Ajaia
+  slug: ajaia
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Alamar Biosciences
+  slug: alamarbiosciences
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Albireo Energy
+  slug: albireo-energy
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Allen Control Systems
+  slug: allen-control-systems
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Alo Yoga
+  slug: aloyoga
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ALTEN Technology
+  slug: altentechnologyusa
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: AMCA
+  slug: amca
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Amperesand
+  slug: amperesand
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Amperity
+  slug: amperity
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Amplify
+  slug: amplify
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Anatomage
+  slug: anatomage
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: AnaVation
+  slug: anavationllc
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Ande
+  slug: ande
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Antares Nuclear
+  slug: Antares
+  platform: ashby
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: APEX Analytix
+  slug: apexanalytix-careers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Apex Technology
+  slug: apex-technology-inc
+  platform: ashby
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Appian
+  slug: appian
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Arc
+  slug: arcboatcompany
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Arc Institute
+  slug: arcinstitute
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Arcesium
+  slug: arcesiumllc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Aretum
+  slug: aretum
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Arine
+  slug: arine
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ARSIEM
+  slug: arsiem
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Arva Intelligence
+  slug: arvaintelligence
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Ascent Developer Solutions
+  slug: ascentds
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: AST SpaceMobile
+  slug: astspacemobile
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Astera Labs
+  slug: asteraearlycareer2027
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Atalanta
+  slug: atalanta
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Atoms
+  slug: atoms
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Atria Group
+  slug: atriagroupllc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Auctor
+  slug: auctor
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Aurelian
+  slug: aurelian
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Authentic
+  slug: authenticinsurance
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Automat
+  slug: automat
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Avathon
+  slug: avathon
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Avery Dennison
+  slug: averydennison
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Ayo Semiconductor
+  slug: ayosemi
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: BAGS
+  slug: bagsfm
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Baidu USA
+  slug: baidu
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Bandwidth
+  slug: bandwidth
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Bask Health
+  slug: bask-health-1
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Benchling
+  slug: benchling
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Bertram Capital Management
+  slug: bertramcapitalmanagement
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Bespoke Technologies
+  slug: bespoketechnologies
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: BetterHelp
+  slug: betterhelpcom
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Bild AI
+  slug: bild-ai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: BillionToOne
+  slug: billiontoone
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Biointellisense
+  slug: biointellisense
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Black Canyon Consulting
+  slug: blackcanyonconsulting
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Blacksmith
+  slug: Blacksmith
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Bluestaq
+  slug: bluestaq
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SEC
+  status: verified
+- name: Bobyard
+  slug: bobyard
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Boom Supersonic
+  slug: boom-supersonic
+  platform: rippling
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Boson Ai
+  slug: bosonai
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Bound
+  slug: bound
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Brain Co.
+  slug: brainco
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Braven
+  slug: braven
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Braze
+  slug: braze
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Brightstar.AI
+  slug: brightstar-ai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: BRM
+  slug: brm.ai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Built Technologies
+  slug: getbuilt
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: C3.ai
+  slug: c3ascend
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: C3EL
+  slug: c3el
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Cambridge Mobile Telematics
+  slug: cmt
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CAMS
+  slug: camstex
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Captivation
+  slug: captivation
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CarGurus
+  slug: ecjobb
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Carlisle Companies
+  slug: carlisle
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Castelion
+  slug: castelioncorporation
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Cell Signaling Technology
+  slug: cellsignalingtechnology79
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Celonis
+  slug: celonis
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Center for Strategic and International Studies
+  slug: centerforstrategicandinternationalstudiesinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CGS Federal (Contact Government Services)
+  slug: cgsfederal
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Chalk
+  slug: chalk
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Charles River Associates
+  slug: charlesriverassociates
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Charta Health
+  slug: chartahealth
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Chestnut
+  slug: chestnut
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Circleback
+  slug: circleback
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: City of Philadelphia
+  slug: cityofphiladelphia
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: City of San Francisco
+  slug: cityandcountyofsanfrancisco1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Clarity Innovations
+  slug: clarityinnovates
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CLEAR
+  slug: clear
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Clockwork Systems
+  slug: clockworksystems
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Cobalt
+  slug: cobaltio
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Codeage
+  slug: codeage
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CodePath
+  slug: codepath
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CodeRabbit
+  slug: coderabbit
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Come work with us. | 650 Industries, Inc. ("Expo")
+  slug: expo
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CompTech Computer Technologies
+  slug: comptechcomputertechnologies
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ConductorAI
+  slug: conductorai
+  platform: ashby
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Constant Contact
+  slug: constantcontact
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Constellation Space
+  slug: constellationspace
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CoServe Global Solutions
+  slug: coserveglobalsolutions
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Courier Health
+  slug: courierhealth
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CoVar
+  slug: covar
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Cowboy Space
+  slug: cowboyspace
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: CRB
+  slug: crb
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Creatify Lab
+  slug: creatify
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Crest Industries
+  slug: crestoperations
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CTGT
+  slug: ctgt
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: CWILL
+  slug: cwill-us
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Cylake
+  slug: cylake-inc
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Cyvl
+  slug: cyvl
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: D3
+  slug: d3
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Dandy
+  slug: dandy
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Datacor
+  slug: datacor
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Datalab USA
+  slug: datalabusa
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Dedalus Labs
+  slug: dedalus-labs
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Deeplocal
+  slug: deeplocal
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: DellFor Technologies
+  slug: dellfortechnologies
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Democratic National Committee
+  slug: democratic-national-committee
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Deterrence Defense, Inc.
+  slug: deterrencedefenseinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Diesel Laptops
+  slug: diesellaptops
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Digital Control
+  slug: digital-control
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: DMC Engineering
+  slug: dmcengineering_campus
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: DreamWorks Animation
+  slug: nbcuniversal3
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Droyd Robotics
+  slug: droyd
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Dynamic Catholic
+  slug: dynamiccatholic
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Edgehog Trading
+  slug: edgehog-trading
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: edmentum
+  slug: edmentum
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Elevate Semiconductor
+  slug: elevate-semiconductor
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ELEVI Associates
+  slug: eleviassociates
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Eluvio
+  slug: eluvio
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Ema
+  slug: ema
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Embedding VC
+  slug: embedding-vc
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Emergent Labs
+  slug: emergentlabsinc
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: endeavorai.com
+  slug: endeavorai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Engramme
+  slug: engramme
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: EQT Corporation
+  slug: eqtcorporation
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Eridan
+  slug: eridan
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ERPA
+  slug: erpanalysts1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Esri
+  slug: studentprogram
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Eulerity
+  slug: eulerity
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Exowatt
+  slug: exowatt
+  platform: lever
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Fab2
+  slug: fab2
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Falcomm
+  slug: falcomm
+  platform: workable
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Fantom Corporation
+  slug: fantom-corporation
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Felix Magazine
+  slug: luxemediallc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Fieldguide
+  slug: fieldguide
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Firework
+  slug: fireworkhq
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: First Resonance
+  slug: first-resonance
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Flagship Pioneering
+  slug: fspco-op012325
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: FlexAI
+  slug: flexai
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Flexential Corp.
+  slug: flexentialcorp
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Formlabs
+  slug: formlabs
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Formulary Financial
+  slug: formulary
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Found Energy
+  slug: foundenergy
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Foundant | Foundant Technologies Inc
+  slug: foundant-careers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Freedom Technology Solutions Group
+  slug: freedomconsulting
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Freeform
+  slug: freeformfuturecorp
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Fuel Cycle
+  slug: fuel-cycle
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Fuku
+  slug: fuku
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Further
+  slug: furtherearlycareer
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: FUTO
+  slug: futo-org
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Garner Health
+  slug: garnerhealth
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Gavin de Becker & Associates
+  slug: gavindebeckerassociates
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: GCM Grosvenor
+  slug: gcmgrosvenor
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Gelber Group
+  slug: gelbergroup
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: General Matter
+  slug: generalmatter
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Genesis Molecular AI
+  slug: genesis-molecular-ai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Genezen
+  slug: genezenlabs
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Genius AI
+  slug: geniusai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Geoprobe Systems®
+  slug: geoprobe
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Giga AI
+  slug: gigaml
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Glide
+  slug: glide
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Goaly
+  slug: goaly
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Gritt
+  slug: gritt
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: GRVTY
+  slug: grvty
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Harvard University
+  slug: harvarduniversity
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: HealthCheck360
+  slug: hc360
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Hearst
+  slug: hearst
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: HeartFlow
+  slug: heartflowinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Heliux
+  slug: heliux
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Hoffmann Brothers
+  slug: hoffmann-brothers
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: 'Hopscotch Primary Care '
+  slug: hopscotchprimarycare
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Horizon Technologies
+  slug: horizontechnologiesinc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: HP IQ
+  slug: hpiq
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: HPR (Hyannis Port Research)
+  slug: hyannisportresearch
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Human Computer Lab
+  slug: human-computer-lab
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Human Interest
+  slug: humaninterestswe1
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: HyperLight
+  slug: hyperlight
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Hyphenate
+  slug: hyphenate
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Iambic Therapeutics
+  slug: iambic-therapeutics
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ibotta
+  slug: ibotta
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ICONIQ Capital
+  slug: iconiqhandshake
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ID.me
+  slug: idmeuniversityrecruiting
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Illumio
+  slug: illumio
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Imbue
+  slug: imbueunlisted
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: impact.com
+  slug: impact
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Inferact
+  slug: inferact
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: InfiniteQuant
+  slug: infinitequant
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Infojini
+  slug: infojiniinc1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: InfraServices
+  slug: infraservices
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Innodata
+  slug: innodatainc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: InstaLILY
+  slug: instalilyai
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Instead
+  slug: instead
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Integrate
+  slug: integrate
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Interco
+  slug: interco
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: InterImage
+  slug: interimage
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ION Group
+  slug: ion
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ISO New England
+  slug: studentinternships
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Jensen Hughes
+  slug: jensenhughes
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Jobsbridge
+  slug: jobsbridge1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Jordan Park Group
+  slug: jordanparkgroup
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Judi Health
+  slug: judihealth
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Julius AI
+  slug: julius
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Katmai
+  slug: katmai
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Keenfinity
+  slug: keenfinity
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Kira Learning
+  slug: kira
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Kitware
+  slug: kitware
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: KnowBe4
+  slug: knowbe4
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Koah
+  slug: koahlabs
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Koddi
+  slug: koddi
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: kos.ai
+  slug: kos.ai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Laminar
+  slug: runlaminar
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Langan Engineering & Environmental Services
+  slug: langanengineeringandenvironmentalservicesllc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Latent Defense
+  slug: latent defense
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Lawrence Livermore National Laboratory (LLNL)
+  slug: llnl
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Legora
+  slug: legora
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Lexington Medical
+  slug: lexingtonmedical
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Lightcast
+  slug: economicmodeling
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: LightGuide, Inc.
+  slug: lightguide
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: LiteLLM
+  slug: litellm
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Lumbermen's
+  slug: lumbermens
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Lyte AI
+  slug: lyte
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: M3USA
+  slug: m3usa
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Machinify
+  slug: machinifyinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Major League Baseball
+  slug: philliesbaseballoperations
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Makai Labs
+  slug: makai-labs
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Mantari
+  slug: mantari
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Mapjects
+  slug: mapjectscom
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Marcus Thomas
+  slug: marcus-thomas-careers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Marlabs
+  slug: marlabsinc1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Marshall Wace
+  slug: mw-tech-grad
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Maxinsights
+  slug: maxinsights
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: maxRTE
+  slug: maxrte
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Mechanize
+  slug: mechanize
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: MegazoneCloud
+  slug: megazone
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Meridian Partners
+  slug: morsecorpcoop
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: MerQube
+  slug: merqube
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Mesh Optical Technologies
+  slug: meshopticaltechnologies
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Mindful Support Services
+  slug: mindful-support-services
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Minitab
+  slug: minitab
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: MIRA L.L.C
+  slug: mira-construction-l-dot-l-c-1
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Mom's Meals
+  slug: momsmeals
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Momentum
+  slug: momentumcompany3
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Momentum Engineering
+  slug: momentumcareers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Morgan & Morgan, P.A.
+  slug: morganmorganjobsapplynow
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: MORSE Corp
+  slug: morsecorp
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Moss
+  slug: mossrobotics
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: mthree Recruiting Portal
+  slug: mthreerecruitingportal
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Myriad360
+  slug: myriad360
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: N1
+  slug: n1
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Netholabs
+  slug: netholabs
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: NetSage
+  slug: netsage
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: neurohire.ai
+  slug: neurohire-dot-a-i
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: NeuroSpark
+  slug: neurospark
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: New Relic
+  slug: newrelic
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SEC
+  status: verified
+- name: New York ISO
+  slug: nyisocoops
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: NewsBreak
+  slug: newsbreak
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Nex
+  slug: nex
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Nexus Cognitive Technologies
+  slug: nexus-cognitive
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Nexus Intelligence
+  slug: nexus-intelligence
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Node.Digital
+  slug: node
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Nooks
+  slug: nooks
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: North Point Technology
+  slug: northpointtechnology
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: North Star Staffing Solutions
+  slug: northstarstaffingsolutions1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Nuance Labs
+  slug: nuancelabs
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Octaura
+  slug: octaura
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Odyssey
+  slug: odysseyml
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Olsson
+  slug: olsson
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ON.energy
+  slug: onenergy
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: One Robot
+  slug: onerobot
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: onepot
+  slug: onepot
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: OPEN Data Jobs
+  slug: opendatajobs
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Opportunities | JMARK Business Solutions, Inc.
+  slug: jmark-careers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: OPSWAT
+  slug: opswat
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Orbis Operations
+  slug: orbisoperations
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Oscar Health
+  slug: oscar
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Pace
+  slug: withpace
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Pacific Fusion
+  slug: pacificfusion
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: ParetoHealth
+  slug: paretocaptiveservicesllc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Parspec
+  slug: parspec
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: PathAI
+  slug: pathai
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: PatientPoint
+  slug: patientpointinviteonly
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Patreon
+  slug: patreon
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: PDW
+  slug: pdwcareers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Peak Energy
+  slug: peakenergy
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Pebl
+  slug: pebl
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Pendo
+  slug: pendo
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Perr&Knight
+  slug: perrknight
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: PGTEK
+  slug: pgtek
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Phoebe
+  slug: phoebe-work
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Phonely
+  slug: phonely
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Phonic
+  slug: phonic
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Pivotal Aero
+  slug: pivotal
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Plot Technologies
+  slug: plot
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: PMG
+  slug: pmg
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Polished Snow
+  slug: plsn
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Powertown
+  slug: powertown
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Preference Model
+  slug: Preference-Model
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Profluent
+  slug: profluent
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Prosidian Consulting
+  slug: prosidianconsulting
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Prosync
+  slug: prosync
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Protagonist
+  slug: protagonist
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Protective Life
+  slug: protective
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Proximate Technologies
+  slug: proximatetechnologiesinc1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Pylon
+  slug: pylon-labs
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Quadrillion
+  slug: quadrillion-labs
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Quantiq
+  slug: quantiq
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Qube Research & Technologies
+  slug: quberesearchandtechnologies
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: QuEra Computing
+  slug: queracomputinginc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Quest Analytics
+  slug: questanalytics
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Qumulo
+  slug: qumulo
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Quora
+  slug: quora
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Rackner
+  slug: rackner
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Raft
+  slug: raft
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Range
+  slug: range
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Raydar
+  slug: raydar
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Real-Time Innovations
+  slug: rti
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Red Cell Partners
+  slug: redcellpartners
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Redhorse Corporation
+  slug: redhorsecorp
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: RegDesk
+  slug: regdeskinc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: REGENT
+  slug: regent
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Relay
+  slug: relaypro
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Renesas Electronics
+  slug: renesaselectronics
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Research Innovations
+  slug: researchinnovations.com
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Resource Management Concepts, Inc.
+  slug: resourcemanagementconcepts
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: RESPEC
+  slug: respecinc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Rilla
+  slug: rilla
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Rivian and Volkswagen Group Technologies
+  slug: rivianvw.tech
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: RoboForce
+  slug: roboforce
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Rokt
+  slug: rokt
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Roku
+  slug: roku
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: RosaicLabs
+  slug: rosaiclabs
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SA Technologies
+  slug: satechnologiesinc4
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Saalex
+  slug: saalex
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Saliense
+  slug: saliense
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Samsung
+  slug: samsungsemiconductor
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Samsung Research America
+  slug: samsungresearchamericainternship
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Saxon Global
+  slug: saxonglobal
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Sayari
+  slug: sayari
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SBT Global
+  slug: sbtglobalinc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Scout Clean Energy
+  slug: scout-clean-energy
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Scout Space
+  slug: scoutspace
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SEC
+  status: verified
+- name: Season - Open Opportunities
+  slug: seasoncareers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SeatGeek
+  slug: seatgeek
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Secureframe
+  slug: secureframe
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Self Financial
+  slug: selffinancial
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Senseye
+  slug: senseye
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SEP
+  slug: sep
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Serko
+  slug: serko-ltd
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Serval
+  slug: Serval
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Seven Research
+  slug: sevenresearch
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Seyond
+  slug: seyond
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SharkNinja
+  slug: sharkninjaoperatingllc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ShopBack
+  slug: shopback-2
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SightCall
+  slug: sightcall
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Sigma Computing
+  slug: sigmacomputing
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Sim
+  slug: sim
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Simular
+  slug: simular
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SingleStore
+  slug: singlestore
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: SirenOpt
+  slug: sirenopt
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SK hynix
+  slug: skhynixmemorysolutionsamericainc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Smarter Agent
+  slug: smarteragent
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Smartsheet
+  slug: smartsheet
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SMX
+  slug: smxtech
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Solidigm
+  slug: solidigm
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SoloPulse
+  slug: solopulseco
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Sophinea
+  slug: sophinea
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Space Kinetic
+  slug: spacekinetic
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: SpaceX
+  slug: spacex
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Sparksoft
+  slug: sparksoftcorporation
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Spectral Labs
+  slug: spectral labs
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Sphinx Defense
+  slug: sphinxdefense
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Spring Venture Group
+  slug: springventuregroup1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Sprinter Health
+  slug: sprinter-health
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: SpruceID
+  slug: spruceid
+  platform: ashby
+  tiers:
+  - C
+  - S
+  - X
+  variant: SWE
+  status: verified
+- name: Stand Insurance
+  slug: standinsurance
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Starfish Space
+  slug: starfish-space-inc
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SteerBridge
+  slug: steerbridge
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Stefanini
+  slug: stefanini1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: STEM Xpert
+  slug: stemxpert1
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Stevens Capital Management
+  slug: scm
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Strada
+  slug: stradahq
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Strada Education Foundation
+  slug: stradaeducation
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Stratolaunch
+  slug: stratolaunch
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Strava
+  slug: Strava
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Striveworks
+  slug: striveworks
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: StubHub
+  slug: stubhubinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: StudyFetch
+  slug: studyfetch
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Subtotal
+  slug: subtotal
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SuperApp
+  slug: superapp
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Supernova Technology
+  slug: supernova-technology
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Swarm Aero
+  slug: swarmaero
+  platform: ashby
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Synergy ECP
+  slug: synergyecp
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Syntiant
+  slug: syntiant
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Syska Hennessy Group
+  slug: syskahennessy
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Takt
+  slug: takt
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Talos
+  slug: Talos-Trading
+  platform: ashby
+  tiers:
+  - C
+  - S
+  - X
+  variant: SWE
+  status: verified
+- name: Tech Tammina
+  slug: tectammina
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: TeleTracking Technologies
+  slug: teletrackingtechnologiesinc
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Tenex
+  slug: tenexlabs
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: TENEX.AI
+  slug: tenex
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Tevora
+  slug: tevora
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: The Brattle Group
+  slug: thebrattlegroup
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: The Nuclear Company
+  slug: thenuclearcompany
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Thorlabs
+  slug: thorlabs
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Tinder
+  slug: matchgroup
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Toshiba Global Commerce Solutions
+  slug: toshibaglobalcommercesolutions
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Toyota Research Institute
+  slug: tri
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Trace3
+  slug: trace3
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Trener Robotics
+  slug: trener-robotics
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Trunk Tools
+  slug: trunk tools
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Truveta
+  slug: truveta
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: TWG Global
+  slug: twgai
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Uplinq
+  slug: uplinq
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Urban Sky
+  slug: urban-sky
+  platform: rippling
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: USAFacts
+  slug: usafacts
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Valkyrie Trading
+  slug: valkyrietrading
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Valstad
+  slug: valstad
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Veeam Software
+  slug: veeamsoftware
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Veeva Systems
+  slug: veeva
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Verse Medical
+  slug: versemedical
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Vertex Service Partners
+  slug: vertexservicepartners
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Veryable
+  slug: veryable-careers
+  platform: rippling
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Vestwell
+  slug: vestwell
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Via Logic
+  slug: vialogic
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Vital Lyfe
+  slug: vital-lyfe
+  platform: ashby
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Voloridge
+  slug: voloridgeinvestmentmanagement
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Voyager Technologies
+  slug: voyagertechnologiesinc
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Wabtec
+  slug: wabtec
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Waggoner Financial
+  slug: waggoner-financial
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: webAI
+  slug: webai
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Weekday AI
+  slug: weekday-1
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Wellmark
+  slug: wellmarkinc
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: WEP Clinical
+  slug: wepclinical
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Wonderschool
+  slug: wonderschool
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Woongjin
+  slug: wjcompany
+  platform: smartrecruiters
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Workshop
+  slug: workshop
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Wurl
+  slug: wurljobs
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Wyetech
+  slug: wyetechllc
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Wyzant
+  slug: ixllearning
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  variant: SWE
+  status: verified
+- name: Xcimer Energy
+  slug: xcimer
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Xona Space Systems
+  slug: xona-space
+  platform: ashby
+  tiers:
+  - C
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: XPENG Motors
+  slug: xpengmotors
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: XR Extreme Reach
+  slug: extremereach
+  platform: workable
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Yotta Labs
+  slug: yotta
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ZettaSquared
+  slug: zetta2
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Zip
+  slug: zip
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ZipRecruiter
+  slug: ziprecruiter
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Zus Health
+  slug: zus-health
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified

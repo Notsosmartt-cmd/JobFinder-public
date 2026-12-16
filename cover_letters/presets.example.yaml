@@ -1,0 +1,60 @@
+# Cover letter parts. Copy to cover_letters/presets.yaml (git-ignored; `python -m jobfinder init` does it), replace every
+# [bracketed] part with your own words, then run:  python -m jobfinder cover check
+# A letter that still holds a bracket is never sent.
+#
+# One letter is assembled per posting. Code picks the paragraphs; the local model only copies one phrase from the posting
+# into {focus}. {role} {company} {team} {asks} {each} {lead} are filled in.
+
+words: {min: 180, max: 400}
+paragraphs_per_letter: {min: 2, max: 3}
+
+greeting: "Dear {team},"
+signoff: "Sincerely,"
+opening: "I'm applying for the {role} at {company}. I'm a [major] student at [school], expected graduation in [month year]. {lead}"
+asks_sentence: "The posting asks for {asks}, and I have used {each} in the work below."
+focus_sentence: "I'm applying to {company} in particular because of this role's work on {focus}."
+
+# `match`: words in a posting that a paragraph answers (regular expressions, lower case). `also_shows`: fact-base terms
+# the work plainly involved. `not_shows`: terms it mentions that you did not use.
+paragraphs:
+  project:
+    text: >-
+      [Two to four sentences on a project: what it does, what you wrote, and one number you can back up.]
+    match: [python, "\\bapis?\\b", backend, "full[- ]stack", database, "software development"]
+  internship:
+    text: >-
+      [An internship or research job in two to four sentences: the problem, what you did, and the result.]
+    match: ["\\btest", research, "ci/cd", debug, reliab, "code review"]
+  systems:
+    text: >-
+      [Something you run, secured or tuned, in a few sentences.]
+    match: [linux, cloud, security, network, monitor, docker, infrastructure]
+
+# Optional: `design_paragraph` names the paragraph after which closings.design is used instead of closings.plain.
+closings:
+  plain: "I would welcome the chance to walk you through this work in more detail. Thank you for your time and consideration."
+certs: "[One sentence on your certifications and work authorization.]"
+citizen: "[One sentence on your citizenship or clearance eligibility.]"
+
+# Paragraphs for each kind of role, best first, with a lead sentence. certs: true, citizen or false.
+plans:
+  crypto: {lead: "[One sentence on what you have been working on.]", paragraphs: [project, internship, systems], certs: false}
+  finance: {lead: "[One sentence on what you have been working on.]", paragraphs: [project, internship, systems], certs: false}
+  security: {lead: "[One sentence on what you have been working on.]", paragraphs: [systems, project, internship], certs: false}
+  infra: {lead: "[One sentence on what you have been working on.]", paragraphs: [systems, project, internship], certs: false}
+  ai_ml: {lead: "[One sentence on what you have been working on.]", paragraphs: [project, internship, systems], certs: false}
+  swe: {lead: "[One sentence on what you have been working on.]", paragraphs: [project, internship, systems], certs: false}
+
+focus_prompt: |
+  You are helping fill one blank in a cover letter. Read the job posting and copy short phrases from
+  it, word for word, that name the product, system, team or problem this role works on.
+  Rules:
+  - Give up to three phrases, one per line, the most specific to this role first.
+  - Each is 2 to 12 consecutive words exactly as they appear in the posting (a product's one-word name is
+    fine). Do not change or add a word.
+  - Each must be a noun phrase that can end the sentence "I am applying because of this role's work on ___."
+  - Not the company name alone, not a job title, not a benefit, not a requirement such as a degree, and
+    not a list of skills or tools.
+  - No praise words such as leading, innovative or world-class.
+  - If nothing fits, reply exactly: NONE
+  Reply with the phrases only.

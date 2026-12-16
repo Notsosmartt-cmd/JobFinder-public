@@ -1,0 +1,2526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobFinder</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#fff; --line:#e3e2dd; --ink:#1c1b19; --dim:#6b6a65;
+  --accent:#8b5cf6; --ok:#16794f; --warn:#b45309; --bad:#b42318;
+  --chipbg:#f0efeb; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#151513;--panel:#1e1e1c;--line:#33322e;--ink:#eceae4;--dim:#a09e97;
+        --chipbg:#2a2926;--shadow:0 1px 2px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--panel);
+  border-bottom:1px solid var(--line);padding:10px 18px;display:flex;
+  gap:14px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:15px}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--dim);padding:6px 11px;
+  border-radius:7px;cursor:pointer;font:inherit;font-weight:500}
+nav button:hover{background:var(--chipbg);color:var(--ink)}
+nav button.on{background:var(--ink);color:var(--bg)}
+/* The second row: the tabs inside the active group. Outlined, not filled, so
+   the group above stays the loudest thing in the header. */
+#subnav{flex:1 0 100%;gap:4px;margin-top:-6px}
+#subnav button{padding:2px 11px;font-size:13px;border:1px solid transparent;border-radius:999px}
+#subnav button.on{background:none;color:var(--ink);border-color:var(--ink)}
+
+#busybar{position:absolute;left:0;right:0;bottom:0;height:2px;overflow:hidden;display:none}
+#busybar::before{content:"";position:absolute;top:0;bottom:0;width:30%;background:var(--accent);
+  animation:jfbusy 1.1s ease-in-out infinite}
+@keyframes jfbusy{0%{left:-30%}100%{left:100%}}
+body.busy #busybar{display:block}
+body.busy #view{opacity:.45;transition:opacity .2s .12s}
+
+@media (max-width:700px){
+  header{position:static;padding:8px 12px;gap:8px}
+  nav button{padding:5px 8px}
+  .runbar button.act{padding:5px 9px;font-size:12px}
+  #subnav{margin-top:0}
+  main{padding:12px}
+  .stats{gap:6px} .stat{padding:7px 10px;min-width:0;flex:1 1 30%} .stat b{font-size:18px}
+  .card{padding:11px 12px}
+  input[type=search]{min-width:0;flex:1 1 100%}
+  .filters select,.filters .tierpick{flex:1 1 45%;min-width:0;max-width:100%}
+}
+.grow{flex:1}
+.loading{color:var(--dim);padding:40px 0;text-align:center;font-size:14px}
+.runbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lastscan{font-size:12px;color:var(--dim);white-space:nowrap}
+.lastscan.old{color:var(--warn)}
+button.act{background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  padding:6px 11px;border-radius:7px;cursor:pointer;font:inherit;font-size:13px}
+button.act:hover{border-color:var(--accent)}
+button.act:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+a.linkbtn{display:inline-block;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  padding:6px 11px;border-radius:7px;font-size:13px;text-decoration:none}
+a.linkbtn:hover{border-color:var(--accent)}
+a.linkbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+details.mailread summary{cursor:pointer;color:var(--accent);font-size:12.5px;margin-top:6px}
+.mailtext{white-space:pre-wrap;font-size:13px;line-height:1.55;background:var(--chipbg);
+  border-radius:8px;padding:11px 13px;margin-top:6px;max-height:420px;overflow:auto}
+main{padding:18px;max-width:1180px;margin:0 auto}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:10px 14px;min-width:96px}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em}
+.stat i{font-style:normal;color:var(--dim);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+select,input[type=text],input[type=search],textarea{
+  background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  border-radius:7px;padding:6px 9px;font:inherit}
+input[type=search]{min-width:210px}
+.tierpick{position:relative}
+.tierpick summary{background:var(--panel);border:1px solid var(--line);border-radius:7px;
+  padding:6px 9px;cursor:pointer;list-style:none;user-select:none}
+.tierpick summary::-webkit-details-marker{display:none}
+.tierpick summary::after{content:" ▾";color:var(--dim)}
+.tiermenu{position:absolute;z-index:20;top:100%;left:0;margin-top:4px;min-width:230px;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 4px;
+  box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.tiermenu label{display:flex;gap:8px;align-items:center;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.tiermenu label:hover{background:rgba(127,127,127,.15)}
+.tiermenu label:first-child{border-bottom:1px solid var(--line);margin-bottom:3px;padding-bottom:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.card.applied{opacity:.55}
+.card.skipped{opacity:.4}
+.card.closed{opacity:.35}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.co{font-weight:660}
+.ti{flex:1;min-width:220px}
+.meta{color:var(--dim);font-size:12.5px;margin:4px 0 8px}
+.chip{display:inline-block;background:var(--chipbg);border-radius:999px;
+  padding:2px 9px;font-size:11.5px;margin-right:5px;white-space:nowrap}
+.chip.sc{background:var(--accent);color:#fff;font-variant-numeric:tabular-nums}
+.chip.ko{background:var(--bad);color:#fff}
+/* Bot tab, "Left for you": why a posting was not sent, inside its card */
+.leftwhy{border-left:3px solid var(--warn);padding:6px 10px;margin:4px 0 8px;font-size:13px;overflow-wrap:anywhere}
+.leftwhy.bad{border-left-color:var(--bad)}
+.leftwhy ul{margin:6px 0 0;padding-left:18px}
+.leftwhy li{margin-bottom:6px}
+.leftwhy .meta{margin:6px 0 0}
+.leftwhy details summary{cursor:pointer}
+.botviews{margin:0 0 12px}
+.leftchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.leftchips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card.gone{opacity:.55} .act.disabled{pointer-events:none;opacity:.6;text-decoration:line-through}
+.chip.new{background:var(--ok);color:#fff}
+.chip.newboard{background:var(--warn);color:#fff}
+button.mailchip{border:1px solid transparent;font:inherit;cursor:pointer}
+button.mailchip:hover{border-color:var(--accent)}
+button.mailchip.on{background:var(--accent);color:#fff}
+details.mailgroup summary{cursor:pointer;list-style:none}
+details.mailgroup summary::-webkit-details-marker{display:none}
+details.mailgroup summary .caret{display:inline-block;transition:transform .15s;
+  margin-right:4px}
+details.mailgroup[open] summary .caret{transform:rotate(90deg)}
+
+details.match{margin:6px 0 2px;font-size:13px}
+details.match summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;align-items:center}
+details.match summary::-webkit-details-marker{display:none}
+.match-h{color:var(--dim);font-size:12px;margin-right:8px}
+details.match .why{color:var(--accent);font-size:12px;margin-left:2px}
+details.match[open] .why{display:none}
+details.match .ev{margin:4px 0 0 0}
+.chip.ok{background:color-mix(in srgb,var(--ok) 16%,var(--chipbg));color:var(--ink)}
+.chip.quiet{background:none;border:1px solid var(--line);color:var(--dim)}
+.prep{color:var(--dim)}
+.mirror{margin:8px 0;padding:9px 11px;background:var(--chipbg);border-radius:8px;
+  font-size:13px}
+.mirror h5{margin:0 0 5px;font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--dim);font-weight:600}
+.add{color:var(--ok);font-weight:600}
+.ev{color:var(--dim);font-size:12px;margin-left:14px}
+.skip{color:var(--bad)}
+.ask{color:var(--warn);font-weight:600}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.notes{width:100%;margin-top:8px;min-height:32px;resize:vertical;font-size:13px}
+.notes:not(.has):not(:focus){height:32px;color:var(--dim)}
+.notes:focus,.notes.has{min-height:56px}
+table{width:100%;border-collapse:collapse;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);
+  font-size:13px;vertical-align:top}
+/* Not sticky: the page header's height varies with wrapping, so any fixed
+   `top` offset here lands the header on top of the first row at some widths. */
+th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.05em;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:7px;background:var(--accent);border-radius:4px;display:inline-block;
+  vertical-align:middle}
+.muted{color:var(--dim)}
+
+.sankey{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px}
+.sankey svg{width:100%;height:auto;display:block}
+.sankey .lbl{font-size:13px;fill:var(--ink)}
+.sankey .lbl b,.sankey .num{font-size:17px;font-weight:600}
+.sankey path:hover{fill-opacity:.75}
+textarea.smtext{width:100%;font:12px ui-monospace,Consolas,monospace;margin-top:8px}
+.empty{padding:38px;text-align:center;color:var(--dim);background:var(--panel);
+  border:1px dashed var(--line);border-radius:11px}
+#log{position:fixed;right:14px;bottom:14px;width:min(520px,calc(100vw - 28px));
+  max-height:44vh;overflow:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:11px;padding:11px 13px;box-shadow:var(--shadow);display:none;z-index:40}
+#log pre{margin:6px 0 0;font:12px/1.45 ui-monospace,Consolas,monospace;
+  white-space:pre-wrap;color:var(--dim)}
+#log .hd{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+  animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+details.jd{margin-top:8px}
+details.jd summary{cursor:pointer;color:var(--dim);font-size:12.5px}
+details.jd pre{white-space:pre-wrap;font:12.5px/1.6 inherit;color:var(--dim);
+  max-height:340px;overflow:auto;margin-top:8px}
+.md{background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  padding:16px 20px;white-space:pre-wrap;font:13px/1.62 ui-monospace,Consolas,monospace}
+h3{margin:22px 0 10px;font-size:15px}
+.ask-card{background:var(--panel);border:1px solid var(--warn);border-radius:11px;
+  padding:14px 16px;margin-bottom:10px}
+/* Assessments tab: the border and the countdown say how urgent it is. */
+/* To do cards: the action in large type, the deadline beside it, one button; the rest folds away. */
+.todo{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);
+  border-radius:11px;padding:14px 16px;margin-bottom:10px}
+.todo.soon{border-left-color:var(--warn)} .todo.late{border-left-color:var(--bad)}
+.todo.shut{opacity:.65;border-left-color:var(--line)}
+.todo-head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:flex-start}
+.todo-what{font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.todo-who{font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.todo-who .role{color:var(--dim)}
+.todo-how{margin-top:10px;font-size:13px;padding:8px 11px;background:var(--chipbg);border-radius:8px;overflow-wrap:anywhere}
+.todo-warn{margin-top:8px;font-size:13px;font-weight:600;color:var(--warn)}
+.todo .row{margin-top:11px}
+.todo .row a.linkbtn.primary{padding:7px 16px;font-size:14px}
+details.todo-more{margin-top:10px}
+details.todo-more>summary{cursor:pointer;color:var(--dim);font-size:12.5px}
+.as-card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);
+  border-radius:11px;padding:13px 16px;margin-bottom:10px}
+.as-card.overdue{border-left-color:var(--bad)}
+.todo-follow{font-size:12.5px;color:var(--dim);margin-top:8px}
+.todo-follow.byperson{color:var(--warn);background:var(--chipbg);border-radius:8px;padding:6px 10px}
+.todo-follow.bad{color:var(--bad)}
+.as-card.due_soon,.as-card.past_default,.as-card.past_target,.as-card.open,.as-card.no_deadline{border-left-color:var(--warn)}
+.as-card.pending{border-left-color:var(--accent)}
+.as-card.done,.as-card.closed{opacity:.72;border-left-color:var(--ok)}
+.as-card.dismissed{opacity:.6;border-left-color:var(--line)}
+.as-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.countdown{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.countdown.bad{color:var(--bad)} .countdown.warn{color:var(--warn)} .countdown.ok{color:var(--ok)}
+.as-line{color:var(--dim);font-size:12.5px;margin-top:5px}
+.as-line b{color:var(--ink);font-weight:600}
+.as-events{margin-top:8px;font-size:12.5px;color:var(--dim)}
+.as-events div{margin:2px 0}
+h4.as-group{margin:16px 0 8px;font-size:13px;color:var(--dim);font-weight:600}
+details.mailsec{margin:18px 0 0;border-top:1px solid var(--line);padding-top:10px}
+details.mailsec>summary{cursor:pointer;padding:4px 0}
+nav button .badge{background:var(--bad);color:#fff;border-radius:999px;padding:0 6px;
+  margin-left:5px;font-size:11px}
+/* People panel and tab */
+.people{margin-top:10px;padding:11px 13px;background:var(--chipbg);border-radius:9px}
+.people h5{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--dim);font-weight:600}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:9px}
+.ptext{width:100%;margin-top:6px;resize:vertical;font-size:13px}
+.addperson{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.over{color:var(--bad);font-weight:600}
+/* Answers tab */
+.prof td input,.prof td select{width:100%}
+.prof tr.unset td:first-child{color:var(--warn);font-weight:600}
+td.wrap{max-width:420px}
+/* Bot tab, the live run: one line a cell (the whole text on hover), and the full list scrolls in its own box. */
+.livewrap{margin-top:9px;overflow-x:auto}
+.livewrap.all{max-height:min(45vh,420px);overflow-y:auto}
+.livewrap table{overflow:visible}
+.livewrap.all th{position:sticky;top:0}
+.livewrap tr.going{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.clip{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+@media (max-width:700px){ .livewrap .wide{display:none} .livewrap th,.livewrap td{padding:6px 6px} .livewrap .clip{-webkit-line-clamp:2} }
+.act-fill,.act-choose,.act-upload{color:var(--ok);font-weight:600}
+.act-ask{color:var(--warn);font-weight:600}
+.act-draft{color:var(--accent);font-weight:600}
+.act-skip{color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Job<span>Finder</span></div>
+  <nav id="nav"></nav>
+  <div class="grow"></div>
+  <div class="runbar">
+    <label class="chip" id="llmwrap" title="Classify titles with a local model">
+      <input type="checkbox" id="llmtoggle"> AI
+    </label>
+    <select id="llmmodel" style="display:none;max-width:190px"></select>
+    <button class="act" data-run="watches" title="Fetch the 35 careers pages that publish no JSON, diff their job links against last time, and report anything new. Needs Playwright for the JS-heavy ones.">Portals</button>
+    <button class="act" data-run="tag" title="Re-read factbase.yaml and the resume files, then re-check every posting against them (what matches your resume, what to read up on). No network - use it after editing the fact base or a resume.">Re-tag</button>
+    <span id="lastscan" class="lastscan"></span>
+    <button class="act primary" data-run="scan" title="Collect from every source, score, tag, and write the brief">Scan now</button>
+  </div>
+  <nav id="subnav"></nav>
+  <div id="busybar"></div>
+</header>
+
+<main>
+  <div class="stats" id="stats"></div>
+  <div id="view"></div>
+</main>
+
+<div id="log">
+  <div class="hd"><span class="dot" id="dot"></span><span id="logtitle">Running</span>
+    <div class="grow"></div>
+    <button class="act" onclick="document.getElementById('log').style.display='none'">Hide</button>
+  </div>
+  <pre id="logbody"></pre>
+</div>
+
+<script>
+// Thirteen tabs in one row was too many to scan, so they sit in four groups: the top row picks the group, the second
+// row picks the tab. The tab ids are unchanged - every view, filter and link still addresses a tab by its id - and a
+// group reopens on the tab last used in it.
+const NAV = [
+  ["Jobs", [["today","Apply today"], ["watchlist","Watchlist"], ["offcycle","Co-ops"],
+            ["campus","Trading firms"], ["finance","Finance & crypto"], ["hr","Local"],
+            ["robotics","Robotics"], ["all","All tracked"]]],
+  ["Applications", [["bot","Bot"], ["queued","Queued"], ["applied","Applied"], ["mail","Mail"], ["pipeline","Pipeline"]]],
+  ["Prepare", [["people","People"], ["answers","Answers"]]],
+  ["Reports", [["brief","Brief"], ["sources","Sources"]]],
+];
+const GROUP_OF = Object.fromEntries(NAV.flatMap(([g, tabs]) => tabs.map(([k]) => [k, g])));
+let lastIn = {};
+try { lastIn = JSON.parse(localStorage.getItem("jf_nav") || "{}") || {}; } catch (e) { lastIn = {}; }
+// The job-list views a search can be widened to, narrowest first. "Apply
+// today" is news and the Watchlist is what still scores; "All tracked" is
+// every row the database holds, whatever its age, score or status - the
+// place to look a company up.
+const JOB_VIEWS = {today: "Apply today", watchlist: "Watchlist",
+                   offcycle: "Co-ops & off-cycle", campus: "Trading-firm campus roles",
+                   finance: "Finance, fintech & crypto roles", hr: "Roles in your home area",
+                   robotics: "Robotics & autonomy roles", all: "All tracked"};
+// Which command a run button becomes when the AI toggle is on.
+const LLM_VARIANT = {scan: "scan_llm", mailscan: "mailscan_llm",
+                     mailscan_all: "mailscan_all_llm"};
+let tab = "today", jobs = [], sum = {}, filters = {tier:"",variant:"",q:""};
+try { const t = localStorage.getItem("jf_tab"); if (t && GROUP_OF[t]) tab = t; } catch (e) { /* private window */ }
+let resumeScroll = null;
+try { if (localStorage.getItem("jf_area") === "hr") filters.area = "hr"; } catch (e) { /* private window */ }
+// "Newest posted": the employer's posting date when the board gives one, else the day JobFinder found it. Remembered
+// between visits.
+try { if (localStorage.getItem("jf_sort") === "newest") filters.sort = "newest"; } catch (e) { /* private window */ }
+// Two counters keep a slow reply from landing after a newer click. A render
+// that is overtaken stops after its summary instead of fetching a view nobody
+// is looking at (a click on Co-ops then Trading firms used to fetch Trading
+// firms twice, because both loaders read `tab` after the wait), and a loader
+// writes its view only if no later loader has started.
+let renderSeq = 0, viewSeq = 0;
+// filters.tier is the comma list of tiers to SHOW; "" means every tier.
+const TIERS = [["A","A - security"],["B","B - AI infra"],["C","C - Big Tech SWE"],["D","D - cloud & data center"],
+  ["E","E - quant"],["F","F - cleared / government"],["G","G - consulting"],["H","H - supply chain & industrial"],
+  ["S","S - startups"],["X","X - crypto"]];
+let tierOpen = false;
+const tierOn = t => filters.tier === "" || filters.tier.split(",").includes(t);
+function tierLabel(){
+  if (filters.tier === "") return "All tiers";
+  const on = filters.tier.split(",");
+  return on.length <= 3 ? "Tiers: " + on.join(", ") : `${on.length} of ${TIERS.length} tiers`;
+}
+// score.FAMILY_LABEL - the role families the scorer reads from a title.
+const FAMILIES = {security: "Security", ai_ml: "AI/ML & AI infrastructure",
+  data_eng: "Data engineering", infra: "Cloud, DevOps, SRE & data center",
+  swe: "Software (general)", qa_test: "QA & test", hardware: "Hardware & embedded",
+  robotics: "Robotics & autonomy",
+  systems_eng: "Systems engineering", other_tech: "Other technical", other_engineering: "Other engineering (mechanical, civil, manufacturing...)",
+  non_tech: "Not engineering"};
+const KNOCKOUT_HELP = {
+  must_return_to_school: "The internship requires you to still be a student after it ends (or, for a summer internship, while it runs).",
+  grad_window_excludes_target: "The posting's graduation window does not include your graduation date.",
+  requires_active_clearance: "The posting requires a clearance you would already have to hold.",
+};
+let briefState = {id:null, sort:"score", show:"all"};
+let mailKind = null;   // clicking a tally chip filters the Mail tab to it
+// Per-run, not global: classification costs seconds per posting, so a quick
+// poll and a considered one are different intents. Remembered between visits.
+let llmOn = localStorage.getItem("jf_llm") === "1";
+let llmModel = localStorage.getItem("jf_llm_model") || "";
+
+const $ = s => document.querySelector(s);
+// The sibling row ids a card stands for, so an action reaches all of them.
+const j0 = card => jobs.find(x => x.id === card.dataset.id) || {also: []};
+const api = (p, opt) => fetch(p, opt).then(r => r.json());
+const esc = s => (s ?? "").toString().replace(/[&<>"]/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago = ts => {
+  if (!ts) return "";
+  const s = Math.max(0, Math.floor(Date.now()/1000) - ts);
+  if (s < 3600) return Math.floor(s/60) + "m old";
+  if (s < 86400) return Math.floor(s/3600) + "h old";
+  return Math.floor(s/86400) + "d old";
+};
+
+function renderNav(){
+  const tests = (sum && sum.assessments_todo) || 0, waiting = (sum && sum.followups_open) || 0;
+  const todo = tests + waiting;
+  // Assessments are a deadline and a waiting employer is another, so their count shows on the group as well as on
+  // the Mail tab, and clicking either badge goes straight to Mail.
+  const badge = todo ? `<span class="badge" data-tab="mail" title="To do in Mail: ${waiting} from employers, ${tests} assessment(s)">${todo}</span>` : "";
+  const group = GROUP_OF[tab] || NAV[0][0];
+  lastIn[group] = tab;
+  try { localStorage.setItem("jf_nav", JSON.stringify(lastIn)); localStorage.setItem("jf_tab", tab); } catch (e) { /* private window */ }
+  $("#nav").innerHTML = NAV.map(([g, tabs]) =>
+    `<button class="${g===group?'on':''}" data-group="${g}">${g}${tabs.some(([k]) => k === "mail") ? badge : ""}</button>`).join("");
+  $("#subnav").innerHTML = NAV.find(([g]) => g === group)[1].map(([k,l]) =>
+    `<button class="${k===tab?'on':''}" data-tab="${k}">${l}${k === "mail" ? badge : ""}</button>`).join("");
+}
+
+// "Last scan" beside the Scan now button: when the last full scan finished, refreshed every minute so the age stays
+// right. Amber after 12 hours; the poller is meant to run every 6.
+function renderLastScan(){
+  const el = $("#lastscan");
+  if (!el) return;
+  const ls = sum && sum.last_scan;
+  if (!ls || !ls.finished) { el.textContent = "No scan yet"; el.className = "lastscan old"; return; }
+  const secs = Math.max(0, Math.floor(Date.now()/1000) - ls.finished);
+  const rel = secs < 60 ? "just now" : secs < 3600 ? Math.floor(secs/60) + " min ago"
+    : secs < 86400 ? Math.floor(secs/3600) + " h ago" : Math.floor(secs/86400) + " d ago";
+  const at = new Date(ls.finished*1000).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+  el.textContent = `Last scan ${rel}`;
+  el.title = `Finished ${at}, took ${Math.round((ls.finished - ls.started)/60)} min: ` +
+    `${ls.seen ?? 0} postings seen, ${ls.new ?? 0} new, ${ls.closed ?? 0} closed. ` +
+    `Every scan rescores all open postings.`;
+  el.className = "lastscan" + (secs > 12*3600 ? " old" : "");
+}
+setInterval(renderLastScan, 60000);
+
+function renderStats(){
+  renderLastScan();
+  const s = sum, lr = s.last_run;
+  // The page is read from disk on every request; the server's Python is not.
+  // If this process predates the buttons above, say so plainly.
+  //
+  // A MISSING commands field is itself the tell: it was added in the same
+  // change as the scan action, so a server that does not report one cannot
+  // have one. The first version of this check read `s.commands && ...`, which
+  // meant the exact case it exists to catch - an old process - short-circuited
+  // to false and showed nothing.
+  if (!s.commands || !s.commands.includes("scan")) {
+    $("#stats").innerHTML =
+      `<div class="stat" style="border-color:var(--bad);min-width:100%">
+         <b style="color:var(--bad)">Restart the server</b>
+         <i>This page is newer than the running process, so its buttons will
+         fail with "unknown command". Stop it with ctrl-c and run
+         <code>python -m jobfinder serve</code> again.</i></div>`;
+    return;
+  }
+  const cells = [
+    ["today","To apply"], ["total","Tracked"], ["applied","Applied"],
+  ].map(([k,l]) => `<div class="stat"><b>${s[k] ?? 0}</b><i>${l}</i></div>`);
+  const todoN = (s.followups_open || 0) + (s.assessments_todo || 0);   // the Mail tab's To do, one count
+  if (todoN) cells.push(
+    `<div class="stat" style="border-color:var(--warn);cursor:pointer" data-tab="mail"
+       title="${s.followups_open || 0} from employers, ${s.assessments_todo || 0} assessment(s) to take">
+       <b data-tab="mail" style="color:var(--warn)">${todoN}</b>
+       <i data-tab="mail">to do</i></div>`);
+  if (lr) {
+    const when = new Date(lr.finished*1000).toLocaleString([], {
+      month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"});
+    cells.push(`<div class="stat"><b>${lr.new ?? 0}</b><i>new, last run ${when}</i></div>`);
+  }
+  if (!s.seeded) cells.push(
+    `<div class="stat"><b>!</b><i>not seeded &mdash; run Poll once</i></div>`);
+  // Source files changed after this process started: it is still running the old rules (an "assessment completed"
+  // email would not close its card). No banner when the code changes: the supervisor restarts this process by itself
+  // once no run or scan it started is going, and the page quietly reloads when it has.
+  if (s.code_changed_at) watchForRestart(s.server_started);
+  $("#stats").innerHTML = cells.join("");
+}
+// Reload the page once the server process has been replaced (a new start time), so nothing old stays on screen.
+let restartWatch = null;
+function watchForRestart(started){
+  if (restartWatch || !started) return;
+  restartWatch = setInterval(async () => {
+    try {
+      const r = await fetch("/api/summary");
+      const s2 = await r.json();
+      if (s2.server_started && s2.server_started !== started) reloadInPlace();
+    } catch (e) { /* the server is restarting right now: try again next tick */ }
+  }, 10000);
+}
+
+// Why the bot did not send a posting (the "Left for you" sub-tab): the outcome, the reason, the questions it stopped
+// on and when it was tried. All of it is text from the queue, and question text comes from the form: escaped.
+const LEFT_PLAIN = {needs_answers: "The bot could not answer these questions:",
+  trap: "A check for a person, or text aimed at AI. These are yours:"};
+const leftQuestion = q => {
+  const label = q.label.length > 260
+    ? `<details><summary>${esc(q.label.slice(0, 200))}&hellip; <span class="muted">show all</span></summary>${esc(q.label)}</details>`
+    : esc(q.label);
+  const choices = q.options.length
+    ? `<div class="muted">Choices: ${esc(q.options.join(" | "))}${q.more ? ` and ${q.more} more` : ""}</div>` : "";
+  return `<li>${label}${q.why ? `<div class="muted">${esc(q.why)}</div>` : ""}${choices}</li>`;
+};
+function botWhy(b){
+  const asked = b.questions.length ? LEFT_PLAIN[b.state] : "";
+  const bad = ["ineligible", "no_bots", "failed"].includes(b.state);
+  return `<div class="leftwhy${bad ? " bad" : ""}">
+    <span class="chip${bad ? " ko" : ""}">${esc(BOT_STATE[b.state] || b.state)}</span>
+    <b>${esc(asked || b.reason || "No reason was recorded.")}</b>
+    ${b.questions.length ? `<ul>${b.questions.map(leftQuestion).join("")}</ul>` : ""}
+    <div class="meta">Last tried ${esc(b.at ? new Date(b.at * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "?")}
+      &middot; ${b.tries} ${b.tries === 1 ? "try" : "tries"}${b.platform ? ` &middot; ${esc(b.platform)}` : ""}</div>
+  </div>`;
+}
+
+function jobCard(j){
+  const mirrorAdd = j.mirror.filter(m => m.action === "add");
+  const present = j.mirror.filter(m => m.action === "present");
+  const skips = j.gaps.filter(g => g.kind !== "ask_owner");
+  const asks = j.gaps.filter(g => g.kind === "ask_owner");
+  const fresh = (Date.now()/1000 - j.first_seen) < 86400;
+  // The same requisition posted per-city is one thing to apply to.
+  const locs = (j.locations && j.locations.length) ? j.locations : [j.location];
+  const locLabel = locs.filter(Boolean).length
+    ? esc(locs.filter(Boolean).slice(0, 3).join("  ·  ")) +
+      (locs.length > 3 ? ` <span class="muted">+${locs.length - 3} more</span>` : "")
+    : "location not stated";
+  return `<div class="card ${j.status}" data-id="${j.id}">
+    <div class="top">
+      <span class="co">${esc(j.company)}</span>
+      <span class="ti">${esc((j.email_titles || []).length ? j.email_titles.join(" / ") + " (from email)" : j.title)}</span>
+      <span class="chip sc">${j.score.toFixed(2)}</span>
+    </div>
+    <div class="meta">
+      ${locLabel} &middot; ${j.posted_at && j.posted_at < j.first_seen - 86400
+        ? `<span title="Posted by the employer on ${esc(new Date(j.posted_at * 1000).toLocaleDateString())}; JobFinder found it ${esc(ago(j.first_seen))}">posted ${esc(ago(j.posted_at))}</span>`
+        : ago(j.first_seen)}${j.verified_at ? ` <span class="muted" title="The job site itself confirmed the posting was still open on this day">&middot; open as of ${esc(new Date(j.verified_at * 1000).toLocaleDateString())}</span>` : ""}
+      ${j.dupes ? `<span class="chip" title="Posted in ${j.dupes + 1} locations. Marking this card moves all of them.">${j.dupes + 1} postings</span>` : ""}
+      ${fresh ? '<span class="chip new">new</span>' : ''}
+      ${j.term ? `<span class="chip" title="The work term the posting names (Co-ops tab) or the kind of role (Trading firms, Finance &amp; crypto, Local and Robotics tabs). In these tabs the score is fit alone: the 72-hour freshness rule does not apply, because off-cycle and campus hiring runs on a season.">${esc(j.term)}</span>` : ""}
+      ${j.new_board ? '<span class="chip newboard" title="This company\'s board was added this week. The posting was already open when it was first harvested, so the age shown is when the job finder found it, not when the company posted it.">new board</span>' : ''}
+      ${j.status !== "new" ? `<span class="chip">${esc(j.status)}</span>` : ''}
+      ${j.suspect ? '<span class="chip ko" title="The job site said this posting is gone. It is asked again within hours; click Open posting to ask now.">may be closed</span>'
+        : j.verified_at && Date.now() / 1000 - j.verified_at < 3 * 86400 ? `<span class="chip" title="The job site confirmed this posting was open at ${fmtWhen(j.verified_at)}">verified ${fmtSpan(Date.now() / 1000 - j.verified_at)} ago</span>` : ''}
+      <span class="chip quiet" title="Tier: the kind of employer (see the tier filter)">tier ${j.tier}</span>
+      ${j.tier !== "S" && (j.tiers || "").split(",").map(t => t.trim()).includes("S") ? '<span class="chip quiet">startup</span>' : ''}
+      ${FAMILIES[j.family] && j.family !== "non_tech" ? `<span class="chip quiet">${esc(FAMILIES[j.family])}</span>` : ""}
+      <span class="chip quiet" title="The resume page the bot sends for this posting">${esc((j.variant_file || j.variant || "").replace(/_/g, " ") || "Resume")}</span>
+      ${j.knockouts.map(k => `<span class="chip ko" title="${esc(KNOCKOUT_HELP[k] || "")}">${esc(k)}</span>`).join("")}
+    </div>
+    ${j.bot ? botWhy(j.bot) : ""}
+    ${heardLine(j.heard)}
+    ${(mirrorAdd.length || present.length) ? `<details class="match">
+      <summary><span class="match-h">Matches your experience</span>
+        ${[...mirrorAdd, ...present].slice(0, 8).map(m => `<span class="chip ok">${esc(m.jd_phrase)}</span>`).join("")}${
+        mirrorAdd.length + present.length > 8 ? `<span class="muted">+${mirrorAdd.length + present.length - 8}</span>` : ""}
+        ${mirrorAdd.some(m => m.evidence) ? '<span class="why">why</span>' : ""}</summary>
+      ${mirrorAdd.filter(m => m.evidence).map(m => `<div class="ev"><b>${esc(m.jd_phrase)}</b>${
+        m.status === "cert" ? " (certification)" : ""}: ${esc(m.evidence)}</div>`).join("")}
+      </details>` : ''}
+    ${skips.length ? `<div class="meta prep" title="The job description mentions these and nothing on record backs them. They do not stop you or the bot applying; they are what an interviewer might ask about.">
+      Interview prep: also mentions ${skips.map(g => esc(g.jd_phrase)).join(", ")}</div>` : ''}
+    ${asks.map(g => `<div class="meta ask">Ask yourself: ${esc(g.note)}</div>`).join("")}
+    ${!j.has_jd ? '<div class="meta muted">No job description text retrieved &mdash; open the posting to read it.</div>' : ''}
+    <div class="row">
+      ${j.url ? `<a class="act" data-jobcheck="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting &rarr;</a>`
+        : `<span class="chip" title="Created from your email: the company was named but no tracked posting existed. There is no posting URL to open.">from email only</span>`}
+      ${j.bot && j.bot.url && j.bot.url !== j.url ? `<a class="act" href="${esc(j.bot.url)}" target="_blank" rel="noopener" title="The page the bot was on">Open application form &rarr;</a>` : ""}
+      <button class="act" data-set="applied">Applied</button>
+      <button class="act" data-set="queued">Queue</button>
+      <button class="act" data-set="skipped">Skip</button>
+      <button class="act" data-set="new">Reset</button>
+      <label class="chip"><input type="checkbox" data-ref ${j.referral ? "checked" : ""}>
+        Referral</label>
+      ${j.has_jd ? '<button class="act" data-jd>Read JD</button>' : ''}
+      <button class="act${j.has_contact ? " primary" : ""}" data-people title="${j.has_contact
+        ? "You have a saved contact at this employer: write to them before applying"
+        : "Who to contact at this company for a referral, with a drafted note for each"}">${j.has_contact ? "People: you have a contact" : "People"}</button>
+      <span class="muted" style="font-size:12px">${esc(j.sources.join(", "))}</span>
+    </div>
+    <textarea class="notes${j.notes ? " has" : ""}" rows="1" placeholder="Add a note (saved when you click away)">${esc(j.notes)}</textarea>
+    <div data-jdbox></div>
+    <div data-peoplebox></div>
+  </div>`;
+}
+
+async function loadJobs(){
+  const mine = ++viewSeq;
+  const p = new URLSearchParams({view: tab, ...filters});
+  const d = await api("/api/jobs?" + p);
+  if (mine !== viewSeq) return;
+  jobs = d.jobs;
+  const bar = `<div class="filters">
+    <input type="search" id="q" placeholder="Search company or title" value="${esc(filters.q)}">
+    <details class="tierpick" id="tierpick" ${tierOpen?"open":""}>
+      <summary>${tierLabel()}</summary>
+      <div class="tiermenu">
+        <label><input type="checkbox" id="tierall" ${filters.tier===""?"checked":""}> All tiers</label>
+        ${TIERS.map(([t,l]) =>
+          `<label><input type="checkbox" class="tierchk" value="${t}" ${tierOn(t)?"checked":""}> ${l}</label>`).join("")}
+      </div></details>
+    <select id="level"><option value="">Any level</option>
+      ${[["early","Entry level & internships only"],["nosenior","Hide senior roles"]]
+        .map(([v,l]) => `<option value="${v}" ${filters.level===v?"selected":""}>${l}</option>`).join("")}</select>
+    <select id="variant"><option value="">All variants</option>
+      ${[["SWE","SWE master"],["SEC","Security"],["AII","AI infra"],["SRE","Cloud, SRE & data center"]]
+        .map(([v,l]) => `<option value="${v}" ${filters.variant===v?"selected":""}>${l}</option>`).join("")}</select>
+    <select id="family" title="The kind of work the title names, whichever resume it routes to"><option value="">All role families</option>
+      ${Object.entries(FAMILIES)
+        .map(([v,l]) => `<option value="${v}" ${filters.family===v?"selected":""}>${l}</option>`).join("")}</select>
+    <select id="area" title="The cities in settings local_area">
+      <option value="">Anywhere</option>
+      <option value="hr" ${filters.area==="hr"?"selected":""}>Home area only</option></select>
+    <select id="sort" title="Best match: score, then fit. Newest posted: the employer's posting date (else when JobFinder found it).">
+      <option value="">Best match</option>
+      <option value="newest" ${filters.sort==="newest"?"selected":""}>Newest posted</option></select>
+    <span class="muted">${d.count} shown</span>
+    ${tab === "queued" && d.count
+      ? `<button class="act" id="clearqueue">Empty queue</button>` : ""}
+    </div>`;
+  let empty = "Nothing here.";
+  if (!jobs.length) {
+    if (filters.q) empty = await searchHint();
+    else if (tab === "today")
+      empty += " That is a normal weekday result &mdash; the poller runs every 6 hours.";
+    else if (tab === "offcycle")
+      empty += " No open co-op or Winter/Spring internship clears the fit floor with these filters.";
+    else if (tab === "campus")
+      empty += " No open early-career role at a quant or trading firm clears the fit floor with these filters.";
+    else if (tab === "finance")
+      empty += " No open early-career role at a bank, fintech or crypto firm clears the fit floor with these filters.";
+    else if (tab === "hr")
+      empty += " No open role in your home area that is entry level or states no level clears the fit floor with these filters.";
+    else if (tab === "robotics")
+      empty += " No open early-career robotics or autonomy role clears the fit floor with these filters.";
+  }
+  if (mine !== viewSeq) return;
+  $("#view").innerHTML = bar + (jobs.length
+    ? jobs.map(jobCard).join("")
+    : `<div class="empty">${empty}</div>`);
+}
+
+// A company typed into "Apply today" that finds nothing is not a scan that
+// missed the company: it is usually a company whose postings are older than
+// 72 hours, or score below the bar. Say where the same search does hit, and
+// make each hit a tab switch - the query carries over.
+async function searchHint(){
+  const here = JOB_VIEWS[tab] || tab;
+  const others = Object.keys(JOB_VIEWS).filter(v => v !== tab);
+  const counts = await Promise.all(others.map(v =>
+    api("/api/jobs?" + new URLSearchParams({...filters, view: v, limit: "1000"}))
+      .then(d => d.count).catch(() => 0)));
+  const hits = others.map((v, i) => [v, counts[i]]).filter(([, n]) => n);
+  const q = `&ldquo;${esc(filters.q)}&rdquo;`;
+  if (!hits.length)
+    return `Nothing matches ${q} in ${here}, or in any other view with these filters.`;
+  return `Nothing matches ${q} in ${here}. ` + hits.map(([v, n]) =>
+    `<button class="act" data-tab="${v}">${n} in ${JOB_VIEWS[v]}</button>`).join(" ");
+}
+
+async function loadSources(){
+  const mine = ++viewSeq;
+  const d = await api("/api/sources");
+  if (mine !== viewSeq) return;
+  const rows = d.companies.sort((a,b) => b.rows - a.rows);
+  $("#view").innerHTML = `
+    <h3>Registry &mdash; ${rows.length} companies on public APIs</h3>
+    <table><thead><tr><th>Company</th><th>Platform</th><th>Tiers</th>
+      <th class="n">Rows</th><th>Note</th></tr></thead><tbody>
+    ${rows.map(c => `<tr><td><b>${esc(c.name)}</b></td>
+      <td class="muted">${esc(c.platform)}</td>
+      <td>${(c.tiers||[]).map(t => `<span class="chip">${t}</span>`).join("")}</td>
+      <td class="n ${c.rows ? "" : "skip"}">${c.rows}</td>
+      <td class="muted">${esc(c.note || "")}</td></tr>`).join("")}
+    </tbody></table>
+    <h3>Browser tier &mdash; portals with no API</h3>
+    <table><thead><tr><th>Portal</th><th>Status</th><th class="n">Links</th>
+      <th>Checked</th></tr></thead><tbody>
+    ${d.watches.length ? d.watches.map(w => `<tr>
+      <td><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.name)}</a></td>
+      <td class="${w.status === "ok" ? "" : "muted"}">${esc(w.status || "-")}</td>
+      <td class="n">${w.links}</td>
+      <td class="muted">${w.last_checked
+        ? new Date(w.last_checked*1000).toLocaleDateString() : "-"}</td></tr>`).join("")
+      : `<tr><td colspan="4" class="muted">Not checked yet &mdash; press Portals.</td></tr>`}
+    </tbody></table>`;
+}
+
+async function loadBrief(){
+  const mine = ++viewSeq;
+  const list = (await api("/api/briefs")).briefs || [];
+  if (mine !== viewSeq) return;
+  if (!list.length) {
+    $("#view").innerHTML = `<div class="empty">No brief has been rendered yet.
+      Press <b>Run daily</b>.</div>`;
+    return;
+  }
+  if (!briefState.id || !list.some(b => b.id === briefState.id))
+    briefState.id = list[0].id;
+
+  const p = new URLSearchParams({sort: briefState.sort, show: briefState.show});
+  const d = await api(`/api/brief/${briefState.id}?` + p);
+  if (mine !== viewSeq) return;
+  const b = d.brief || {};
+  const decided = (d.jobs || []).filter(j => j.status !== "new").length;
+
+  $("#view").innerHTML = `
+    <div class="filters">
+      <select id="briefpick">${list.map(x => `<option value="${x.id}" ${
+        x.id===briefState.id?"selected":""}>${x.day} &mdash; ${
+        (x.counts.apply ?? 0)} to apply, ${(x.counts.watchlist ?? 0)} watchlist</option>`).join("")}</select>
+      <select id="briefsort">${[["score","Sort: score"],["company","Sort: company"],
+        ["newest","Sort: newest"],["tier","Sort: tier"],["variant","Sort: variant"],
+        ["status","Sort: decision"]].map(([v,l]) =>
+        `<option value="${v}" ${briefState.sort===v?"selected":""}>${l}</option>`).join("")}</select>
+      <select id="briefshow">${[["all","All"],["undecided","Undecided only"],
+        ["decided","Decided only"]].map(([v,l]) =>
+        `<option value="${v}" ${briefState.show===v?"selected":""}>${l}</option>`).join("")}</select>
+      <span class="muted">${d.jobs.length} of ${b.size} &middot; ${decided} decided</span>
+      <button class="act" id="rawmd">View the .md</button>
+    </div>
+    <p class="muted">This is the snapshot of what <code>${esc(b.path||"daily_brief.md")}</code>
+    surfaced on ${esc(b.day||"")}. Accepting or denying here writes to the database
+    &mdash; the markdown file is the permanent record and is never edited.</p>
+    <div id="rawbox"></div>
+    ${d.jobs.length ? d.jobs.map(jobCard).join("")
+      : `<div class="empty">Nothing matches that filter.</div>`}`;
+}
+
+const MAIL_KIND_LABEL = {applied: "Applied", rejected: "Rejected",
+  interview: "Interview", offer: "Offer", assessment: "Assessment", followup: "Needs you", unknown: "Unclear"};
+
+// --- Assessments tab --------------------------------------------------------
+// Every online assessment, coding test, questionnaire or recorded video the
+// mail scanner found, one card per company per round, with a live countdown
+// to the deadline the email states - or, when it states none, to the
+// platform's usual window, labelled as an estimate.
+const AS_STATUS = {
+  overdue: "Deadline passed", due_soon: "Due soon", pending: "To do",
+  open: "Still open", no_deadline: "No deadline stated", past_default: "Default window passed",
+  past_target: "Past your target",
+  done: "Done", closed: "Closed", dismissed: "Dismissed", lapsed: "Timed out",
+};
+// Off the to-do list: finished, rejected, dismissed by you, or gone quiet long past its deadline.
+const AS_FINISHED = ["done", "closed", "dismissed", "lapsed"];
+
+// What each email in a card is; "new link" replaces the old one.
+const AS_PHASE = {invite: "invite", updated: "new link", reminder: "reminder",
+                  completed: "completion"};
+const emailCount = i => i.email_count != null ? i.email_count
+  : i.events.reduce((n, e) => n + (e.count || 1), 0);
+
+function fmtWhen(ts){
+  return ts ? new Date(ts*1000).toLocaleString([], {month:"short", day:"numeric",
+    hour:"numeric", minute:"2-digit"}) : "unknown";
+}
+
+function fmtSpan(sec){
+  sec = Math.abs(sec);
+  const d = Math.floor(sec/86400), h = Math.floor(sec%86400/3600), m = Math.floor(sec%3600/60);
+  if (d) return `${d}d ${h}h`;
+  if (h) return `${h}h ${m}m`;
+  return `${m}m`;
+}
+
+function countdownText(due, status, source, invited){
+  const now = Date.now()/1000;
+  if (status === "done") return {t: "Done", c: "ok"};
+  if (status === "closed") return {t: "Closed", c: "ok"};
+  if (status === "dismissed") return {t: "Dismissed", c: "ok"};
+  if (status === "lapsed") return {t: "Timed out", c: "ok"};
+  // No date to count down to (most platforms expire only if the employer
+  // says so): count up from the invite instead of inventing a deadline.
+  if (!due || status === "open" || status === "no_deadline") {
+    const waited = now - invited;
+    return {t: `${status === "open" ? "Still open" : "No deadline"} · asked ${fmtSpan(waited)} ago`,
+            c: waited > 3*86400 ? "warn" : "ok"};
+  }
+  const left = due - now;
+  // A target (no deadline in the email: aim for two days) is never "overdue".
+  if (left < 0) return source === "stated"
+    ? {t: `Overdue by ${fmtSpan(left)}`, c: "bad"}
+    : source === "target" ? {t: `Target passed ${fmtSpan(left)} ago`, c: "warn"}
+    : {t: `Default window passed ${fmtSpan(left)} ago`, c: "warn"};
+  return {t: `${fmtSpan(left)} left${source === "stated" ? "" : source === "target" ? " (target)" : " (platform default)"}`,
+          c: left < 48*3600 ? "warn" : "ok"};
+}
+
+function fmtFollowWhen(ts){
+  const d = new Date(ts * 1000), now = new Date();
+  const time = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+  const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
+  return days === 0 ? `today at ${time}` : days === 1 ? `yesterday at ${time}`
+    : `${d.toLocaleDateString([], {month: "short", day: "numeric"})} at ${time}`;
+}
+
+// Whether the employer has come back about a test since asking for it, when, and who wrote.
+function followLine(f, invited){
+  if (!f) return `<div class="todo-follow">No follow-up from them since they asked on
+    ${new Date(invited * 1000).toLocaleDateString([], {month: "short", day: "numeric"})}.</div>`;
+  const who = f.by ? `<b>${esc(f.by)}</b>` : "automatic reminder";
+  const text = f.times > 1 ? `They've followed up ${f.times} times. Last: ${who}, ${fmtFollowWhen(f.at)}.`
+    : f.by ? `${who} followed up ${fmtFollowWhen(f.at)}.` : `They sent an automatic reminder ${fmtFollowWhen(f.at)}.`;
+  return `<div class="todo-follow${f.by ? " byperson" : ""}">${text}</div>`;
+}
+
+// The same for an application, on its card in the Applied tab.
+const HEARD_WHAT = {test: "sent you a test", test_reminder: "reminded you to take the test",
+  interview: "wrote about an interview", followup: "asked you for something", offer: "sent you an offer"};
+function heardLine(h){
+  if (!h) return "";
+  const day = ts => new Date(ts * 1000).toLocaleDateString([], {month: "short", day: "numeric"});
+  let text = "", tone = "";
+  if (h.at) {
+    text = `Last follow-up ${fmtFollowWhen(h.at)}: ${h.by ? `<b>${esc(h.by)}</b>` : "they"} ${HEARD_WHAT[h.what] || "wrote to you"}.`
+      + (h.times > 1 ? ` <span class="muted">${h.times} follow-ups in all.</span>` : "");
+    tone = " byperson";
+  }
+  if (h.rejected_at) { text = `Rejected ${day(h.rejected_at)}.` + (text ? " " + text : ""); tone = " bad"; }
+  if (!text) text = h.receipt_at ? `No follow-up yet. Only the automatic "thanks for applying" on ${day(h.receipt_at)}.`
+    : "No emails from them yet.";
+  return `<div class="todo-follow${tone}">${text}</div>`;
+}
+
+function gapText(sec){
+  if (sec == null) return "application email not found";
+  if (sec < 120) return "within a minute or two of applying";
+  return `${fmtSpan(sec)} after you applied`;
+}
+
+function linkHost(url){
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return "link"; }
+}
+
+// The task link from the invite (the "Start Test" button), like "Open posting"
+// on a job card, plus the email's other useful links.
+function assessLinks(i){
+  const links = i.links || [];
+  if (!links.length) return `<span class="muted">No link in the email &mdash; use the
+    company's candidate portal.</span>`;
+  const [first, ...rest] = links;
+  const finished = AS_FINISHED.includes(i.status);
+  return `<a class="linkbtn${finished ? "" : " primary"}" href="${esc(first.url)}" target="_blank"
+      rel="noopener noreferrer" title="${esc(first.text || linkHost(first.url))} &mdash; ${esc(linkHost(first.url))}">
+      ${finished ? "Open assessment link" : "Open assessment"} &rarr;</a>
+    ${rest.slice(0, 3).map(l => `<a class="linkbtn" href="${esc(l.url)}" target="_blank"
+      rel="noopener noreferrer" title="${esc(linkHost(l.url))}">${esc(l.text || linkHost(l.url))}</a>`).join("")}`;
+}
+
+// "Read the email": loads the stored text and links the first time it opens.
+function readEmail(id){
+  return `<details class="mailread" data-readid="${esc(id)}"><summary>Read the email</summary>
+    <div class="mailtext">Loading&hellip;</div></details>`;
+}
+
+document.addEventListener("toggle", async e => {
+  const d = e.target;
+  if (!(d instanceof HTMLDetailsElement) || !d.open || !d.dataset.readid || d.dataset.loaded) return;
+  d.dataset.loaded = "1";
+  const r = await api("/api/mail/event?" + new URLSearchParams({id: d.dataset.readid}));
+  const box = d.querySelector(".mailtext");
+  if (!r || r.error) { box.textContent = (r && r.error) || "Could not load this email."; return; }
+  const attemptEvidence = {manual: "manually linked", requisition: "requisition ID", linked_title: "linked job title",
+    recent_title: "recent matching job title", receipt: "confirmation email", recent_receipt: "confirmation email"};
+  const attempt = r.attempt;
+  const linked = attempt ? `<div class="muted">Application attempt &middot; ${fmtWhen(attempt.submitted_at)}
+    ${attempt.time_source === "submit_marker" ? "" : " (estimated)"} &middot;
+    ${esc(attemptEvidence[attempt.evidence] || "")}</div>` : "";
+  box.innerHTML = `<div class="muted">${esc(r.from_addr || "")} &middot; ${fmtWhen(r.received_at)}</div>${linked}
+    <b>${esc(r.subject || "")}</b>\n\n${esc(r.text)}${r.full ? "" :
+      `\n\n<span class="muted">(Only the first part of this email was kept. Re-scan to store all of it.)</span>`}
+    ${(r.links || []).length ? `<div class="row">${r.links.map(l =>
+      `<a class="linkbtn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"
+         title="${esc(linkHost(l.url))}">${esc(l.text || linkHost(l.url))} &rarr;</a>`).join("")}</div>` : ""}`;
+}, true);
+
+function assessCard(i){
+  const cd = countdownText(i.due_at, i.status, i.due_source, i.invited_at);
+  const what = [i.platforms.join(" / "), i.type_labels.join(" + "), i.minutes]
+    .filter(Boolean).join(" &middot; ");
+  const doneHow = i.completed_via === "email"
+      ? `Completed ${fmtWhen(i.completed_at)} (found in the email &ldquo;${esc((i.events.find(e => e.phase === "completed") || {}).subject || "")}&rdquo;)`
+    : i.completed_via === "result"
+      ? `Taken: the employer's ${fmtWhen(i.completed_at)} email cites your assessment results`
+    : i.completed_via === "later_email"
+      ? `Taken: the employer moved this application on ${fmtWhen(i.completed_at)}`
+    : `Marked done by you ${fmtWhen(i.done_at)}`;
+  const closedNote = i.status === "done"
+    ? doneHow + (i.rejected_at ? ` &middot; rejected ${fmtWhen(i.rejected_at)}` : "")
+    : i.status === "closed" ? `Closed: rejected ${fmtWhen(i.rejected_at)}`
+    : i.status === "lapsed" ? (i.due_source === "stated"
+        ? `Timed out: the deadline was ${fmtWhen(i.due_at)} and they haven't written since.`
+        : `Timed out: no deadline was given and nothing has come about it in a month.`)
+    : i.status === "dismissed" ? `Dismissed by you ${fmtWhen(i.dismissed_at)}. No email was touched;
+        bring it back any time.` : "";
+  const resultsNote = (i.results || []).map(x =>
+    `<div class="as-line">Rejected${x.role ? ` for <b>${esc(x.role)}</b>` : ""}
+      ${fmtWhen(x.at)}${x.after_assessment ? " &mdash; based on the assessment result" : ""}</div>`).join("");
+  return `<div class="as-card ${i.status}">
+    <div class="as-head">
+      <div><b>${esc(i.company || "Unknown company")}</b>
+        <span class="chip">${AS_STATUS[i.status] || i.status}</span></div>
+      <span class="countdown ${cd.c}" data-due="${i.due_at}" data-status="${i.status}"
+        data-source="${i.due_source}" data-invited="${i.invited_at}">${cd.t}</span>
+    </div>
+    ${i.roles.length ? `<div class="as-line">${i.roles.length > 1
+      ? `<b>${i.roles.length} applications:</b> ` : ""}${i.roles.map(esc).join(" &middot; ")}</div>` : ""}
+    ${(i.postings || []).map(p => `<div class="as-line"><b>Prepare for:</b>
+      ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}
+      &middot; ${p.tracked ? `applied ${p.applied_at ? fmtWhen(p.applied_at) : "?"} by ${esc(p.by)}`
+        : '<span class="muted">closest posting we track; not marked applied (mark it Applied so mail links to it)</span>'}
+      ${p.have.length ? `<br><span class="muted">Asks for and you have:</span> ${p.have.map(x => `<span class="chip">${esc(x)}</span>`).join(" ")}` : ""}
+      ${p.lack.length ? `<br><span class="muted">Asks for, not in your fact base (worth reading up on):</span> ${p.lack.map(x => `<span class="chip">${esc(x)}</span>`).join(" ")}` : ""}
+      </div>`).join("") || (i.roles.length ? '<div class="as-line muted">No tracked posting found for this one: search the role title under Applied.</div>' : "")}
+    <div class="as-line">${what || "assessment"}</div>
+    <div class="as-line">Applied <b>${i.applied_at ? fmtWhen(i.applied_at) : "?"}</b>
+      &rarr; asked <b>${fmtWhen(i.invited_at)}</b> (${gapText(i.gap_seconds)})
+      ${i.due_at ? `&rarr; ${i.due_source === "target" ? "aim by" : "due"} <b>${fmtWhen(i.due_at)}</b>` : ""}
+      ${i.due_source === "stated"
+        ? `(the email says: &ldquo;${esc(i.due_words)}&rdquo;)` : ""}</div>
+    ${i.due_source !== "stated" && !AS_FINISHED.includes(i.status)
+      ? `<div class="as-line">${esc(i.due_words)}</div>` : ""}
+    ${i.status === "open" ? `<div class="as-line">The company sent a reminder on
+      ${fmtWhen(i.last_reminder_at)}, so it is still open &mdash; do it now.</div>` : ""}
+    ${["no_deadline", "past_default", "past_target"].includes(i.status) ? `<div class="as-line">Open the
+      link or the candidate portal; if it still works, do it now.</div>` : ""}
+    ${closedNote ? `<div class="as-line">${closedNote}</div>` : ""}
+    ${resultsNote}
+    ${AS_FINISHED.includes(i.status) ? `<div class="as-line">How it ended:
+      <select data-assessresult="${esc(i.key)}" title="Left alone, this is read from your mail.">
+        <option value="" ${i.result_source === "owner" ? "" : "selected"}>${i.result_source === "owner" ? "Read it from my mail"
+          : `${esc(AS_RESULT[i.result] || "Unknown")} (read from your mail)`}</option>
+        ${Object.entries(AS_RESULT).map(([k, l]) =>
+          `<option value="${k}" ${i.result_source === "owner" && i.result === k ? "selected" : ""}>${l}</option>`).join("")}
+      </select>${i.result_note ? ` <span class="muted">${esc(i.result_note)}</span>` : ""}</div>`
+      : `<div class="as-line muted">${i.last_practice
+          ? `Last timed practice ${fmtWhen(i.last_practice.at)}${i.last_practice.platform ? ` (${esc(i.last_practice.platform)}${i.last_practice.same_platform ? "" : ", another format"})` : ""}${i.last_practice.solved != null ? `, ${i.last_practice.solved}${i.last_practice.total != null ? " of " + i.last_practice.total : ""} solved` : ""}.`
+          : ""}</div>`}
+    <div class="row">
+      ${i.status === "dismissed"
+        ? `<button class="act" data-assessdismiss="0" data-key="${esc(i.key)}">Bring back to To do</button>`
+        : i.status === "lapsed"
+        ? `<button class="act" data-assessdone="${esc(i.key)}" title="You took it.">I did it</button>`
+        : ["done","closed"].includes(i.status)
+        ? (i.done_at ? `<button class="act" data-assessundo="${esc(i.key)}">Not done yet</button>` : "")
+        : `<button class="act primary" data-assessdone="${esc(i.key)}"
+             title="You took it. The countdown stops; undo any time.">I did it</button>
+           <button class="act" data-assessdismiss="1" data-key="${esc(i.key)}"
+             title="You are not going to do this one. It leaves To do, the badge and the daily brief; nothing is deleted and you can bring it back.">Dismiss</button>`}
+    </div>
+    <div class="row">${assessLinks(i)}</div>
+    <details class="mailgroup"><summary><span class="caret">&#9656;</span>${emailCount(i)}
+      email(s): ${Object.keys(AS_PHASE).map(p => [p, i.events.filter(e => e.phase === p)
+          .reduce((n, e) => n + (e.count || 1), 0)])
+        .filter(([, n]) => n).map(([p, n]) => `${n} ${AS_PHASE[p]}${n === 1 ? "" : "s"}`)
+        .join(", ")} &mdash; click to read</summary><div class="as-events">${i.events.map(e =>
+        `<div>${fmtWhen(e.received_at)} &middot; <b>${esc(AS_PHASE[e.phase] || e.phase)}</b>
+         ${(e.count || 1) > 1 ? `<span class="muted" title="The same email, once per application">&times;${e.count}</span>` : ""}
+         &middot; ${esc(e.subject)} ${readEmail(e.id)}</div>`).join("")}
+    </div></details>
+  </div>`;
+}
+
+// The Assessments section of the Mail tab. Filters: to do, completed (a completion email or your "I did it"), closed
+// (rejected), all.
+let asFilter = "done";
+const AS_FILTERS = [
+  ["todo", "To do", i => !AS_FINISHED.includes(i.status)],
+  ["done", "Completed", i => i.status === "done"],
+  ["closed", "Closed", i => i.status === "closed"],
+  ["lapsed", "Timed out", i => i.status === "lapsed"],
+  ["dismissed", "Dismissed", i => i.status === "dismissed"],
+  ["all", "All", () => true],
+];
+
+// How a round ended (assessments.RESULTS), and the log of timed practice sets.
+const AS_RESULT = {passed: "Moved forward", failed: "Not moved forward", no_word: "Taken, no word yet",
+  missed: "Missed the deadline", rejected_first: "Rejected before you took it", not_taken: "Not taken"};
+
+function practiceBox(d){
+  const s = d.stats || {}, log = d.practice || [];
+  const rows = log.slice(0, 5).map(p => `<div class="as-line">${fmtWhen(p.at)}
+      ${p.platform ? `&middot; ${esc(p.platform)}` : ""}${p.minutes != null ? ` &middot; ${p.minutes} min` : ""}
+      ${p.solved != null ? `&middot; ${p.solved}${p.total != null ? " of " + p.total : ""} solved` : ""}
+      ${p.note ? `&middot; <span class="muted">${esc(p.note)}</span>` : ""}
+      <button class="act" data-practicedel="${p.id}" title="Remove this entry">Remove</button></div>`).join("");
+  return `<div class="practice people">
+    <h5>Timed practice &mdash; ${s.practice_week || 0} set${s.practice_week === 1 ? "" : "s"} in the last 7 days${
+      s.practice_last_at ? `, the last ${fmtWhen(s.practice_last_at)}` : ", none logged yet"}</h5>
+    <div class="row">
+      <input data-pr="platform" placeholder="Format (CodeSignal, HackerRank...)" size="24">
+      <input data-pr="minutes" placeholder="Minutes" size="7" inputmode="numeric">
+      <input data-pr="solved" placeholder="Solved" size="6" inputmode="numeric">
+      <input data-pr="total" placeholder="Of" size="4" inputmode="numeric">
+      <input data-pr="note" placeholder="What went wrong or right" size="34">
+      <button class="act primary" id="practiceadd">Log a set</button>
+    </div>
+    ${rows}</div>`;
+}
+
+// Finished assessments, their results and the practice log: history, folded away.
+function pastAssessments(d){
+  if (!d || !d.items) {
+    return `<div class="empty">The server running this page is older than the page. Stop it with ctrl-c and run
+      <code>python -m jobfinder serve</code> again to see your assessments.</div>`;
+  }
+  const s = d.stats || {};
+  const filters = AS_FILTERS.slice(1);
+  const [, , keep] = filters.find(f => f[0] === asFilter) || filters[0];
+  const shown = d.items.filter(keep);
+  const past = d.items.filter(i => AS_FINISHED.includes(i.status)).length;
+  const chips = filters.map(([k, label, f]) =>
+    `<button class="chip mailchip${asFilter === k ? " on" : ""}" data-asfilter="${k}">
+       ${d.items.filter(f).length} ${label.toLowerCase()}</button>`).join("");
+  return `<details class="mailsec" id="mailsec-past" data-keep${keptOpen("mailsec-past")}>
+    <summary><b>Past assessments (${past})</b> <span class="muted">&middot; ${s.taken || 0} taken: ${s.passed || 0} moved
+      forward, ${s.failed || 0} not, ${s.no_word || 0} no word yet &middot; ${s.missed || 0} missed &middot;
+      ${s.rejected_first || 0} rejected first &middot; ${s.not_taken || 0} not taken &middot; practice log</span></summary>
+    ${practiceBox(d)}
+    <div class="filters">${chips}</div>
+    ${shown.length ? asGroups(shown) : '<div class="empty">None.</div>'}
+  </details>`;
+}
+
+// The list in the order to act on it: what is due or past due, what has a
+// deadline further out, what states none, then everything finished. The
+// server already sorts within each (by deadline, then oldest invite).
+const AS_GROUPS = [
+  ["Do now", ["overdue", "due_soon", "open"]],
+  ["To do, with a deadline", ["pending"]],
+  ["No deadline stated &mdash; check the link", ["no_deadline", "past_default", "past_target"]],
+  ["Finished", ["done", "closed", "lapsed"]],
+  ["Dismissed", ["dismissed"]],
+];
+
+function asGroups(items){
+  const groups = AS_GROUPS.map(([label, sts]) => [label, items.filter(i => sts.includes(i.status))])
+    .filter(([, g]) => g.length);
+  if (groups.length < 2) return items.map(assessCard).join("");
+  return groups.map(([label, g]) => `<h4 class="as-group">${label}
+    <span class="muted">${g.length}</span></h4>${g.map(assessCard).join("")}`).join("");
+}
+
+// Tick every countdown on the page; cheap, and it keeps "3h 12m left" honest.
+setInterval(() => {
+  document.querySelectorAll(".countdown[data-due]").forEach(el => {
+    const cd = countdownText(+el.dataset.due, el.dataset.status, el.dataset.source,
+                             +el.dataset.invited);
+    el.textContent = cd.t;
+    el.className = "countdown " + cd.c;
+  });
+}, 30000);
+
+function mailEventRow(ev, {suggest} = {}){
+  const when = ev.received_at
+    ? new Date(ev.received_at*1000).toLocaleDateString() : "date unknown";
+  return `<div class="ask-card" data-event="${esc(ev.id)}">
+    <div class="row" style="justify-content:space-between">
+      <b>${MAIL_KIND_LABEL[ev.kind] || ev.kind}</b>
+      <span class="muted">${when} &middot; ${esc(ev.classifier)}
+        (${Math.round((ev.confidence||0)*100)}%)</span>
+    </div>
+    <div class="meta">${esc(ev.from_addr)} &mdash; ${esc(ev.subject)}</div>
+    ${readEmail(ev.id)}
+    ${suggest ? `
+      <div class="meta">${ev.company_guess
+        ? `Read as <b>${esc(ev.company_guess)}</b>${ev.title_guess ? " &mdash; " + esc(ev.title_guess) : ""},
+           but no tracked posting for that company is in the database.`
+        : "No company could be read from this email."}</div>
+      <div class="row">
+        <input type="search" placeholder="Search a job to link this to&hellip;"
+               data-linksearch style="flex:1;min-width:240px">
+        ${ev.classifier === "manual" ? `<span class="chip">dismissed</span>`
+          : `<button class="act" data-dismiss="${esc(ev.id)}"
+               title="Mark this as not job mail. It stays in the archive as 'unclear' and no automatic pass will relabel it.">Not job mail</button>`}
+      </div>
+      <div data-suggestions></div>` : ""}
+  </div>`;
+}
+
+// A job with a long email thread (LinkedIn digest-style back-and-forth,
+// or several status updates) used to print every row inline - scroll past
+// several of these and the tab was mostly other people's threads. Two or
+// fewer stays inline; more collapses behind a <details> so the page loads
+// short and expands only on request.
+const MAIL_INLINE_EVENTS = 2;
+
+function mailGroupCard(g){
+  const head = `<b>${esc(g.company)}</b> &mdash; ${esc(g.title)}${
+    g.source === "mail" ? ` <span class="chip" title="No tracked posting existed for this company, so the email was attached to a placeholder row (status Applied, dated from the email). It never appears in Apply today.">from email only</span>` : ""}`;
+  if (g.events.length <= MAIL_INLINE_EVENTS) {
+    return `<div class="ask-card">${head}${g.events.map(mailEventRow).join("")}</div>`;
+  }
+  const shown = g.events.slice(0, MAIL_INLINE_EVENTS);
+  const rest = g.events.slice(MAIL_INLINE_EVENTS);
+  return `<div class="ask-card">${head}
+    ${shown.map(mailEventRow).join("")}
+    <details class="mailgroup">
+      <summary><span class="caret">&#9656;</span>${rest.length} more email(s) &mdash; click to expand</summary>
+      ${rest.map(mailEventRow).join("")}
+    </details>
+  </div>`;
+}
+
+function mailChip(kind, label, count){
+  const on = mailKind === kind;
+  return `<button class="chip mailchip${on ? " on" : ""}" data-mailkind="${kind}"
+    title="Click to show only ${label} emails${on ? " &mdash; click again to clear" : ""}">
+    ${count||0} ${label}</button>`;
+}
+
+// "To do": what an employer asks of you (a task, an interview, an offer, a question), then the assessments to take.
+let fuClosed = false, maybeShown = 15, mailQ = "";
+const FU_KIND = {followup: "Needs you", interview: "Interview", offer: "Offer"};
+const FU_STATE = {done: "done", dismissed: "dismissed", closed: "closed: a rejection followed"};
+
+// A To do card.
+function todoLink(l, primary){
+  return l && l.url ? `<a class="linkbtn${primary ? " primary" : ""}" href="${esc(l.url)}" target="_blank"
+    rel="noopener noreferrer" title="${esc(linkHost(l.url))}">${esc(l.label || linkHost(l.url))}${primary ? " &rarr;" : ""}</a>` : "";
+}
+
+function signinLine(s){
+  if (!s || !s.email) return "";
+  // The application went in without an account and the employer asks for one.
+  if (s.create) return `<div class="todo-how">No account exists here yet: the application went in without one.
+    Choose <b>Create Account</b> and use <b>${esc(s.email)}</b> (the address the employer wrote to)${s.password
+      ? ` with ${esc(s.password)}` : ""}, then open the application under My Submitted Applications.</div>`;
+  const made = s.made_by_bot
+    ? ` The bot made this account on ${new Date(s.made_by_bot * 1000).toLocaleDateString([], {month: "short", day: "numeric"})}.`
+    : s.made_by_owner ? " You made this account; signing in through the employer's link also attaches the application to it."
+    : s.recorded === false ? " No account is on record for this site; if the password is refused, use its Forgot password." : "";
+  return `<div class="todo-how">Sign in as <b>${esc(s.email)}</b>${s.password ? ` with ${esc(s.password)}` : ""}.${made}</div>`;
+}
+
+function todoCard(c){
+  return `<div class="todo ${c.tone || ""}">
+    <div class="todo-head">
+      <div style="flex:1;min-width:230px">
+        <div class="todo-what">${esc(c.action)}</div>
+        <div class="todo-who"><b>${esc(c.company || "Unknown company")}</b>${c.role
+          ? ` <span class="role">&middot; ${esc(c.role)}</span>` : ""}</div>
+      </div>
+      ${c.when}
+    </div>
+    ${c.follow || ""}
+    ${c.warn ? `<div class="todo-warn">${c.warn}</div>` : ""}
+    ${signinLine(c.signin)}
+    <div class="row">${todoLink(c.open, c.live)}${c.buttons}</div>
+    <details class="todo-more" id="todo-${esc(c.key)}" data-keep${keptOpen("todo-" + c.key)}><summary>Details</summary>${c.details}</details>
+  </div>`;
+}
+
+function fuCard(i){
+  const open = i.status === "open";
+  const asked = Math.max(0, Date.now() / 1000 - (i.last_at || 0));
+  const day = at => at ? new Date(at * 1000).toLocaleDateString() : "date unknown";
+  return todoCard({
+    key: i.key, action: i.action || i.subject, company: i.company, role: i.role, signin: i.signin, open: i.open,
+    live: open, tone: open ? (i.kind === "followup" ? "soon" : "") : "shut",
+    when: `<span class="countdown ${open ? "ok" : ""}" style="font-size:13.5px">${open
+      ? (i.interview_at > Date.now() / 1000 ? `in ${fmtSpan(i.interview_at - Date.now() / 1000)}` : `asked ${fmtSpan(asked)} ago`)
+      : esc(FU_STATE[i.status] || i.status)}</span>`,
+    warn: i.spam ? "From your spam folder: check the sender before opening a link." : "",
+    buttons: open ? `<button class="act" data-fu="${esc(i.key)}" data-fuset="done">Done</button>
+          <button class="act" data-fu="${esc(i.key)}" data-fuset="dismissed" title="Not something to act on. Nothing is deleted.">Dismiss</button>`
+      : i.status === "closed" ? `<button class="act" data-fu="${esc(i.key)}" data-fuset="dismissed">Dismiss</button>`
+      : `<button class="act" data-fu="${esc(i.key)}" data-fuset="reopen">Reopen</button>`,
+    details: `<div class="as-line">${esc(i.subject)}</div>
+      <div class="as-line">${i.events.length > 1 ? `${i.events.length} emails since ${day(i.first_at)}; the newest ${day(i.last_at)}`
+        : `Received ${day(i.last_at)}`}</div>
+      ${readEmail(i.events[i.events.length - 1].id)}
+      <div class="row">${todoLink(i.email_link)}</div>`,
+  });
+}
+
+function todoAssessCard(i){
+  const cd = countdownText(i.due_at, i.status, i.due_source, i.invited_at);
+  const late = cd.c === "bad" || (i.due_at && i.due_at - Date.now() / 1000 < 24 * 3600 && i.due_source === "stated");
+  const roles = i.roles.length ? i.roles.join(" · ") : (i.postings || []).map(p => p.title).join(" · ");
+  const due = i.due_at ? `<br><span class="muted" style="font-weight:400;font-size:12.5px">${i.due_source === "stated" ? "due"
+    : i.due_source === "target" ? "no deadline given; aim by" : "likely due"}
+    ${fmtWhen(i.due_at)}</span>` : "";
+  const prepare = (i.postings || []).map(p => `<div class="as-line"><b>Prepare for:</b>
+      ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}
+      ${p.have.length ? `<br><span class="muted">Asks for and you have:</span> ${p.have.map(x => `<span class="chip">${esc(x)}</span>`).join(" ")}` : ""}
+      ${p.lack.length ? `<br><span class="muted">Asks for, not in your fact base:</span> ${p.lack.map(x => `<span class="chip">${esc(x)}</span>`).join(" ")}` : ""}
+      </div>`).join("");
+  const last = i.last_practice;
+  return todoCard({
+    key: i.key, action: i.action || "Take the assessment", company: i.company, role: roles, signin: i.signin,
+    open: i.open, live: true, tone: late ? "late" : cd.c === "warn" || i.due_at ? "soon" : "",
+    when: `<span style="text-align:right"><span class="countdown ${cd.c}" data-due="${i.due_at}" data-status="${i.status}"
+        data-source="${i.due_source}" data-invited="${i.invited_at}">${cd.t}</span>${due}</span>`,
+    follow: followLine(i.follow_up, i.invited_at),
+    buttons: `<button class="act" data-assessdone="${esc(i.key)}" title="You took it. The countdown stops; undo any time.">I did it</button>
+      <button class="act" data-assessdismiss="1" data-key="${esc(i.key)}"
+        title="You are not going to do this one. It leaves To do; nothing is deleted.">Dismiss</button>`,
+    details: `<div class="as-line">${esc(i.due_words || "")}</div>
+      <div class="as-line">Applied <b>${i.applied_at ? fmtWhen(i.applied_at) : "?"}</b> &rarr; asked <b>${fmtWhen(i.invited_at)}</b></div>
+      ${prepare}
+      ${last ? `<div class="as-line">Last timed practice ${fmtWhen(last.at)}${last.solved != null ? `, ${last.solved} solved` : ""}.</div>` : ""}
+      ${i.open ? "" : '<div class="as-line">No link in the email: use the company\'s candidate portal.</div>'}
+      <div class="row">${(i.links || []).filter(l => i.open && l.url !== i.open.url).slice(0, 4)
+        .map(l => todoLink({url: l.url, label: l.text})).join("")}</div>
+      <div class="as-events">${i.events.map(e => `<div>${fmtWhen(e.received_at)} &middot; ${esc(e.subject)} ${readEmail(e.id)}</div>`).join("")}</div>`,
+  });
+}
+
+// To do: what employers ask of you and the assessments still to take, one list with one count.
+function todoSection(fu, as){
+  const items = (fu && fu.items) || [];
+  const open = items.filter(i => i.status === "open"), shut = items.filter(i => i.status !== "open");
+  const tests = ((as && as.items) || []).filter(i => !AS_FINISHED.includes(i.status));
+  const both = open.length && tests.length;
+  const head = (label, n) => both ? `<h4 class="as-group">${label} <span class="muted">${n}</span></h4>` : "";
+  return `<h3>To do (${open.length + tests.length})</h3>
+    ${head("From employers", open.length)}${open.map(fuCard).join("")}
+    ${head("Assessments to take", tests.length)}${tests.map(todoAssessCard).join("")}
+    ${open.length + tests.length ? "" : '<div class="empty">Nothing to do.</div>'}
+    ${shut.length ? `<div class="row"><button class="act" id="fuclosed">${fuClosed ? "Hide" : "Show"} ${shut.length}
+      closed employer item${shut.length === 1 ? "" : "s"}</button></div>${fuClosed ? shut.map(fuCard).join("") : ""}` : ""}`;
+}
+
+const mailOpen = new Set();
+const keptOpen = id => mailOpen.has(id) ? " open" : "";
+
+// "Possibly missed": mail a trained classifier would call job mail and the rules did not (second_opinion.py).
+function maybeSection(d){
+  if (!d || !d.available) return `<p class="muted">The "May be job mail" list needs scikit-learn (pip install scikit-learn).</p>`;
+  if (!d.total) return "";
+  return `<h4 class="as-group">May be job mail <span class="muted">${d.total}</span></h4>
+    <p class="muted">Filed as "unclear" by the rules, but they read like job mail to a check trained on your own
+      archive. Say which is which; your answer sticks.</p>
+    ${d.items.slice(0, maybeShown).map(m => `<div class="ask-card" data-maybecard="${esc(m.id)}">
+      <div class="meta">${m.received_at ? new Date(m.received_at * 1000).toLocaleDateString() : ""} &middot;
+        ${esc(m.from_addr)} &mdash; ${esc(m.subject)}${m.spam ? ' <span class="chip">spam folder</span>' : ""}</div>
+      <div class="meta muted">${esc((m.snippet || "").slice(0, 160))}</div>
+      ${readEmail(m.id)}
+      <div class="row">
+        <select data-maybekind>
+          <option value="followup">Needs you</option><option value="assessment">Assessment</option>
+          <option value="interview">Interview</option><option value="offer">Offer</option>
+          <option value="rejected">Rejection</option><option value="applied">Application received</option></select>
+        <button class="act" data-maybe="${esc(m.id)}">Job mail</button>
+        <button class="act" data-maybeno="${esc(m.id)}">Not job mail</button></div></div>`).join("")}
+    ${d.items.length > maybeShown ? `<div class="row"><button class="act" id="maybemore">Show more</button></div>` : ""}`;
+}
+
+const mailParams = extra => {
+  const p = {...extra};
+  if (mailKind) p.kind = mailKind;
+  if (mailQ) p.q = mailQ;
+  return "?" + new URLSearchParams(p);
+};
+const moreButton = (section, next) => next
+  ? `<div class="row"><button class="act" data-mailmore="${section}" data-after="${esc(next)}">Show more</button></div>` : "";
+const unlinkedRows = items => items.map(ev => mailEventRow(ev, {suggest: true})).join("");
+
+async function loadMail(){
+  const mine = ++viewSeq;
+  const filtered = mailKind || mailQ;
+  const [d, as, fu, maybe] = await Promise.all([api("/api/mail" + mailParams({})), api("/api/assessments"),
+    filtered ? null : api("/api/followups"), filtered ? null : api("/api/mail/maybe")]);
+  if (mine !== viewSeq) return;
+  const counts = d.counts || {linked: 0, unmatched: 0, other: 0}, next = d.next || {};
+  const typing = document.activeElement && document.activeElement.id === "mailq";
+  const cp = (d.checkpoint || [])[0];
+  const t = d.tally || {};
+  const rate = t.response_rate == null ? "" :
+    `<span class="chip" title="Rejected + interview + offer, as a share of applied">
+      ${Math.round(t.response_rate*100)}% heard back</span>`;
+  const sorting = counts.unmatched + ((maybe && maybe.total) || 0);
+  const showing = [mailKind ? `only <b>${esc(MAIL_KIND_LABEL[mailKind] || mailKind)}</b> emails` : "",
+                   mailQ ? `mail matching <b>${esc(mailQ)}</b>` : ""].filter(Boolean).join(", ");
+  $("#view").innerHTML = `
+    <div class="filters" style="align-items:center">
+      <button class="act primary" data-run="mailscan"
+        title="Fetch mail since the last scan. The dashboard also scans by itself when new mail arrives.">Scan mail</button>
+      <input type="search" id="mailq" value="${esc(mailQ)}" style="flex:1;min-width:220px"
+        placeholder="Search all mail by sender or subject&hellip;">
+      <span class="muted" title="Yahoo Mail, read-only. The archive only grows; nothing in the mailbox is changed.">${cp
+        ? `Last scanned ${new Date(cp.last_scanned_at*1000).toLocaleString()}` : "Never scanned yet"}</span>
+    </div>
+    ${!d.configured ? `<p class="muted">No archive yet &mdash; press Scan mail.</p>` : ""}
+    ${filtered ? "" : todoSection(fu, as)}
+
+    <h3>Applications (${counts.linked})</h3>
+    <div class="filters" title="Each chip counts emails; click one to show only those, again to clear.">
+      ${mailChip("applied", "received", (t.emails||{}).applied)}
+      ${mailChip("rejected", "rejected", (t.emails||{}).rejected)}
+      ${mailChip("interview", "interview", (t.emails||{}).interview)}
+      ${mailChip("offer", "offer", (t.emails||{}).offer)}
+      ${mailChip("assessment", "assessment", (t.emails||{}).assessment)}
+      ${mailChip("followup", "to do", (t.emails||{}).followup)}
+      ${mailChip("unknown", "unclear", (t.emails||{}).unknown)}
+      ${rate}
+    </div>
+    ${filtered ? `<p class="muted">Showing ${showing}. <button class="act" id="mailclear">Clear</button></p>` : ""}
+    <div id="mail-linked">${d.groups.map(mailGroupCard).join("")
+      || `<div class="empty">Nothing matched${filtered ? " for this filter" : " yet"}.</div>`}</div>
+    ${moreButton("linked", next.linked)}
+
+    ${filtered ? "" : pastAssessments(as)}
+
+    <details class="mailsec" id="mailsec-sort" data-keep${filtered ? " open" : keptOpen("mailsec-sort")}>
+      <summary><b>Needs sorting (${sorting})</b> <span class="muted">&middot; job mail not linked to a posting${
+        maybe && maybe.total ? ", and mail that may be job mail" : ""}</span></summary>
+      <h4 class="as-group">Job mail not linked to a posting <span class="muted">${counts.unmatched}</span></h4>
+      <p class="muted">Search for the right posting, or leave them.</p>
+      <div id="mail-job">${unlinkedRows(d.unmatched)
+        || `<div class="empty">Nothing unlinked${filtered ? " for this filter" : ""}.</div>`}</div>
+      ${moreButton("job", next.job)}
+      ${filtered ? "" : maybeSection(maybe)}
+    </details>
+
+    ${counts.other ? `<details class="mailsec" id="mailother" data-keep${filtered ? " open" : keptOpen("mailother")}>
+      <summary><b>Other mail, not about a job (${counts.other})</b></summary><div id="mail-other"></div></details>` : ""}
+    <div class="filters" style="margin-top:18px">
+      <button class="act" data-run="mailscan_all"
+        title="Re-walk the entire mailbox. Slower; safe to repeat, nothing is duplicated.">Scan the whole mailbox</button>
+      <button class="act" data-run="mailreapply"
+        title="Re-run the rules on every archived email and correct any whose verdict changes. No network.">Re-check classifications</button>
+    </div>`;
+  if (typing) { const box = $("#mailq"); box.focus(); box.setSelectionRange(mailQ.length, mailQ.length); }
+  if (counts.other && (filtered || mailOpen.has("mailother"))) loadOtherMail();
+}
+
+async function loadOtherMail(){
+  const box = $("#mail-other");
+  if (!box || box.dataset.loaded) return;
+  box.dataset.loaded = "1";
+  const r = await api("/api/mail" + mailParams({section: "other"}));
+  box.innerHTML = unlinkedRows(r.items || []) + moreButton("other", r.next);
+}
+document.addEventListener("toggle", e => {
+  if (e.target.dataset && "keep" in e.target.dataset) {
+    if (e.target.open) mailOpen.add(e.target.id); else mailOpen.delete(e.target.id);
+  }
+  if (e.target.id === "mailother" && e.target.open) loadOtherMail();
+}, true);
+
+// The server is a console window (JobFinder.bat): a reboot or closing the window stops it, and a browser then reopens
+// this page from its tab restore.
+let downTimer = null;
+function serverDown(){
+  $("#stats").innerHTML =
+    `<div class="stat" style="border-color:var(--bad);min-width:100%">
+       <b style="color:var(--bad)">JobFinder is not running</b>
+       <i>Its server stopped (a reboot or closing its window does that). Double-click
+       <code>JobFinder.bat</code>, or run <code>python -m jobfinder serve</code>.
+       This page reconnects by itself.</i></div>`;
+  $("#view").innerHTML = "";
+  if (!downTimer) downTimer = setInterval(async () => {
+    try { if ((await fetch("/api/summary")).ok) reloadInPlace(); } catch (e) { /* still down */ }
+  }, 4000);
+}
+
+// The server answered, but with an error (it returns {"error": ...} with a 500
+// for any exception): show that text instead of a guess about stale code.
+function serverError(msg){
+  $("#stats").innerHTML =
+    `<div class="stat" style="border-color:var(--bad);min-width:100%">
+       <b style="color:var(--bad)">The server hit an error</b>
+       <i>${esc(msg)}. Its console window has the details; closing it and double-clicking
+       <code>JobFinder.bat</code> again restarts it.</i></div>`;
+  $("#view").innerHTML = "";
+}
+
+// The server restarts itself after a code update (python -m jobfinder serve
+// watches the files); a page from the old code reloads, unless you are typing.
+let startedSeen = null;
+function newServer(started){
+  if (!started) return;
+  if (startedSeen && started !== startedSeen && !(document.activeElement || {}).matches?.("textarea, input")) {
+    reloadInPlace(); return;
+  }
+  startedSeen = startedSeen || started;
+}
+// Reload, and come back to the same place: tab, filters, sub-view and scroll.
+function reloadInPlace(){
+  try {
+    sessionStorage.setItem("jf_resume", JSON.stringify({tab, filters, mailKind, briefState, botFilter, leftState, leftSort, leftQ, leftLimit,
+      scroll: window.scrollY, at: Date.now()}));
+  } catch (e) { /* private window: the tab alone is still remembered */ }
+  location.reload();
+}
+function resumeAfterReload(){
+  let r = null;
+  try { r = JSON.parse(sessionStorage.getItem("jf_resume") || "null"); sessionStorage.removeItem("jf_resume"); }
+  catch (e) { r = null; }
+  if (!r || Date.now() - (r.at || 0) > 120000) return;       // only the reload that was just asked for
+  if (r.tab && GROUP_OF[r.tab]) tab = r.tab;
+  if (r.filters) filters = {...filters, ...r.filters};
+  if (r.mailKind !== undefined) mailKind = r.mailKind;
+  if (r.briefState) briefState = {...briefState, ...r.briefState};
+  if (typeof r.botFilter === "string") botFilter = r.botFilter;
+  if (typeof r.leftState === "string") { leftState = r.leftState; leftSort = r.leftSort || ""; leftQ = r.leftQ || ""; leftLimit = r.leftLimit || 50; }
+  resumeScroll = r.scroll || 0;
+}
+setInterval(async () => {
+  try { const s = await api("/api/summary"); newServer(s.server_started); } catch (e) { /* restarting */ }
+}, 20000);
+
+// The tab whose view is on the page. Moving to another tab, the old view was still on the page for the seconds the
+// new one took, readable as if it were the new one: after a short moment a placeholder naming the tab takes its
+// place. A refresh of the same tab keeps its view (dimmed) instead.
+let shownTab = null;
+const TAB_NAME = Object.fromEntries(NAV.flatMap(([, tabs]) => tabs));
+async function render(){
+  const seq = ++renderSeq;
+  renderNav();
+  document.body.classList.add("busy");     // dim the old view and run the bar until the new one is in
+  if (shownTab !== tab) {
+    const want = tab;
+    setTimeout(() => {
+      if (seq === renderSeq && document.body.classList.contains("busy") && shownTab !== want)
+        $("#view").innerHTML = `<div class="loading">Loading ${esc(TAB_NAME[want] || want)}&hellip;</div>`;
+    }, 300);
+  }
+  try {
+    sum = await api("/api/summary");
+    if (seq !== renderSeq) return;         // a newer click took over while this waited
+    newServer(sum.server_started);
+    if (sum.error) return serverError(sum.error);
+    renderNav();          // again, now that the summary carries the assessment count
+    renderStats();
+    if (tab === "sources") return await loadSources();
+    if (tab === "brief") return await loadBrief();
+    if (tab === "mail") return await loadMail();
+    if (tab === "pipeline") return await loadPipeline();
+    if (tab === "people") return await loadPeople();
+    if (tab === "answers") return await loadAnswers();
+    if (tab === "bot") return await loadBot();
+    return await loadJobs();
+  } catch (e) {
+    if (e instanceof TypeError && /fetch|network/i.test(e.message)) return serverDown();
+    throw e;
+  } finally {
+    if (seq === renderSeq) {
+      document.body.classList.remove("busy");
+      shownTab = tab;
+      if (resumeScroll !== null) {                      // once, after the first view of a reloaded page is in
+        const y = resumeScroll; resumeScroll = null;
+        requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+    }
+  }
+}
+
+const PL_ORDER = ["Applied", "Bot", "By hand", "From email", "Acknowledged", "Assessment", "Interview", "Offer",
+                  "Still in process", "Waiting (<2 weeks)", "No news (2+ weeks)", "Rejected"];
+const PL_COLOR = {"Applied": "#b4aba5", "Bot": "#8b5cf6", "By hand": "#4e79a7", "From email": "#76b7b2",
+                  "Acknowledged": "#4e79a7", "Assessment": "#76b7b2", "Interview": "#edc948", "Offer": "#59a14f",
+                  "Still in process": "#a0cbe8", "Waiting (<2 weeks)": "#f28e2b", "No news (2+ weeks)": "#bab0ac",
+                  "Rejected": "#e15759"};
+let plOpts = {how: "", days: "", split: "", by: ""};
+// What the table under the Sankey can group applications by.
+const PL_BY = {how: "how I applied", family: "kind of role", tier: "employer tier", focus: "focus segment",
+               resume: "resume page sent", revision: "resume revision sent", contact: "a saved contact at the employer"};
+try { plOpts = {...plOpts, ...JSON.parse(localStorage.getItem("jf_pipeline") || "{}")}; } catch (e) { /* private window */ }
+let plTimer = null;
+
+function sankeySVG(flows){
+  if (!flows.length) return `<p class="muted">No applications match.</p>`;
+  const names = [...new Set(flows.flatMap(f => [f.source, f.target]))];
+  const rank = n => { const i = PL_ORDER.indexOf(n); return i < 0 ? 99 : i; };
+  const col = {}; names.forEach(n => col[n] = 0);
+  for (let pass = 0; pass < names.length; pass++)               // longest path from Applied
+    for (const f of flows) col[f.target] = Math.max(col[f.target], col[f.source] + 1);
+  const inn = {}, out = {};
+  for (const f of flows) { out[f.source] = (out[f.source] || 0) + f.value; inn[f.target] = (inn[f.target] || 0) + f.value; }
+  const val = n => Math.max(inn[n] || 0, out[n] || 0);
+  const ncol = Math.max(...Object.values(col)) + 1;
+  names.forEach(n => { if (!out[n]) col[n] = ncol - 1; });      // every outcome in the last column
+  const W = 1000, H = 520, NW = 18, PAD = 22, LABEL = 175, TOP = 10, LEFT = 78;   // LEFT: the first column's label
+  const cols = [...Array(ncol)].map((_, c) => names.filter(n => col[n] === c).sort((a, b) => rank(a) - rank(b)));
+  const k = Math.min(...cols.map(ns => (H - TOP * 2 - PAD * (ns.length - 1)) / ns.reduce((s, n) => s + val(n), 0)));
+  const step = ncol > 1 ? (W - LEFT - LABEL - NW) / (ncol - 1) : 0;
+  const pos = {};
+  cols.forEach((ns, c) => {
+    let y = TOP;
+    ns.forEach(n => { pos[n] = {x: LEFT + c * step, y, h: Math.max(2, val(n) * k)}; y += pos[n].h + PAD; });
+  });
+  const sOff = {}, tOff = {};
+  const links = [...flows].sort((a, b) => pos[a.source].y - pos[b.source].y || pos[a.target].y - pos[b.target].y);
+  const bySrc = [...flows].sort((a, b) => pos[a.target].y - pos[b.target].y);
+  const sy = new Map(), ty = new Map();
+  for (const f of bySrc) { const o = sOff[f.source] || 0; sy.set(f, pos[f.source].y + o); sOff[f.source] = o + f.value * k; }
+  for (const f of links) { const o = tOff[f.target] || 0; ty.set(f, pos[f.target].y + o); tOff[f.target] = o + f.value * k; }
+  const paths = flows.map(f => {
+    const x0 = pos[f.source].x + NW, x1 = pos[f.target].x, xm = (x0 + x1) / 2, h = f.value * k;
+    const y0 = sy.get(f), y1 = ty.get(f);
+    return `<path d="M${x0},${y0} C${xm},${y0} ${xm},${y1} ${x1},${y1} L${x1},${y1 + h} C${xm},${y1 + h} ${xm},${y0 + h} ${x0},${y0 + h} Z"
+      fill="${PL_COLOR[f.target] || "#999"}" fill-opacity=".45"><title>${esc(f.source)} → ${esc(f.target)}: ${f.value}</title></path>`;
+  }).join("");
+  const nodes = names.map(n => {
+    const p = pos[n], cy = p.y + p.h / 2;
+    const first = col[n] === 0, tx = first ? p.x - 7 : p.x + NW + 7, anchor = first ? "end" : "start";
+    return `<rect x="${p.x}" y="${p.y}" width="${NW}" height="${p.h}" fill="${PL_COLOR[n] || "#999"}" rx="2">
+        <title>${esc(n)}: ${val(n)}</title></rect>
+      <text class="lbl" x="${tx}" y="${cy - 2}" text-anchor="${anchor}"><tspan class="num">${val(n)}</tspan></text>
+      <text class="lbl" x="${tx}" y="${cy + 15}" text-anchor="${anchor}">${esc(n)}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W + 4} ${H}" role="img" aria-label="Application outcomes">${paths}${nodes}</svg>`;
+}
+
+function pipelineStatsHTML(st){
+  const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+  const how = Object.entries(st.by_how).map(([h, d]) =>
+    `<tr><td>${esc(h)}</td><td class="n">${d.applications}</td><td class="n">${d.with_email}</td>
+     <td class="n">${pct(d.with_email, d.applications)}</td></tr>`).join("");
+  return `<div class="stats">
+      <div class="stat"><b>${st.postings_applied}</b><i>postings applied to</i></div>
+      <div class="stat"><b>${pct(st.with_email, st.postings_applied)}</b><i>have an employer email</i></div>
+      <div class="stat"><b>${pct(st.older_with_email, st.older_than_window)}</b><i>of those older than ${st.window_days} days</i></div>
+      <div class="stat"><b>${pct(st.emails_linked, st.job_emails)}</b><i>of ${st.job_emails} job emails linked to an application</i></div>
+      <div class="stat"><b>${st.median_days_to_rejection ?? "–"}</b><i>median days to a rejection</i></div>
+    </div>
+    <table><thead><tr><th>How I applied</th><th class="n">Applications</th><th class="n">With an email</th><th class="n">Share</th></tr></thead>
+      <tbody>${how}</tbody></table>
+    <p class="muted">${st.emails_unlinked} job emails are linked to nothing and ${st.emails_on_unapplied_posting} to a posting
+      not marked applied; both are listed in <code>exports/unlinked_emails.csv</code> after an export, each with its copy of the email.</p>`;
+}
+
+// How far each group of applications got. "Replied" counts any employer email, an automatic acknowledgement too.
+function pipelineBreakdownHTML(d){
+  const opts = (d.by_options || []).map(b =>
+    `<option value="${b}" ${d.by === b ? "selected" : ""}>${esc(PL_BY[b] || b)}</option>`).join("");
+  const rows = (d.breakdown || []).map(g =>
+    `<tr><td>${esc(g.group)}</td><td class="n">${g.applications}</td><td class="n">${g.replied}</td>
+     <td class="n">${g.assessment}</td><td class="n">${g.interview}</td><td class="n">${g.offer}</td>
+     <td class="n">${g.rejected}</td><td class="n">${g.no_reply}</td></tr>`).join("");
+  return `<h3>How far each group got <select data-pl="by">${opts}</select></h3>
+    <table><thead><tr><th>Group</th><th class="n">Applications</th><th class="n">Replied</th><th class="n">Assessment</th>
+      <th class="n">Interview</th><th class="n">Offer</th><th class="n">Rejected</th><th class="n">No news (2+ weeks)</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="8" class="muted">No applications match.</td></tr>'}</tbody></table>
+    <p class="muted">Replied counts any employer email, an automatic acknowledgement included; no news means nothing
+      beyond one. A resume page is recorded
+      only for the bot's applications.</p>`;
+}
+
+async function loadPipeline(){
+  const mine = ++viewSeq;
+  const q = new URLSearchParams(Object.entries(plOpts).filter(([, v]) => v)).toString();
+  const d = await api("/api/pipeline" + (q ? "?" + q : ""));
+  if (mine !== viewSeq) return;
+  if (d.error) { $("#view").innerHTML = `<p class="muted">${esc(d.error)}</p>`; return; }
+  const opt = (k, v, l) => `<option value="${v}" ${plOpts[k] === v ? "selected" : ""}>${l}</option>`;
+  $("#view").innerHTML = `
+    <div class="row">
+      <select data-pl="how">${opt("how", "", "Every application")}${opt("how", "bot", "Bot only")}
+        ${opt("how", "by hand", "By hand only")}${opt("how", "from email", "Known only from email")}</select>
+      <select data-pl="days">${opt("days", "", "All time")}${opt("days", "90", "Last 90 days")}
+        ${opt("days", "30", "Last 30 days")}${opt("days", "7", "Last 7 days")}</select>
+      <label class="muted"><input type="checkbox" data-pl="split" ${plOpts.split ? "checked" : ""}> split by how I applied</label>
+      <span class="grow"></span>
+      <button class="act" id="plcopy">Copy SankeyMATIC text</button>
+      <button class="act" id="plopen">Open in SankeyMATIC</button>
+      <button class="act primary" id="plexport">Export CSV + emails</button>
+    </div>
+    <div class="sankey">${sankeySVG(d.flows)}
+      <div class="muted" style="font-size:12px">${d.count} applications &middot; updated
+        ${new Date(d.generated_at * 1000).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}, refreshes every minute</div></div>
+    <div id="plnote" class="muted"></div>
+    <textarea class="smtext" rows="6" readonly>${esc(d.sankeymatic)}</textarea>
+    ${pipelineBreakdownHTML(d)}
+    <h3>How well emails match applications</h3>
+    ${pipelineStatsHTML(d.stats)}`;
+  const save = () => { try { localStorage.setItem("jf_pipeline", JSON.stringify(plOpts)); } catch (e) { /* private window */ } };
+  document.querySelectorAll("[data-pl]").forEach(el => el.onchange = () => {
+    plOpts[el.dataset.pl] = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value;
+    save(); loadPipeline();
+  });
+  $("#plcopy").onclick = async () => {
+    try { await navigator.clipboard.writeText(d.sankeymatic); $("#plnote").textContent = "Copied. Paste it at sankeymatic.com/build."; }
+    catch (e) { $(".smtext").select(); $("#plnote").textContent = "Select-all is on; copy with Ctrl+C."; }
+  };
+  $("#plopen").onclick = async () => {
+    try {
+      if (!window.LZString) await new Promise((ok, bad) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js";
+        s.onload = ok; s.onerror = bad; document.head.appendChild(s);
+      });
+      window.open("https://sankeymatic.com/build/?i=" +
+        encodeURIComponent(LZString.compressToEncodedURIComponent(d.sankeymatic)), "_blank", "noopener");
+    } catch (e) { $("#plnote").textContent = "Could not load lz-string; use Copy SankeyMATIC text instead."; }
+  };
+  $("#plexport").onclick = async () => {
+    $("#plexport").disabled = true; $("#plnote").textContent = "Exporting...";
+    const r = await api("/api/pipeline/export", {method: "POST", body: "{}"});
+    $("#plexport").disabled = false;
+    $("#plnote").textContent = r.error ? r.error :
+      `${r.applications} applications in ${r.applications_csv}; ${r.unlinked} unlinked job emails in ` +
+      `${r.unlinked_csv}; ${r.email_files} email copies in ${r.email_dir}.`;
+  };
+  clearTimeout(plTimer);
+  plTimer = setTimeout(() => { if (tab === "pipeline" && !document.hidden) loadPipeline(); }, 60000);
+}
+
+// -- people ------------------------------------------------------------------
+// LinkedIn forbids software that reads or acts on its pages, so this only
+// builds searches (opened in your own browser) and drafts notes. You pick the
+// people, you send the notes; the buttons below just record what you did.
+const PLOG = ["sent", "accepted", "replied", "referred", "declined"];
+const relOpts = (rels, pick) => Object.entries(rels).map(([k, l]) =>
+  `<option value="${k}" ${k === pick ? "selected" : ""}>${esc(l)}</option>`).join("");
+
+function personHTML(p, jobId){
+  const last = p.last ? `${p.last.status}, ${fmtWhen(p.last.updated_at)}` : "not contacted";
+  const n = p.note.length;
+  return `<div class="person" data-pid="${p.id}">
+    <div class="top"><b>${esc(p.name)}</b>
+      <span class="muted">${esc(p.title || "")}${jobId ? "" : ` &middot; ${esc(p.company || "")}`}</span>
+      <span class="chip">${esc(p.relation_label)}</span><span class="chip">${esc(last)}</span>
+      ${p.profile_url ? `<a class="linkbtn" href="${esc(p.profile_url)}" target="_blank" rel="noopener">Profile &rarr;</a>` : ""}
+    </div>
+    <div class="meta">Connection note <span class="${n > 300 ? "over" : ""}" data-count>${n}/300</span></div>
+    <textarea class="ptext" data-note rows="3">${esc(p.note)}</textarea>
+    <details><summary class="muted" style="cursor:pointer;font-size:12.5px">Follow-up message, for after they accept</summary>
+      <textarea class="ptext" data-followup rows="9">${esc(p.followup)}</textarea></details>
+    <div class="row">
+      <button class="act" data-copy="note">Copy note</button>
+      <button class="act" data-copy="followup">Copy follow-up</button>
+      <span class="muted" style="font-size:12px">Mark:</span>
+      ${PLOG.map(s => `<button class="act" data-plog="${s}" data-job="${esc(jobId || "")}">${s[0].toUpperCase() + s.slice(1)}</button>`).join("")}
+      <button class="act" data-premove>Remove</button>
+    </div></div>`;
+}
+
+function addFormHTML(rels, jobId, pick){
+  return `<div class="addperson" data-addform>
+    <input type="text" data-f="name" placeholder="Name">
+    <input type="text" data-f="title" placeholder="Their title">
+    ${jobId ? "" : '<input type="text" data-f="company" placeholder="Company">'}
+    <input type="text" data-f="profile_url" placeholder="LinkedIn profile link" style="min-width:250px">
+    <select data-f="relation">${relOpts(rels, pick || "alumni")}</select>
+    ${jobId ? "" : `<input type="text" data-f="knows" placeholder="Knows people at (employers, comma separated)" style="min-width:290px"
+       title="For someone with no employer you are applying to, such as a professor: the employers they know people at.">`}
+    <button class="act primary" data-addperson="${esc(jobId || "")}">Add person</button></div>`;
+}
+
+function findRow(r, rels, pick, why){
+  return `<div class="card" data-id="${esc(r.id)}" data-reach>
+      <div><b>${esc(r.company)}</b> &middot; ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` : esc(r.title)}
+        ${(r.focus || []).map(f => `<span class="chip">${esc(f)}</span>`).join(" ")}
+        ${why ? `<span class="chip">${esc(why)}</span>` : ""}
+        ${r.outreach ? `<span class="chip">${esc(r.outreach.label)}</span>` : ""}
+        ${r.held_hours ? `<span class="chip" title="The bot leaves this posting alone until then, or until you answer here.">bot waits ${r.held_hours} h</span>` : ""}</div>
+      ${r.people.length ? `<div class="meta">You already have: ${r.people.map(p => `<b>${esc(p.name)}</b> (${esc(p.relation_label)})`).join(", ")}
+        - start with them.</div>` : ""}
+      <div class="row" style="margin-top:6px"><span class="muted" style="font-size:12px">1. Search LinkedIn:</span>
+        ${r.links.map(l => `<a class="linkbtn" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.why || "")}">${esc(l.label)}</a>`).join(" ")}</div>
+      <div class="row"><span class="muted" style="font-size:12px">2. Send a connection request with this note
+        (put their first name in):</span> <button class="act" data-copynote>Copy note</button></div>
+      <textarea class="ptext" data-reachnote rows="2">${esc(r.note || "")}</textarea>
+      <details><summary class="muted" style="cursor:pointer;font-size:12.5px">3. Save who you connected with, so you get a follow-up reminder in 7 days</summary>
+        ${addFormHTML(rels, r.id, pick)}</details>
+      <div class="row">
+        <button class="act" data-joboutreach="none_found" data-job="${esc(r.id)}" title="You looked and found nobody to write to. It leaves this list.">Nobody found</button>
+        <button class="act" data-joboutreach="skipped" data-job="${esc(r.id)}" title="Not reaching out for this one. It leaves this list.">Skip</button>
+        ${r.outreach ? `<button class="act" data-joboutreach="" data-job="${esc(r.id)}">Undo</button>` : ""}
+      </div></div>`;
+}
+
+function reachHTML(d){
+  const w = d.week || {}, due = d.follow_ups || [], reach = d.reach || [], after = d.after || [];
+  const dueHTML = due.length ? `<h3>Follow up now</h3>${due.map(x => `<div class="as-line"><b>${esc(x.name)}</b>
+      <span class="muted">${esc(x.relation_label)}${x.company ? " &middot; " + esc(x.company) : ""}</span>
+      &middot; note sent ${x.days} days ago, no reply logged${x.job ? ` &middot; about ${esc(x.job.title)}` : ""}</div>`).join("")}` : "";
+  return `<h3 style="margin-top:0">Find people to connect with</h3>
+    <div class="meta">Each row is an employer worth a connection. The buttons open LinkedIn searches in your own browser,
+      warmest first: people you already know there, then alumni of your school, then people one of your connections knows, then
+      recruiters and managers. Pick one or two people, send the request with the note, and save them in step 3.
+      JobFinder never reads LinkedIn; LinkedIn's terms forbid it.</div>
+    <div class="filters"><b>This week:</b> <span class="chip">${w.sent || 0} sent</span>
+      <span class="chip">${w.replies || 0} replies</span> <span class="chip">${w.referred || 0} referrals</span></div>
+    ${dueHTML}
+    <h3>Before you apply <span class="muted">(${reach.length})</span></h3>
+    <div class="meta">Your best open postings, one per employer, not applied to yet. A referral first beats a cold application.
+      ${d.hold_hours ? `The bot leaves each alone for ${d.hold_hours} hours after it is first seen, or until you answer here.` : ""}</div>
+    ${reach.map(r => findRow(r, d.relations, "alumni", "")).join("") || '<div class="empty">No open posting in a focus segment is waiting.</div>'}
+    <h3>After you applied <span class="muted">(${after.length})</span></h3>
+    <div class="meta">Applied in the last three weeks, no rejection yet. A recruiter or alumnus who knows your application is in can get it read.</div>
+    ${after.map(r => findRow(r, d.relations, "recruiter", `applied ${r.applied_days} d ago`)).join("") || '<div class="empty">Nothing applied to in the last three weeks.</div>'}`;
+}
+
+async function peoplePanel(card, force){
+  const box = card.querySelector("[data-peoplebox]");
+  if (box.innerHTML && !force) { box.innerHTML = ""; return; }
+  const d = await api("/api/people?job=" + encodeURIComponent(card.dataset.id));
+  if (d.error) { box.innerHTML = `<div class="meta skip">${esc(d.error)}</div>`; return; }
+  box.innerHTML = `<div class="people">
+    <h5>Find people at ${esc(d.company)} &mdash; these open LinkedIn in your browser</h5>
+    <div class="row" style="margin-top:0">${d.links.map(l =>
+      `<a class="linkbtn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" ")}</div>
+    <div class="meta" style="margin-top:8px">Best first: someone you know, a connection, an alum of your school, a manager or engineer, then a recruiter.
+      Paste the ones you pick below; each gets a drafted note.</div>
+    ${d.people.length ? d.people.map(p => personHTML(p, d.job.id)).join("")
+      : `<div class="meta muted">Nobody saved at ${esc(d.company)} yet.</div>`}
+    ${addFormHTML(d.relations, d.job.id)}</div>`;
+}
+
+async function loadPeople(){
+  const mine = ++viewSeq;
+  const d = await api("/api/people");
+  if (mine !== viewSeq) return;
+  const counts = Object.entries(d.counts || {}).map(([k, v]) => `<span class="chip">${esc(k)}: ${v}</span>`).join("");
+  const byCo = {};
+  for (const p of d.people) (byCo[p.company || "No company"] ||= []).push(p);
+  $("#view").innerHTML = `
+    ${d.total ? "" : `<div class="card" style="border-color:var(--warn)"><b>First, once:</b> import your LinkedIn connections
+      (below, under "Your people"). Then every row shows who you already know at that employer.</div>`}
+    ${reachHTML(d)}
+    <h3>Your people <span class="muted">(${d.total})</span></h3>
+    <div class="filters">${counts}</div>
+    <details class="card" ${d.total ? "" : "open"}><summary style="cursor:pointer"><b>Import your LinkedIn connections, or add someone you know</b></summary>
+      <div class="meta">LinkedIn: Settings &amp; Privacy &rarr; Data privacy &rarr; Get a copy of your data &rarr; Connections.
+        Open the Connections.csv it emails you and paste its contents here. Only your first-degree connections are in it.</div>
+      <textarea class="ptext" id="conncsv" rows="4" placeholder="Paste Connections.csv here"></textarea>
+      <div class="row"><button class="act primary" id="connimport">Import connections</button></div>
+      <div class="meta">Or add one person: a professor, the career office, the maintainer who merged your pull request,
+        someone you met at a fair. For someone with no employer you are applying to, list the employers they know people at.</div>
+      ${addFormHTML(d.relations, "")}
+    </details>
+    ${Object.keys(byCo).sort().map(co => `<h3>${esc(co)} <span class="muted">(${byCo[co].length})</span></h3>
+      ${byCo[co].sort((a, b) => b.warmth - a.warmth).map(p => personHTML(p, "")).join("")}`).join("")}`;
+}
+
+
+// -- bot ---------------------------------------------------------------------
+// The application bot: start it, see every application (the bot's and yours)
+// with what the employer's email said since, and which hiring systems it covers.
+const BOT_STATE = {submitted: "Submitted", unconfirmed: "Sent, no confirmation page",
+  not_received: "Not received - apply by hand", captcha: "CAPTCHA - waiting for you",
+  human_check: "Human check - waiting for you", trap: "Bot trap - yours", needs_answers: "Needs your answers",
+  signin: "Sign-in failed - skipped", no_bots: "Employer bars AI agents", gone: "Posting closed", failed: "Failed",
+  browser_stuck: "Browser stuck - put back for a later run", already_applied: "Already applied", ineligible: "Not eligible - skipped",
+  skipped_site: "Site left for a later run", skipped_captcha_site: "Site with a CAPTCHA - skipped"};
+// What an email FROM the employer said, read from your inbox (headers and subject only): "application received" is
+// the automatic "we got your application" message, so it is the proof the application arrived.
+const MAIL_KIND = {applied: "application received", assessment: "assessment sent", interview: "interview request",
+  rejected: "rejection", offer: "offer", followup: "message for you"};
+let botFilter = "";
+let botPer = 2;
+try { const v = localStorage.getItem("jf_botper"); if (v !== null) botPer = +v; } catch (e) { /* private window */ }
+// The run options, kept between visits (a convenience only: the page works without storage).
+const botOpt = {limit: 10, workers: 4, min_score: "", prefer_days: "", platforms: "", wait: 0, accounts: true, retry: false, no_scan: false};
+try {
+  const kept = JSON.parse(localStorage.getItem("jf_botopts") || "{}");
+  if (!kept.w4) delete kept.workers;
+  Object.assign(botOpt, kept, {w4: 1});
+} catch (e) { /* private window */ }
+const BOT_DEFAULTS = {botper: "2", botworkers: "4", botscore: "", botprefer: "", botwait: "0"};
+const BOT_NAMES = {botper: "per employer", botworkers: "at a time", botscore: "lowest score", botprefer: "boost newer than",
+  botwait: "watch after"};
+function markBotChanged(){
+  const changed = [];
+  for (const [id, def] of Object.entries(BOT_DEFAULTS)) {
+    const el = $("#" + id);
+    if (!el) continue;
+    const diff = String(el.value) !== def;
+    el.style.outline = diff ? "2px solid var(--warn, #d4a017)" : "";
+    if (diff) changed.push(`${BOT_NAMES[id]} ${el.value}`);
+  }
+  const m = $("#botchanged");
+  if (m) m.innerHTML = changed.length ? `<b>Changed from the defaults:</b> ${esc(changed.join(", "))}` : "Every box at its default.";
+}
+function readBotOpts(){
+  const num = (id, fallback) => { const v = ($(id) || {}).value; return v === "" || v === undefined ? fallback : +v; };
+  botOpt.limit = Math.max(1, Math.min(500, num("#botlimit", 10) || 10));
+  botPer = Math.max(0, Math.min(50, num("#botper", 2)));
+  botOpt.workers = Math.max(1, Math.min(4, num("#botworkers", 4) || 4));
+  botOpt.min_score = ($("#botscore") || {}).value === "" ? "" : num("#botscore", "");
+  botOpt.prefer_days = ($("#botprefer") || {}).value === "" || !$("#botprefer") ? "" : Math.max(0, Math.min(365, num("#botprefer", "")));
+  // Job-board tick boxes: all ticked = every system the bot drives ("" on the command line).
+  const plats = [...document.querySelectorAll("input.botplat")];
+  if (plats.length) {
+    const on = plats.filter(b => b.checked).map(b => b.value);
+    botOpt.platforms = on.length === plats.length ? "" : on.join(",");
+  }
+  botOpt.wait = Math.max(0, Math.min(120, num("#botwait", 0)));
+  botOpt.accounts = !!($("#botaccounts") || {checked: true}).checked;
+  botOpt.retry = !!($("#botretry") || {}).checked;
+  botOpt.no_scan = !!($("#botnoscan") || {}).checked;
+  try { localStorage.setItem("jf_botopts", JSON.stringify(botOpt)); localStorage.setItem("jf_botper", String(botPer)); } catch (e) { /* private window */ }
+  return {limit: botOpt.limit, per_company: botPer, opts: {workers: botOpt.workers, min_score: botOpt.min_score, prefer_days: botOpt.prefer_days, 
+    platforms: botOpt.platforms, wait: botOpt.wait, accounts: botOpt.accounts, retry: botOpt.retry, no_scan: botOpt.no_scan}};
+}
+// The current (or last) batch, live from its log.
+const LIVE_STATE = {...BOT_STATE, ineligible: "Not eligible - skipped", stopped: "Stopped before Submit - back in the pool",
+  skipped_site: "Site skipped this run", skipped_captcha_site: "Site skipped (checks)", walked: "Walked (not submitted)",
+  already_applied: "Already applied"};
+// A long run's table pushed the run controls far down the tab: the panel shows the open applications and the newest
+// finished ones, LIVE_ROWS in all (never fewer than two finished); "Show all" opens the rest in a box that scrolls by
+// itself.
+const LIVE_ROWS = 5;
+let liveAll = false;
+let liveOther = false;
+const botSpan = s => s == null ? "-" : s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${s % 60} s`
+  : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`;
+const botBatch = d => /-walk_/.test(d.log) ? "walk" : /-test_/.test(d.log) ? "test run" : "run";
+function liveTotals(d){
+  const m = d.metrics;
+  if (!m) return "";
+  const tile = (value, label, tip) => `<div class="stat"${tip ? ` title="${esc(tip)}"` : ""}><b>${esc(String(value))}</b><i>${esc(label)}</i></div>`;
+  const tiles = [];
+  if (d.real) tiles.push(tile(m.submitted, m.target ? `submitted of ${m.target} asked` : "submitted"));
+  else tiles.push(tile(m.walked, "reached Submit (never pressed)"));
+  tiles.push(tile(m.opened, "opened"));
+  if (m.skipped) tiles.push(tile(m.skipped, "skipped unopened", "Their site had failed, refused or repeated a failure earlier in this batch"));
+  if (d.real && m.finished) tiles.push(tile(`${Math.round(100 * m.submitted / m.finished)}%`, "submit rate"));
+  tiles.push(tile(botSpan(m.seconds), d.running ? "running so far" : "run time"));
+  if (m.per_hour != null) tiles.push(tile(Math.round(m.per_hour), "sent per hour"));
+  if (m.avg_submit_s != null) tiles.push(tile(botSpan(m.avg_submit_s), "avg. per submission", "One application, from opening to confirmation; several run at once"));
+  if (m.read_back) tiles.push(tile(`${m.held} of ${m.read_back}`, "answers held", "Answers read back from the page just before Submit"));
+  return `<div class="stats" style="margin:10px 0 0">${tiles.join("")}</div>`;
+}
+async function renderBotLive(){
+  const box = $("#botlive");
+  if (!box) return;
+  let top;
+  try { top = await api("/api/bot/live"); } catch (e) { return; }
+  if (!$("#botlive") || top.error || !top.log) { if ($("#botlive")) $("#botlive").innerHTML = ""; return; }
+  if (!top.other) liveOther = false;
+  const d = liveOther ? {...top.other, stop_asked: top.stop_asked, stop_now: top.stop_now} : top;
+  const t = d.tally || {}, att = d.attempts || [];
+  const order = ["submitted", "unconfirmed", "not_received", "needs_answers", "failed", "ineligible", "gone", "captcha", "human_check",
+                 "signin", "trap", "stopped"];
+  const chips = order.filter(k => t[k]).concat(Object.keys(t).filter(k => !order.includes(k)))
+    .map(k => `<span class="chip">${esc(LIVE_STATE[k] || k)}: <b>${t[k]}</b></span>`).join(" ");
+  const status = d.running
+    ? (d.stop_now ? "Stopping now: open applications are being left at their next step"
+       : d.stop_asked ? "Stopping: the open applications finish, no new one starts"
+       : `Running: ${d.in_progress || 0} application(s) open`)
+    : `Ended${d.finished_at ? " at " + esc(d.finished_at) : ""}${d.ended ? ": " + esc(d.ended) : ""}`;
+  const other = liveOther ? top : top.other;      // the batch the button changes to
+  const swap = other ? `<button class="act" id="liveswap" style="margin-right:6px">Show the ${botBatch(other)} of ${esc((other.started || "?").slice(5, 16))}</button>` : "";
+  const cell = a => a.outcome
+    ? `${esc(LIVE_STATE[a.outcome] || a.outcome)}${a.seconds != null ? ` <span class="muted">(${Math.round(a.seconds / 60 * 10) / 10} min)</span>` : ""}`
+    : `<b>In progress</b>: ${esc(a.stage || "")}${a.page ? ` <span class="muted">(${a.answered} of ${a.fields} answered)</span>` : ""}`;
+  const open = att.filter(a => !a.outcome), done = att.filter(a => a.outcome);
+  const short = open.concat(done.slice(0, Math.max(LIVE_ROWS - open.length, 2)));
+  const shown = liveAll ? att.slice(0, 300) : short;
+  const one = text => `<div class="clip" title="${esc(text)}">${esc(text)}</div>`;
+  const scrolled = (box.querySelector(".livewrap") || {}).scrollTop || 0;     // the 5 s refresh keeps the place
+  box.innerHTML = `<div class="card" style="margin-bottom:12px">
+    <div class="row" style="margin-top:0;justify-content:space-between;align-items:center">
+      <div><b>${d.running ? "This" : "Last"} ${botBatch(d)}</b>
+        <span class="muted">started ${esc(d.started || "?")} &middot; ${esc(d.log)}</span><br>${status}</div>
+      <div>${swap}${d.running ? `<button class="act" id="livestop" ${d.stop_asked ? "disabled" : ""}
+          title="No new posting is started; the applications already open finish (a minute or two)">Stop after these</button>
+        <button class="act" id="livestopnow" style="border-color:var(--bad);color:var(--bad)" ${d.stop_now ? "disabled" : ""}
+          title="Each open application is left at its next step and goes back to the pool with no try counted. One whose Submit is already pressed finishes, so nothing is ever sent twice.">Stop now</button>` : ""}</div>
+    </div>
+    ${liveTotals(d)}
+    <div class="row">${chips || '<span class="muted">No posting finished yet.</span>'}</div>
+    <div class="livewrap${liveAll ? " all" : ""}">
+    <table><tr><th class="wide">Started</th><th class="wide">Worker</th><th>Company</th><th>Job</th><th class="wide">System</th><th>Status</th><th class="wide" title="Answers read back from the page just before Submit">Held at Submit</th></tr>
+      ${shown.map(a => `<tr${a.outcome ? "" : ' class="going"'}><td class="n wide">${esc(a.started)}</td>
+        <td class="wide">${esc(a.worker)}</td><td>${one(a.company)}</td><td class="wrap">${one(a.title)}</td><td class="wide">${esc(a.platform)}</td>
+        <td class="wrap">${cell(a)}${a.reason && a.outcome !== "submitted" ? `<div class="muted" style="font-size:12px">${one(a.reason.slice(0, 240))}</div>` : ""}</td>
+        <td class="n wide">${esc(a.held || "")}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">No posting opened yet.</td></tr>'}</table>
+    </div>
+    ${att.length > short.length ? `<div class="row"><button class="act" id="livemore">${liveAll ? "Show fewer" : att.length > 300 ? `Show the latest 300 of ${att.length}` : `Show all ${att.length}`}</button>
+      ${liveAll ? "" : `<span class="muted" style="font-size:12px">${att.length - shown.length} more not shown</span>`}</div>` : ""}
+  </div>`;
+  if (box.querySelector(".livewrap")) box.querySelector(".livewrap").scrollTop = scrolled;
+  if ($("#livemore")) $("#livemore").onclick = () => { liveAll = !liveAll; renderBotLive(); };
+  if ($("#liveswap")) $("#liveswap").onclick = () => { liveOther = !liveOther; liveAll = false; renderBotLive(); };
+  const stop = async now => {
+    const msg = now ? "Stop now? Each open application is left at its next step and goes back to the pool (no try counted). One already pressing Submit finishes."
+                    : "Stop after these? The applications already open finish first (a minute or two); no new posting is started.";
+    if (!confirm(msg)) return;
+    const r = await api("/api/bot/stop", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({now})});
+    if (r.error) alert(r.error === "not found" ? "This server process is older than this button; restart the server after the run." : r.error);
+    renderBotLive();
+  };
+  if ($("#livestop")) $("#livestop").onclick = () => stop(false);
+  if ($("#livestopnow")) $("#livestopnow").onclick = () => stop(true);
+}
+setInterval(() => { if (tab === "bot" && $("#botlive") && !document.hidden) renderBotLive(); }, 5000);
+const botDay = ts => ts ? new Date(ts * 1000).toLocaleDateString() : "";
+const botMailCell = m => Object.entries(m || {}).sort((a, b) => a[1] - b[1]).map(([k, at]) =>
+  `<span class="chip" title="${esc(botDay(at))}">${esc(MAIL_KIND[k] || k)} ${esc(botDay(at))}</span>`).join(" ") || '<span class="muted">-</span>';
+const botRow = r => `<tr><td class="n">${esc(botDay(r.at))}</td><td>${esc(r.company || "")}</td>
+  <td class="wrap">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title || "")}</a>` : esc(r.title || "")}</td>
+  <td>${esc(r.platform)}</td><td>${esc(r.by)}</td>
+  <td class="wrap">${esc(BOT_STATE[r.state] || r.state)}${r.reason && r.state !== "submitted" ? `<div class="muted" style="font-size:12px">${esc(r.reason.slice(0, 140))}</div>` : ""}</td>
+  <td>${botMailCell(r.mail)}</td></tr>`;
+// The Bot tab holds two sub-tabs: the run (controls, live panel, attempts) and what the bot left for you.
+let botView = "run", leftState = "needs_answers", leftSort = "", leftQ = "", leftLimit = 50;
+try { if (localStorage.getItem("jf_botview") === "left") botView = "left"; } catch (e) { /* private window */ }
+const botViews = () => `<div class="row botviews">
+  ${[["run", "Run the bot"], ["left", "Left for you"]].map(([k, l]) =>
+    `<button class="act${botView === k ? " primary" : ""}" data-botview="${k}">${l}</button>`).join("")}</div>`;
+const LEFT_ORDER = ["needs_answers", "trap", "human_check", "captcha", "signin", "unconfirmed", "not_received", "failed",
+                    "ineligible", "no_bots"];
+async function loadBotLeft(){
+  const mine = ++viewSeq;
+  const p = new URLSearchParams({state: leftState, sort: leftSort, q: leftQ, limit: leftLimit});
+  const d = await api("/api/bot/left?" + p);
+  if (mine !== viewSeq) return;
+  if (d.error === "not found") {
+    $("#view").innerHTML = botViews() + `<div class="empty">The dashboard is still running the code from before this tab.
+      It restarts by itself once the current run has ended, and the postings appear here.</div>`;
+    return;
+  }
+  if (d.error) return serverError(d.error);
+  jobs = d.jobs;
+  const all = Object.values(d.counts).reduce((n, v) => n + v, 0);
+  const chip = (k, label, n) => `<button class="act${leftState === k ? " on" : ""}" data-leftstate="${k}">${esc(label)} (${n})</button>`;
+  $("#view").innerHTML = botViews() + `
+    <div class="meta">This view starts with unanswered questions. Choose All to see other outcomes, including technical failures and eligibility filters.
+      Applied or Skip takes a card off this list.</div>
+    <div class="leftchips">${chip("", "All", all)}${LEFT_ORDER.filter(k => d.counts[k] || k === leftState).map(k => chip(k, BOT_STATE[k] || k, d.counts[k] || 0)).join("")}</div>
+    <div class="filters">
+      <input type="search" id="leftq" placeholder="Search company or title" value="${esc(leftQ)}">
+      <select id="leftsort"><option value="">Newest attempt</option>
+        <option value="best" ${leftSort === "best" ? "selected" : ""}>Best match</option></select>
+      <span class="muted">${jobs.length} of ${d.total} shown</span>
+    </div>
+    ${jobs.length ? jobs.map(jobCard).join("") : '<div class="empty">Nothing left for you with these filters.</div>'}
+    ${d.more ? `<div class="row"><button class="act" id="leftmore">Show ${Math.min(50, d.more)} more</button><span class="muted">${d.more} more</span></div>` : ""}`;
+  $("#leftsort").onchange = e => { leftSort = e.target.value; leftLimit = 50; loadBotLeft(); };
+  const q = $("#leftq");
+  q.onchange = () => { leftQ = q.value.trim(); leftLimit = 50; loadBotLeft(); };
+  q.onsearch = q.onchange;
+}
+
+async function loadBot(){
+  if (botView === "left") return loadBotLeft();
+  const mine = ++viewSeq;
+  const d = await api("/api/bot" + (botFilter ? "?" + new URLSearchParams({state: botFilter}) : ""));
+  if (mine !== viewSeq) return;
+  if (d.error) return serverError(d.error);
+  const c = d.bot_counts || {}, waiting = ["captcha","human_check","trap","needs_answers"].reduce((n, k) => n + (c[k] || 0), 0);
+  const rows = d.rows || [];
+  const states = Object.keys(c).sort();
+  $("#view").innerHTML = botViews() + `
+    <div id="botlive"></div>
+    <div class="stats">
+      <div class="stat"><b>${c.submitted || 0}</b><i>sent by the bot</i></div>
+      <div class="stat"><b>${d.bot_confirmed_by_mail || 0}</b><i>of those confirmed by email</i></div>
+      <div class="stat"><b>${waiting}</b><i>waiting for you</i></div>
+      <div class="stat"><b>${(c.signin || 0) + (c.failed || 0)}</b><i>skipped or failed</i></div>
+      <div class="stat"><b>${(d.accounts || {}).confirmed || 0} + ${(d.accounts || {}).likely || 0}</b><i>Workday accounts (known + likely)</i></div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <label class="muted" title="A run goes on until this many applications are submitted (apply batch --until-submitted), until no eligible posting is left or you press Stop; a walk goes through this many postings">Postings per run <input type="number" id="botlimit" min="1" max="500" step="1"
+          value="${botOpt.limit}" style="width:70px"></label>
+        <label class="muted" title="apply batch --per-company: the most applications to one employer in 60 days, this run included; default 2; 0 = no limit">Per employer
+          <input type="number" id="botper" min="0" max="50" step="1" value="${botPer}" style="width:60px"></label>
+        <label class="muted" title="apply batch --workers: applications in flight at once, never two on one site">At a time
+          <input type="number" id="botworkers" min="1" max="4" step="1" value="${botOpt.workers}" style="width:55px"></label>
+        <label class="muted" title="apply batch --min-score: empty = the floor in sources.yaml (role_focus.bot_min_score). A lower number never lets a posting under the floor go ahead of one above it: the run goes below the floor only once nothing above it is left">Lowest score
+          <input type="number" id="botscore" min="0" max="1" step="0.05" value="${botOpt.min_score}" placeholder="default" style="width:75px"></label>
+        <label class="muted" title="apply batch --prefer-days: postings newer than this many days get a small boost in the bot's order (x1.05; x1.10 in the last 7 days). Best postings still come first whatever their age; 0 = no boost; empty = the default in sources.yaml (role_focus.bot_prefer_days)">Boost newer than (days)
+          <input type="number" id="botprefer" min="0" max="365" step="1" value="${botOpt.prefer_days}" placeholder="${d.prefer_days_default ?? 30}" style="width:75px"></label>
+        <label class="muted" title="0 closes each application tab after the attempt. Set a positive time to watch for your input after the batch.">Watch after (min)
+          <input type="number" id="botwait" min="0" max="120" step="1" value="${botOpt.wait}" style="width:60px"></label>
+      </div>
+      <div class="row"><span class="meta" id="botchanged"></span>
+        <button type="button" class="act" id="botreset" style="padding:2px 10px"
+          title="Puts per employer, at a time, lowest score, boost newer than and watch after back to their defaults. Your browser remembers these boxes between visits; a box that differs from its default is outlined.">Reset to defaults</button></div>
+      <div class="row" title="apply batch --platforms: the job boards (hiring systems) this run applies on. Untick one to leave its postings for a later run, for example while its sites are down.">
+        <span class="muted">Job boards</span>
+        <details id="botplatpick" style="position:relative">
+          <summary class="act" style="list-style:none;cursor:pointer;padding:4px 10px;min-width:160px">
+            <span id="botplatsum">${esc(boardSummary(botBoards(d).length))}</span> &#9662;</summary>
+          <div style="position:absolute;z-index:20;top:110%;left:0;background:var(--card, #1e1e1e);border:1px solid var(--line, #444);
+                      border-radius:8px;padding:8px 10px;min-width:240px;max-height:320px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,.35)">
+            <div style="display:flex;gap:6px;margin-bottom:6px">
+              <button type="button" class="act" id="botplatall" style="padding:2px 8px">All</button>
+              <button type="button" class="act" id="botplatnone" style="padding:2px 8px">None</button></div>
+            ${botBoards(d).map(p => `<label class="muted" style="display:block;padding:3px 0"><input type="checkbox" class="botplat" value="${esc(p.platform)}"
+              ${!botOpt.platforms || botOpt.platforms.split(",").includes(p.platform) ? "checked" : ""}> ${esc(p.platform)}
+              <span style="font-size:12px">(${p.postings})</span></label>`).join("")}
+          </div>
+        </details>
+      </div>
+      <div class="row">
+        <label class="muted" title="Unticked = apply batch --no-accounts: the bot never signs in, registers or enters emailed codes; pages that ask are left for you">
+          <input type="checkbox" id="botaccounts" ${botOpt.accounts ? "checked" : ""}> Use accounts (sign in, register, emailed codes)</label>
+        <label class="muted" title="apply batch --retry: also take postings that stopped waiting for you or failed earlier">
+          <input type="checkbox" id="botretry" ${botOpt.retry ? "checked" : ""}> Retry stopped postings</label>
+        <label class="muted" title="apply batch --no-scan: skip the board scan that runs first when the last one is over 24 hours old">
+          <input type="checkbox" id="botnoscan" ${botOpt.no_scan ? "checked" : ""}> Skip the scan first</label>
+      </div>
+      <div class="row">
+        <button class="act" data-run="apply_test" title="Reads each form and plans every answer; types, uploads and submits nothing">Test run</button>
+        <button class="act" data-run="apply_walk" title="Walk: goes through every page of each posting, signing in and registering as a run does, fills everything and never presses Submit. The queue is left as it was. Use it to find what would stop a real run.">Walk (never submits)</button>
+        <button class="act primary" data-run="apply_run" title="Applies on the ticked job boards, best postings first, at most the number per employer set above">Apply now</button>
+        <button class="act" id="botstop" style="${(d.bot_running || []).length || d.stop_asked ? "" : "opacity:.6"}"
+          title="Stops the running apply batch or walk, whether started here or from a terminal: the applications already open finish (a minute or two, so nothing is cut off halfway through Submit) and no new posting is started. Postings not reached stay in the queue for a later run."
+          >${d.stop_asked ? "Stopping&hellip;" : "Stop the bot"}</button>
+        <button class="act" data-run="apply_mail" title="Re-read the Workday account mail in your inbox (headers only) into the account record">Refresh accounts from mail</button>
+        <button class="act" data-run="apply_chrome" title="Opens the bot's own Chrome at Work at a Startup: sign in to YC there once and the bot stays signed in">Sign in to YC (bot's Chrome)</button>
+      </div>
+      <div class="meta">Apply now fills and submits in the bot's own Chrome window. It signs in to or creates Workday accounts with your saved login
+        ${d.workday_password_saved ? "(saved)" : '<b style="color:var(--bad)">(not saved: run python -m jobfinder accounts password --shared workday)</b>'},
+        and uses the answer bank and local model. With Watch after set to 0, the bot closes each application tab and records the outcome.
+        After a failed sign-in it skips that site for the rest of the run.</div>
+    </div>
+    <h3>Postings the bot worked on <span class="muted">(your own applications are under Applied)</span></h3>
+    <div class="filters">
+      <select id="botfilter"><option value="">All (${d.total || 0})</option>
+        ${states.map(s => `<option value="${esc(s)}" ${botFilter === s ? "selected" : ""}>${esc(BOT_STATE[s] || s)} (${c[s]})</option>`).join("")}</select>
+    </div>
+    <table id="botattempts"><tr><th>When</th><th>Company</th><th>Job</th><th>System</th><th>By</th><th>Status</th><th title="What emails from the employer, read from your inbox, have said about this application since: application received (their automatic confirmation), assessment sent, interview request, rejection, offer. A dash means none yet.">Employer's emails</th></tr>
+      ${rows.map(botRow).join("") || '<tr><td colspan="7" class="muted">Nothing here. Test run reads forms; Apply now submits.</td></tr>'}</table>
+    ${d.next ? `<div class="row"><button class="act" id="botmore" data-after="${esc(d.next)}">Show more</button></div>` : ""}
+    <h3>Hiring systems in your open postings</h3>
+    <table><tr><th>System</th><th>Open postings</th><th>Share</th><th>Bot</th></tr>
+      ${(d.coverage || []).map(x => `<tr><td>${esc(x.platform)}</td><td class="n">${x.postings}</td><td class="n">${x.share}%</td>
+        <td class="wrap">${x.automated ? "applies here" : `<span class="muted">${esc(x.why)}</span>`}</td></tr>`).join("")}</table>
+    ${greenhouseCodes(d.greenhouse_codes || [])}
+    <h3>Account log <span class="muted">(newest first; never a password or code)</span></h3>
+    <table><tr><th>When</th><th>Site</th><th>Company</th><th>Step</th><th></th></tr>
+      ${(d.account_log || []).map(e => `<tr><td class="n">${esc(new Date(e.at * 1000).toLocaleString())}</td><td>${esc(e.key)}</td>
+        <td>${esc(e.company || "")}</td><td>${esc(e.event)}</td><td class="wrap muted">${esc(e.detail || "")}</td></tr>`).join("")
+        || '<tr><td colspan="5" class="muted">Nothing yet.</td></tr>'}</table>`;
+  $("#botfilter").onchange = e => { botFilter = e.target.value; loadBot(); };
+  document.querySelectorAll("#botlimit, #botper, #botworkers, #botscore, #botprefer, #botwait, #botaccounts, #botretry, #botnoscan, input.botplat")
+    .forEach(el => { el.onchange = () => { readBotOpts(); markBotChanged(); }; });
+  $("#botreset").onclick = () => {
+    for (const [id, def] of Object.entries(BOT_DEFAULTS)) { const el = $("#" + id); if (el) el.value = def; }
+    readBotOpts(); markBotChanged();
+  };
+  markBotChanged();
+  const showSum = () => { const s = $("#botplatsum"); if (s) s.textContent = boardSummary(document.querySelectorAll("input.botplat").length); };
+  document.querySelectorAll("input.botplat").forEach(b => { b.onchange = () => { readBotOpts(); showSum(); }; });
+  // A click outside the open drop-down closes it.
+  if (!window.__boardClose) {
+    window.__boardClose = true;
+    document.addEventListener("click", e => { const p = $("#botplatpick"); if (p && p.open && !p.contains(e.target)) p.open = false; });
+  }
+  const tickAll = on => { document.querySelectorAll("input.botplat").forEach(b => { b.checked = on; }); readBotOpts(); showSum(); };
+  $("#botplatall").onclick = () => tickAll(true);
+  $("#botplatnone").onclick = () => tickAll(false);
+  renderBotLive();
+  $("#botstop").onclick = async () => {
+    if (!confirm("Stop the bot? The applications already open finish first (a minute or two); no new posting is started.")) return;
+    const r = await api("/api/bot/stop", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
+    $("#botstop").innerHTML = "Stopping&hellip;";
+    $("#log").style.display = "block";
+    $("#logtitle").textContent = "Stop asked for";
+    $("#logbody").textContent = r.message || (r.error === "not found"
+      ? "This server process is older than the Stop button and cannot stop the run; it gets the button when it "
+        + "restarts after the run. To stop the run now, close the JobFinder server window." : r.error || "");
+  };
+}
+// The job boards the bot applies on, with how many open postings each has; the old free-text "Systems" box was easy
+// to miss.
+function botBoards(d){
+  return (d.coverage || []).filter(x => x.automated);
+}
+// Greenhouse's emailed security code at Submit, per employer. Each employer sets its own spam sensitivity, so a high
+// rate means: expect to type the code there, or apply to that employer yourself.
+function greenhouseCodes(rows){
+  const asked = rows.filter(r => r.asked), quiet = rows.filter(r => !r.asked);
+  const reached = rows.reduce((n, r) => n + r.reached, 0), asks = rows.reduce((n, r) => n + r.asked, 0);
+  if (!reached) return "";
+  const day = ts => ts ? new Date(ts * 1000).toLocaleDateString() : "";
+  return `<h3>Greenhouse security code by employer <span class="muted">(${asks} of ${reached} applications that reached
+      Submit were asked; only Submit counts)</span></h3>
+    <table><tr><th>Employer</th><th title="Applications that got as far as Submit">Reached Submit</th>
+      <th title="Of those, how many Greenhouse asked to confirm with an emailed code">Code asked</th><th>Rate</th>
+      <th>Last asked</th></tr>
+      ${asked.map(r => `<tr><td>${esc(r.company)}</td><td class="n">${r.reached}</td><td class="n">${r.asked}</td>
+        <td class="n">${Math.round(r.rate * 100)}%</td><td class="n">${esc(day(r.last_asked))}</td></tr>`).join("")
+        || '<tr><td colspan="5" class="muted">No employer has asked yet.</td></tr>'}
+    </table>
+    ${quiet.length ? `<div class="meta">Never asked: ${quiet.length} employer${quiet.length === 1 ? "" : "s"}
+      (${quiet.reduce((n, r) => n + r.reached, 0)} applications), e.g. ${esc(quiet.slice(0, 6).map(r => r.company).join(", "))}.</div>` : ""}`;
+}
+// The drop-down's closed label: "All job boards", "None", or the ticked ones.
+function boardSummary(total){
+  const boxes = [...document.querySelectorAll("input.botplat")];
+  const on = boxes.length ? boxes.filter(b => b.checked).map(b => b.value)
+                          : (botOpt.platforms ? botOpt.platforms.split(",") : []);
+  if (!on.length && boxes.length) return "None ticked";
+  if (!on.length || on.length === total) return "All job boards";
+  return on.length <= 3 ? on.join(", ") : `${on.length} of ${total} job boards`;
+}
+
+// -- answers ---------------------------------------------------------------
+async function loadAnswers(){
+  const mine = ++viewSeq;
+  $("#view").innerHTML = '<div class="empty">Reading the harvested forms&hellip;</div>';
+  const d = await api("/api/answers");
+  if (mine !== viewSeq) return;
+  if (d.error) return serverError(d.error);
+  const c = d.coverage, unlock = Object.fromEntries((c.unlock || []).map(u => [u.key, u.questions]));
+  const field = f => {
+    const v = f.value ?? "";
+    const input = f.choices
+      ? `<select data-pkey="${esc(f.key)}"><option value="">(ask me)</option>${f.choices.map(o =>
+          `<option value="${esc(o)}" ${o === v ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+      : `<input type="text" data-pkey="${esc(f.key)}" value="${esc(v)}" placeholder="(ask me)">`;
+    return `<tr class="${v === "" ? "unset" : ""}"><td>${esc(f.key)}</td><td>${input}</td>
+      <td class="n">${unlock[f.key] ? `answers ${unlock[f.key]}` : ""}</td></tr>`;
+  };
+  const act = v => `<span class="act-${v.action}">${esc(v.action)}</span>`;
+  const qrow = v => `<tr><td class="n">${v.companies}</td><td class="wrap">${esc(v.label)}</td>
+    <td>${esc(v.category_label)}${v.method === "similar" ? ` <span class="muted">(~${Math.round(v.confidence*100)}%)</span>` : ""}</td>
+    <td>${act(v)}</td><td class="wrap">${esc(v.value ?? v.suggestion ?? "")}<div class="muted" style="font-size:12px">${esc(v.why || "")}</div></td></tr>`;
+  $("#view").innerHTML = `
+    <div class="stats">
+      <div class="stat"><b>${c.forms}</b><i>forms read</i></div>
+      <div class="stat"><b>${c.questions}</b><i>questions</i></div>
+      <div class="stat"><b>${c.automatic_pct}%</b><i>answered automatically</i></div>
+      <div class="stat"><b>${c.actions.ask || 0}</b><i>need you</i></div>
+      <div class="stat"><b>${c.actions.draft || 0}</b><i>need writing</i></div>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <button class="act" data-run="questions" title="Read the application forms of tracked postings not read yet (public form data only; nothing is filled or submitted)">Read more forms</button>
+      <span class="muted">Questions come from the real forms behind your tracked Greenhouse, Ashby and Lever postings.</span></div>
+    <h3>Your answers <span class="muted">(${esc(d.profile.file)}, kept out of git)</span></h3>
+    <div class="meta">Blank means the bot stops and asks you. Demographic answers are only ever what you set here; "decline" is always an option.</div>
+    <table class="prof"><tr><th>Setting</th><th>Answer</th><th></th></tr>${d.profile.fields.map(field).join("")}</table>
+    <div class="row"><button class="act primary" id="saveprofile">Save answers</button><span class="muted" id="profmsg"></span></div>
+    <h3>Most common questions</h3>
+    <table><tr><th>Companies</th><th>Question</th><th>Category</th><th>Action</th><th>Answer</th></tr>
+      ${c.top.slice(0, 80).map(qrow).join("")}</table>
+    <h3>Not recognized yet</h3>
+    <table><tr><th>Companies</th><th>Question</th><th>Category</th><th>Action</th><th>Answer</th></tr>
+      ${c.unrecognized.map(qrow).join("") || '<tr><td colspan="5" class="muted">None.</td></tr>'}</table>`;
+}
+
+// "Open posting" asks the job site first. A tab is opened at once so a pop-up blocker allows it; live (or no answer)
+// sends it to the posting, gone closes it and greys the card. A check that fails never blocks: a posting that cannot
+// be asked about still opens.
+async function openChecked(a){
+  const w = window.open("about:blank", "_blank");
+  if (w) { try { w.opener = null; } catch (e) { /* cross-origin */ } }
+  const go = () => { if (w) w.location = a.href; else window.open(a.href, "_blank", "noopener"); };
+  let r = null;
+  try { r = await api("/api/job/" + encodeURIComponent(a.dataset.jobcheck) + "/check", {method: "POST"}); } catch (e) { /* no answer */ }
+  if (!r || !r.block) return go();
+  if (w) w.close();
+  const card = a.closest(".card");
+  if (card) {
+    card.classList.add("gone");
+    a.classList.add("disabled"); a.removeAttribute("href"); a.textContent = "Closed on the site";
+    a.insertAdjacentHTML("afterend", `<span class="chip ko" title="${esc(r.note || "")}">${r.state === "closed" ? "closed" : "the site says closed; checked again soon"}</span>`);
+  }
+}
+
+document.addEventListener("click", async e => {
+  const t = e.target;
+  const jc = t.closest && t.closest("a[data-jobcheck]");
+  if (jc && jc.getAttribute("href") && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); return openChecked(jc); }
+  const card = t.closest(".card");
+  if (card && t.hasAttribute("data-people") && card.dataset.id) return peoplePanel(card);
+
+  // What you did about outreach for one posting: messaged, nobody found, skipped, or undo.
+  if (t.dataset.joboutreach !== undefined) {
+    const r = await api("/api/people/joboutreach", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({job_id: t.dataset.job, status: t.dataset.joboutreach})});
+    if (r.error) return alert(r.error);
+    return loadPeople();
+  }
+
+  if (t.dataset.addperson !== undefined) {
+    const form = t.closest("[data-addform]");
+    const body = {job_id: t.dataset.addperson || undefined};
+    form.querySelectorAll("[data-f]").forEach(i => body[i.dataset.f] = i.value.trim());
+    const r = await api("/api/people/add", {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    if (r.error) return alert(r.error);
+    return card && card.dataset.id && !card.hasAttribute("data-reach") ? peoplePanel(card, true) : loadPeople();
+  }
+  // The People tab's ready note for one employer row.
+  if (card && t.hasAttribute("data-copynote")) {
+    const box = card.querySelector("[data-reachnote]");
+    try { await navigator.clipboard.writeText(box.value); } catch (err) { box.select(); document.execCommand("copy"); }
+    t.textContent = "Copied"; setTimeout(() => t.textContent = "Copy note", 1400);
+    return;
+  }
+  const person = t.closest(".person");
+  if (person && t.dataset.copy) {
+    const box = person.querySelector(t.dataset.copy === "note" ? "[data-note]" : "[data-followup]");
+    try { await navigator.clipboard.writeText(box.value); t.textContent = "Copied"; }
+    catch (err) { box.select(); document.execCommand("copy"); t.textContent = "Copied"; }
+    setTimeout(() => t.textContent = t.dataset.copy === "note" ? "Copy note" : "Copy follow-up", 1400);
+    return;
+  }
+  if (person && t.dataset.plog) {
+    const r = await api("/api/people/log", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({person_id: +person.dataset.pid, status: t.dataset.plog,
+                            job_id: t.dataset.job || null,
+                            note: person.querySelector("[data-note]").value})});
+    if (r.error) return alert(r.error);
+    return card && card.dataset.id ? peoplePanel(card, true) : loadPeople();
+  }
+  if (person && t.hasAttribute("data-premove")) {
+    if (!confirm("Remove this person and their outreach history?")) return;
+    await api("/api/people/remove", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({person_id: +person.dataset.pid})});
+    return card && card.dataset.id ? peoplePanel(card, true) : loadPeople();
+  }
+  if (t.id === "connimport") {
+    const r = await api("/api/people/import", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({csv: $("#conncsv").value})});
+    alert(r.error || `Read ${r.read} connections, saved ${r.saved}.`);
+    return loadPeople();
+  }
+  if (t.id === "saveprofile") {
+    const updates = {};
+    document.querySelectorAll("[data-pkey]").forEach(i => updates[i.dataset.pkey] = i.value);
+    const r = await api("/api/answers/profile", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({updates})});
+    if (r.error) { $("#profmsg").textContent = r.error; return; }
+    return loadAnswers();
+  }
+});
+
+document.addEventListener("input", e => {
+  if (!e.target.hasAttribute("data-note")) return;
+  const c = e.target.closest(".person").querySelector("[data-count]");
+  const n = e.target.value.length;
+  c.textContent = `${n}/300`; c.className = n > 300 ? "over" : "";
+});
+
+// -- events ----------------------------------------------------------------
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if (t.dataset.tab) { tab = t.dataset.tab; return render(); }
+  if (t.dataset.group) {              // reopen the group on the tab last used in it
+    const g = NAV.find(([n]) => n === t.dataset.group);
+    const back = lastIn[g[0]];
+    tab = g[1].some(([k]) => k === back) ? back : g[1][0][0];
+    return render();
+  }
+
+  if (t.dataset.run) {
+    const btn = t;
+    const botRun = btn.dataset.run.startsWith("apply_") && btn.dataset.run !== "apply_mail" && btn.dataset.run !== "apply_chrome"
+      ? readBotOpts() : null;
+    if (botRun && document.querySelectorAll("input.botplat").length && !document.querySelectorAll("input.botplat:checked").length) {
+      alert("No job board is ticked: tick at least one."); return;
+    }
+    if (btn.dataset.run === "apply_run" && !confirm(
+        "Apply now submits real applications in your name (up to " + botRun.limit + "), " +
+        (botRun.opts.accounts ? "signing in or creating accounts as needed" : "without signing in or creating accounts") +
+        (botRun.opts.wait > 0 ? ". The bot can submit waiting applications after you help. Start?" :
+          ". The bot closes application tabs after recording each outcome. Start?")))
+      return;
+    btn.disabled = true;
+    const res = await api("/api/run", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        cmd: (llmOn && LLM_VARIANT[btn.dataset.run]) || btn.dataset.run,
+        model: llmModel || undefined,
+        limit: botRun ? botRun.limit : undefined,
+        per_company: botRun ? botRun.per_company : undefined,
+        opts: botRun ? botRun.opts : undefined})});
+    if (!res.task) {                       // refused: already running, or cooling down
+      btn.disabled = false;
+      $("#log").style.display = "block";
+      $("#dot").style.animation = "none";
+      $("#logtitle").textContent = "Not started";
+      const unknown = /unknown command/i.test(res.error || "");
+      $("#logbody").textContent = unknown
+        ? `${res.error}
+
+This server process is older than this page. ` +
+          `app.html is read from disk on every request; the Python is not.
+` +
+          `Stop it with ctrl-c and run:  python -m jobfinder serve`
+        : (res.message || res.error || "refused");
+      if (unknown || res.known) render();   // surface the stale-server banner
+      return;
+    }
+    const task = res.task;
+    $("#dot").style.animation = "";
+    $("#log").style.display = "block";
+    $("#logtitle").textContent = "Running " + btn.dataset.run;
+    $("#logbody").textContent = "";
+    const poll = setInterval(async () => {
+      const s = await api("/api/task/" + task);
+      $("#logbody").textContent = (s.lines || []).slice(-60).join("\n");
+      $("#logbody").scrollTop = 1e6;
+      if (s.state === "done") {
+        clearInterval(poll); btn.disabled = false;
+        $("#dot").style.animation = "none";
+        $("#logtitle").textContent = btn.dataset.run +
+          (s.code === 0 ? " finished" : ` exited ${s.code}`);
+        render();
+      }
+    }, 1200);
+    return;
+  }
+
+  const card = t.closest(".card");
+  if (card && t.dataset.set) {
+    const j = await api("/api/job/" + card.dataset.id, {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({status: t.dataset.set, also: j0(card).also})});
+    card.className = "card " + j.status;
+    if (t.dataset.set !== "new" && tab === "today") card.style.display = "none";
+    if (["applied", "skipped"].includes(t.dataset.set) && tab === "bot" && botView === "left") card.style.display = "none";
+    return;
+  }
+
+  if (card && t.hasAttribute("data-jd")) {
+    const box = card.querySelector("[data-jdbox]");
+    if (box.innerHTML) { box.innerHTML = ""; return; }
+    const full = await api("/api/job/" + card.dataset.id);
+    box.innerHTML = `<details class="jd" open><summary>Job description</summary>
+      <pre>${esc(full.description || "")}</pre></details>`;
+    return;
+  }
+
+  if (t.id === "rawmd") {
+    const box = $("#rawbox");
+    if (box.innerHTML) { box.innerHTML = ""; return; }
+    const files = await api("/api/files");
+    box.innerHTML = `<div class="md">${esc(files["daily_brief.md"] || "")}</div>`;
+    return;
+  }
+
+  if (t.id === "clearqueue") {
+    if (!confirm(`Send all ${jobs.length} queued job(s) back to new? This does not delete them - it only clears the queue.`)) return;
+    const r = await api("/api/queue/clear", {method: "POST"});
+    if (r.ok) render();
+    else alert(r.error || "failed to clear the queue");
+    return;
+  }
+
+  if (t.dataset.fuset) {
+    const body = {key: t.dataset.fu};
+    if (t.dataset.fuset === "reopen") { body.done = false; body.dismissed = false; }
+    else body[t.dataset.fuset] = true;
+    const r = await api("/api/followups/state", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(body)});
+    if (r.ok) return render(); else alert(r.error || "failed");
+    return;
+  }
+  if (t.id === "fuclosed") { fuClosed = !fuClosed; return loadMail(); }
+  if (t.id === "mailclear") { mailKind = null; mailQ = ""; return loadMail(); }
+  if (t.id === "maybemore") { maybeShown += 15; return loadMail(); }
+  if (t.dataset.maybe || t.dataset.maybeno) {
+    const kind = t.dataset.maybeno ? "unknown" : t.closest("[data-maybecard]").querySelector("[data-maybekind]").value;
+    const r = await api("/api/mail/review", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({id: t.dataset.maybe || t.dataset.maybeno, kind})});
+    if (r.ok) return render(); else alert(r.error || "failed");
+    return;
+  }
+  if (t.dataset.mailmore) {
+    const section = t.dataset.mailmore, row = t.closest(".row");
+    t.disabled = true;
+    const r = await api("/api/mail" + mailParams({section, after: t.dataset.after}));
+    if (r.error) { alert(r.error); t.disabled = false; return; }
+    const html = section === "linked" ? (r.items || []).map(mailGroupCard).join("") : unlinkedRows(r.items || []);
+    if (section === "other") row.insertAdjacentHTML("beforebegin", html);
+    else $("#mail-" + section).insertAdjacentHTML("beforeend", html);
+    if (r.next) { t.dataset.after = r.next; t.disabled = false; } else row.remove();
+    return;
+  }
+  if (t.dataset.botview) {
+    botView = t.dataset.botview;
+    try { localStorage.setItem("jf_botview", botView); } catch (e) { /* private window */ }
+    window.scrollTo(0, 0);
+    return loadBot();
+  }
+  if (t.dataset.leftstate !== undefined) { leftState = t.dataset.leftstate; leftLimit = 50; return loadBotLeft(); }
+  if (t.id === "leftmore") { leftLimit += 50; return loadBotLeft(); }
+  if (t.id === "botmore") {
+    t.disabled = true;
+    const r = await api("/api/bot/rows?" + new URLSearchParams({state: botFilter, after: t.dataset.after}));
+    if (r.error) { alert(r.error); t.disabled = false; return; }
+    $("#botattempts").insertAdjacentHTML("beforeend", (r.rows || []).map(botRow).join(""));
+    if (r.next) { t.dataset.after = r.next; t.disabled = false; } else t.closest(".row").remove();
+    return;
+  }
+
+  if (t.dataset.dismiss) {
+    const r = await api("/api/mail/dismiss", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({event_id: t.dataset.dismiss})});
+    if (r.ok) loadMail(); else alert(r.error || "failed");
+    return;
+  }
+
+  if (t.dataset.assessdone || t.dataset.assessundo) {
+    const r = await api("/api/assessments/done", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({key: t.dataset.assessdone || t.dataset.assessundo,
+                            done: !!t.dataset.assessdone})});
+    if (r.ok) return render(); else alert(r.error || "failed");
+    return;
+  }
+
+  if (t.dataset.assessdismiss) {
+    const r = await api("/api/assessments/dismiss", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({key: t.dataset.key, dismissed: t.dataset.assessdismiss === "1"})});
+    if (r.ok) return render(); else alert(r.error || "failed");
+    return;
+  }
+
+  if (t.dataset.asfilter) { asFilter = t.dataset.asfilter; return loadMail(); }
+
+  // A timed practice set, logged from the Assessments section.
+  if (t.id === "practiceadd") {
+    const box = t.closest(".practice"), v = k => (box.querySelector(`[data-pr="${k}"]`).value || "").trim();
+    const r = await api("/api/assessments/practice", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({platform: v("platform"), minutes: v("minutes"), solved: v("solved"), total: v("total"),
+                            note: v("note")})});
+    if (r.ok) return loadMail(); else alert(r.error || "failed");
+    return;
+  }
+  if (t.dataset.practicedel) {
+    const r = await api("/api/assessments/practice", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({remove: t.dataset.practicedel})});
+    if (r.ok) return loadMail(); else alert(r.error || "failed");
+    return;
+  }
+
+  if (t.dataset.mailkind) {
+    mailKind = (mailKind === t.dataset.mailkind) ? null : t.dataset.mailkind;
+    return loadMail();
+  }
+
+  if (t.dataset.linkto) {
+    const eventId = t.closest("[data-event]").dataset.event;
+    const r = await api("/api/mail/link", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({event_id: eventId, job_id: t.dataset.linkto})});
+    if (r.ok) loadMail();
+    else alert(r.error || "failed to link");
+    return;
+  }
+});
+
+document.addEventListener("change", async e => {
+  // How an assessment round ended, in your own word; the empty choice goes back to what the mail shows.
+  if (e.target.dataset && e.target.dataset.assessresult) {
+    const r = await api("/api/assessments/result", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({key: e.target.dataset.assessresult, result: e.target.value})});
+    if (r.ok) return loadMail(); else alert(r.error || "failed");
+    return;
+  }
+  const card = e.target.closest(".card");
+  if (card && e.target.hasAttribute("data-ref")) {
+    await api("/api/job/" + card.dataset.id, {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({referral: e.target.checked,
+                            also: j0(card).also})});
+  }
+  if (e.target.id === "tierall") {
+    filters.tier = ""; loadJobs();
+  } else if (e.target.classList.contains("tierchk")) {
+    const on = [...document.querySelectorAll(".tierchk:checked")].map(x => x.value);
+    filters.tier = on.length === TIERS.length || !on.length ? "" : on.join(",");
+    loadJobs();
+  }
+  if (["variant","level","family","area","sort"].includes(e.target.id)) {
+    filters[e.target.id] = e.target.value; loadJobs();
+    if (e.target.id === "sort") {
+      try { localStorage.setItem("jf_sort", e.target.value); } catch (err) { /* private window */ }
+    }
+    if (e.target.id === "area") {
+      try { localStorage.setItem("jf_area", e.target.value); } catch (err) { /* private window */ }
+    }
+  }
+  if (e.target.id === "briefpick") { briefState.id = +e.target.value; loadBrief(); }
+  if (e.target.id === "briefsort") { briefState.sort = e.target.value; loadBrief(); }
+  if (e.target.id === "briefshow") { briefState.show = e.target.value; loadBrief(); }
+});
+
+document.addEventListener("toggle", e => {
+  if (e.target.id === "tierpick") tierOpen = e.target.open;
+}, true);
+document.addEventListener("click", e => {
+  const d = document.getElementById("tierpick");
+  if (d && d.open && !d.contains(e.target)) { tierOpen = false; d.open = false; }
+});
+
+document.addEventListener("focusout", async e => {
+  const card = e.target.closest(".card");
+  if (card && e.target.classList.contains("notes")) {
+    await api("/api/job/" + card.dataset.id, {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({notes: e.target.value})});
+  }
+});
+
+let qt;
+document.addEventListener("input", e => {
+  if (e.target.id === "q") {
+    clearTimeout(qt);
+    qt = setTimeout(() => { filters.q = e.target.value; loadJobs(); }, 260);
+  }
+  if (e.target.id === "mailq") {
+    clearTimeout(qt);
+    const value = e.target.value;
+    qt = setTimeout(() => { mailQ = value.trim(); loadMail(); }, 300);
+  }
+  if (e.target.hasAttribute("data-linksearch")) {
+    clearTimeout(qt);
+    const box = e.target;
+    const suggestBox = box.closest(".ask-card").querySelector("[data-suggestions]");
+    qt = setTimeout(async () => {
+      const q = box.value.trim();
+      if (!q) { suggestBox.innerHTML = ""; return; }
+      const d = await api("/api/jobs?" + new URLSearchParams({view: "all", q, limit: 6}));
+      suggestBox.innerHTML = (d.jobs || []).map(j => `
+        <button class="act" data-linkto="${esc(j.id)}">
+          ${esc(j.company)} &mdash; ${esc(j.title)}</button>`).join(" ")
+        || `<span class="muted">No match</span>`;
+    }, 260);
+  }
+});
+
+async function initLLM(){
+  let d;
+  try { d = await api("/api/models"); }
+  catch (e) { return; }      // the server is restarting (it does after a code change); the next load asks again
+  const wrap = $("#llmwrap"), sel = $("#llmmodel"), box = $("#llmtoggle");
+  if (!d.available) {
+    wrap.title = `LM Studio not reachable at ${d.url} - runs stay deterministic`;
+    wrap.style.opacity = .45; box.disabled = true; llmOn = false;
+    return;
+  }
+  box.checked = llmOn;
+  if (!llmModel || !d.models.includes(llmModel)) llmModel = d.picked || d.models[0];
+  sel.innerHTML = d.models.map(m => {
+    const n = d.cached[m] || 0;
+    return `<option value="${m}" ${m===llmModel?"selected":""}>${m}${
+      d.preferred.includes(m) ? " *" : ""}${n ? ` (${n} cached)` : ""}</option>`;
+  }).join("");
+  sel.style.display = llmOn ? "" : "none";
+  wrap.title = `Classify titles with a local model (${d.url}). ` +
+               `Off = fully deterministic.`;
+}
+
+document.addEventListener("change", e => {
+  if (e.target.id === "llmtoggle") {
+    llmOn = e.target.checked;
+    localStorage.setItem("jf_llm", llmOn ? "1" : "0");
+    $("#llmmodel").style.display = llmOn ? "" : "none";
+  }
+  if (e.target.id === "llmmodel") {
+    llmModel = e.target.value;
+    localStorage.setItem("jf_llm_model", llmModel);
+  }
+});
+
+initLLM();
+resumeAfterReload();
+render();
+</script>
+</body>
+</html>

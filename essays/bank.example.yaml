@@ -1,0 +1,14 @@
+# Your essays. Copy to essays/bank.yaml (git-ignored; `python -m jobfinder init` does it), write your own, then run:
+#   python -m jobfinder essays check
+#
+# A question is sorted into a type (essays/guides.yaml) and the essay of that type whose domains fit the posting is used:
+# word for word when it fits the length limit, otherwise rewritten by the local model from your essay and resume only.
+# domains: crypto, finance, security, infra, ai, robotics, swe (any posting).
+#
+#   - id: capstone
+#     types: [accomplishment, relevant_experience, teamwork]
+#     domains: [swe, infra]
+#     text: >-
+#       In spring I built ... I wrote ... It now ...
+
+essays: []

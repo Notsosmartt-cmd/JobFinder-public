@@ -1,0 +1,6465 @@
+# Every job source JobFinder reads. Counts and slugs drift: a 404 on a slug usually means the company changed hiring system,
+# not that it stopped hiring. Find the new one with:  python scripts/discover.py "Company Name"
+#
+# tiers  A security  B AI infrastructure  C general software  D cloud and SRE  E trading  F defense  G/H other  S startups
+#        X crypto. They weigh a posting's score (jobfinder/score.py).
+# variant  the resume page its postings start from: SWE, SEC, AII or SRE.
+
+platforms:
+  greenhouse:
+    method: GET
+    url: https://boards-api.greenhouse.io/v1/boards/{slug}/jobs
+    full_descriptions: https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true
+    single_job: https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{id}
+  ashby:
+    method: GET
+    url: https://api.ashbyhq.com/posting-api/job-board/{slug}
+    full_descriptions: https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true
+  lever:
+    method: GET
+    url: https://api.lever.co/v0/postings/{slug}?mode=json
+  workday:
+    method: POST
+    url: https://{tenant}.{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    body: '{"appliedFacets":{},"limit":20,"offset":0,"searchText":"{query}"}'
+    apply_url: https://{tenant}.{wd}.myworkdayjobs.com/en-US/{site}{externalPath}
+  workable:
+    method: POST
+    url: https://apply.workable.com/api/v3/accounts/{slug}/jobs
+    body: '{}'
+    account_info: https://apply.workable.com/api/v1/widget/accounts/{slug}
+  rippling:
+    method: GET
+    url: https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs
+  eightfold:
+    method: GET
+    url: https://{host}/api/apply/v2/jobs?domain={domain}&start=0&num=50
+  oracle_cloud:
+    method: GET
+    url: https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber={site},limit=200
+
+companies:
+- name: 1X
+  slug: 1x
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: 3Red Partners
+  slug: 3redpartners
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: 7AI
+  slug: sevenai
+  platform: ashby
+  tiers:
+  - S
+  variant: SEC
+  status: verified
+- name: a16z
+  slug: a16z
+  platform: greenhouse
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Abacus Group
+  slug: abacus
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SEC
+  status: verified
+- name: Abnormal Security
+  slug: abnormalsecurity
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Abridge
+  slug: abridge
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Acadian Asset Management
+  slug: acadianassetmanagementllc
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - Acadian
+- name: Accenture
+  platform: workday
+  tenant: accenture
+  wd: wd103
+  site: accentureCareers
+  tiers:
+  - G
+  - C
+  variant: SWE
+  status: verified
+- name: Accenture Federal Services
+  slug: accenturefederalservices
+  platform: greenhouse
+  tiers:
+  - G
+  - F
+  - C
+  variant: SEC
+  status: verified
+- name: Acorns
+  slug: acorns
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Actalent
+  platform: phenom
+  host: careers.actalentservices.com
+  tiers:
+  - F
+  - C
+  variant: SWE
+  status: verified
+  keywords:
+  - software engineer
+  - cyber security
+  - systems administrator
+- name: Adobe
+  platform: workday
+  tenant: adobe
+  wd: wd5
+  site: external_experienced
+  tiers:
+  - C
+  variant: SWE
+  status: pending
+- name: Adyen
+  slug: adyen
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Affirm
+  slug: affirm
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Agile Defense
+  slug: agile-defense
+  platform: lever
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+- name: Agility Robotics
+  slug: agilityrobotics
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: AIG
+  platform: workday
+  tenant: aig
+  wd: wd1
+  site: aig
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: Airbnb
+  slug: airbnb
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Airtable
+  slug: airtable
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Airwallex
+  slug: airwallex
+  platform: ashby
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Akasa
+  slug: akasa
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Akima
+  platform: jibe
+  host: careers.akima.com
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+- name: Akuna Capital
+  slug: akunacapital
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - Akuna Capital University
+- name: Albedo
+  slug: albedo
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Alchemy
+  slug: alchemy
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Alloy
+  slug: alloy
+  platform: greenhouse
+  tiers:
+  - A
+  - S
+  sector: fintech
+  variant: SEC
+  status: verified
+- name: Allstate
+  platform: workday
+  tenant: allstate
+  wd: wd5
+  site: allstate_careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: Ally
+  platform: workday
+  tenant: ally
+  wd: wd1
+  site: ally
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Ally Bank
+  - Ally Financial
+- name: Alpaca
+  slug: alpaca
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Amazon / AWS
+  platform: custom
+  tiers:
+  - A
+  - C
+  - D
+  - F
+  variant: SWE
+  status: verified
+  url: https://www.amazon.jobs/en/search.json?base_query={q}&result_limit=100&sort=recent
+- name: Amentum
+  platform: workday
+  tenant: pae
+  wd: wd1
+  site: Amentum_Careers
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+- name: American Express
+  platform: oracle_cloud
+  host: egug.fa.us2.oraclecloud.com
+  site: CX_1
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Ameriprise Financial
+  platform: workday
+  tenant: ameriprise
+  wd: wd5
+  site: Ameriprise
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Analog Devices
+  platform: workday
+  tenant: analogdevices
+  wd: wd1
+  site: External
+  tiers:
+  - B
+  variant: AII
+  status: verified
+- name: Anaplan
+  slug: anaplan
+  platform: greenhouse
+  tiers:
+  - H
+  - C
+  variant: SWE
+  status: verified
+- name: Anchorage Digital
+  slug: anchorage
+  platform: lever
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Anduril
+  slug: andurilindustries
+  platform: greenhouse
+  tiers:
+  - F
+  - B
+  - C
+  - S
+  sector: robotics
+  variant: SEC
+  status: verified
+- name: Ansatz Capital
+  slug: ansatzcapital
+  platform: lever
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Anthropic
+  slug: anthropic
+  platform: greenhouse
+  tiers:
+  - B
+  variant: AII
+  status: verified
+- name: Apollo Global Management
+  platform: workday
+  tenant: athene
+  wd: wd5
+  site: Apollo_Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Applied Intuition
+  slug: applied
+  platform: ashby
+  tiers:
+  - F
+  - B
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Apptronik
+  slug: apptronik
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Aptos Labs
+  slug: aptoslabs
+  platform: greenhouse
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: AQR Capital
+  slug: aqr
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - AQR
+- name: Aquatic Capital Management
+  slug: aquaticcapitalmanagement
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Ares Management
+  platform: workday
+  tenant: aresmgmt
+  wd: wd1
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Arista Networks
+  slug: aristanetworks
+  platform: smartrecruiters
+  tiers:
+  - D
+  - C
+  variant: SRE
+  status: verified
+- name: Arm
+  tiers:
+  - C
+  status: pending
+  aliases:
+  - Arm Holdings
+- name: Arrowstreet Capital
+  platform: workday
+  tenant: arrowstreetcapital
+  wd: wd5
+  site: Campus_Careers
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Asana
+  slug: asana
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: ASML
+  tiers:
+  - C
+  status: pending
+- name: AssemblyAI
+  slug: assemblyai
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Astranis
+  slug: astranis
+  platform: greenhouse
+  tiers:
+  - F
+  - S
+  variant: SWE
+  status: verified
+- name: Astro Mechanica
+  slug: astro-mechanica
+  platform: ashby
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Atlassian
+  platform: json_list
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+  url: https://www.atlassian.com/endpoint/careers/listings
+  fields:
+    title: title
+    id: id
+    location: locations
+    description:
+    - overview
+    - responsibilities
+    - qualifications
+  link: https://www.atlassian.com/company/careers/details/{id}
+- name: Atom Computing
+  slug: atomcomputing
+  platform: lever
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Atos
+  tiers:
+  - G
+  status: pending
+  aliases:
+  - Eviden
+  - Atos Syntel
+- name: Aurora Innovation
+  slug: aurora-operations-inc
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Auterion
+  slug: auterion
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Autodesk
+  platform: workday
+  tenant: autodesk
+  wd: wd1
+  site: EXT
+  tiers:
+  - A
+  - C
+  variant: SEC
+  status: verified
+- name: Ava Labs
+  slug: ava-labs
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Avride
+  slug: avride
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Back Market
+  slug: backmarket
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Backblaze
+  slug: backblaze
+  platform: greenhouse
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: BAE Systems
+  platform: phenom
+  host: jobs.baesystems.com
+  tiers:
+  - F
+  variant: SWE
+  status: verified
+  keywords:
+  - intern
+  - entry level
+  - junior
+  - associate
+  - software engineer
+- name: Bain Capital
+  platform: workday
+  tenant: baincapital
+  wd: wd1
+  site: External_Public
+  tiers:
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Bank of America
+  platform: workday
+  tenant: ghr
+  wd: wd1
+  site: Lateral-US
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Barclays
+  platform: workday
+  tenant: barclays
+  wd: wd3
+  site: External_Career_Site_Barclays
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: Barr Engineering
+  platform: workday
+  tenant: barr
+  wd: wd1
+  site: BarrCareers
+  tiers:
+  - C
+  variant: SWE
+  status: pending
+  aliases:
+  - Barr Engineering Co
+  - Barr Engineering Co.
+  - BARR
+- name: Base Power
+  slug: base-power
+  platform: ashby
+  tiers:
+  - S
+  - D
+  variant: SWE
+  status: verified
+- name: Baseten
+  slug: baseten
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Bedrock Robotics
+  slug: bedrock-robotics
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Belvedere Trading
+  slug: belvederetrading
+  platform: lever
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Benchmark
+  tiers:
+  - S
+  status: pending
+  aliases:
+  - Benchmark Capital
+- name: Betterment
+  slug: betterment
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Binance
+  slug: binance
+  platform: lever
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Binance.US
+  slug: binance.us
+  platform: ashby
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: BitGo
+  slug: bitgo
+  platform: greenhouse
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: BlaBlaCar
+  slug: blablacar
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: BlackEdge Capital
+  slug: blackedgecapital
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: BlackRock
+  platform: workday
+  tenant: blackrock
+  wd: wd1
+  site: BlackRock_Professional
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Blackstone
+  platform: workday
+  tenant: blackstone
+  wd: wd1
+  site: Blackstone_Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Blizzard Entertainment
+  tiers:
+  - C
+  variant: SWE
+  status: pending
+  aliases:
+  - Blizzard
+  - Activision Blizzard
+- name: Block
+  slug: block
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SEC
+  status: verified
+- name: Blockchain.com
+  slug: blockchain
+  platform: greenhouse
+  tiers:
+  - X
+  variant: SWE
+  status: verified
+- name: Blockstream
+  slug: blockstream
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Bloomberg
+  platform: html_list
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  link: https://bloomberg\.avature\.net/careers/JobDetail/[^"?#]+/\d+
+  loc: list-item-location">([^<]+)<
+  pages: 35
+  page_start: 0
+  page_step: 12
+  urls:
+  - https://bloomberg.avature.net/careers/SearchJobs/?jobOffset={page}
+  aliases:
+  - Bloomberg LP
+  - Bloomberg L.P.
+- name: Blue Owl
+  platform: workday
+  tenant: blueowl
+  wd: wd1
+  site: blueowl
+  tiers:
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: BMO
+  platform: workday
+  tenant: bmo
+  wd: wd3
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Bank of Montreal
+- name: BNY
+  platform: oracle_cloud
+  host: eofe.fa.us2.oraclecloud.com
+  site: CX_1001
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - BNY Mellon
+  - Bank of New York Mellon
+- name: Boeing
+  platform: workday
+  tenant: boeing
+  wd: wd1
+  site: EXTERNAL_CAREERS
+  tiers:
+  - F
+  variant: SEC
+  status: verified
+- name: Booking Holdings
+  platform: jibe
+  host: jobs.booking.com
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Booking.com
+- name: Booz Allen
+  platform: workday
+  tenant: bah
+  wd: wd1
+  site: BAH_Jobs
+  tiers:
+  - F
+  variant: SEC
+  status: verified
+- name: Boston Dynamics
+  platform: workday
+  tenant: bostondynamics
+  wd: wd1
+  site: Boston_Dynamics
+  tiers:
+  - C
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Bot Auto
+  slug: botauto
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Bpifrance
+  tiers:
+  - C
+  status: pending
+  aliases:
+  - bpifrance
+  - BPI France
+- name: Bracebridge Capital
+  slug: bracebridgecapital
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: BrainCorp
+  slug: braincorporation
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Brex
+  slug: brex
+  platform: greenhouse
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Bridgewater Associates
+  slug: bridgewater89
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - Bridgewater
+- name: BRINC
+  slug: brinc
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Broadcom
+  platform: workday
+  tenant: broadcom
+  wd: wd1
+  site: External_Career
+  tiers:
+  - D
+  - C
+  variant: SRE
+  status: verified
+- name: Broadridge
+  platform: workday
+  tenant: broadridge
+  wd: wd5
+  site: careers
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Brookfield
+  platform: workday
+  tenant: brookfield
+  wd: wd5
+  site: brookfield
+  tiers:
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Browserbase
+  slug: browserbaseinc
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: C.H. Robinson
+  platform: workday
+  tenant: chrobinson
+  wd: wd5
+  site: chrobinson
+  tiers:
+  - H
+  - C
+  variant: SWE
+  status: verified
+- name: CACI
+  platform: workday
+  tenant: caci
+  wd: wd1
+  site: External
+  tiers:
+  - G
+  - F
+  variant: SEC
+  status: verified
+- name: CACI International
+  slug: caci
+  platform: smartrecruiters
+  tiers:
+  - F
+  - G
+  variant: SEC
+  status: verified
+- name: Cantina
+  slug: cantina
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SEC
+  status: verified
+- name: Capgemini
+  tiers:
+  - G
+  status: pending
+  aliases:
+  - Capgemini Engineering
+  - Capgemini America
+- name: Capital Group
+  platform: workday
+  tenant: capgroup
+  wd: wd1
+  site: capitalgroupcareers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Capital One
+  platform: workday
+  tenant: capitalone
+  wd: wd12
+  site: Capital_One
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Capstone Investment Advisors
+  slug: capstoneinvestmentadvisors
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: CarMax
+  platform: workday
+  tenant: carmax
+  wd: wd1
+  site: External
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Carta
+  slug: carta
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Carvana
+  slug: carvana
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Cboe Global Markets
+  platform: workday
+  tenant: cboe
+  wd: wd1
+  site: External_Career_CBOE
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: exchange
+  variant: SWE
+  status: verified
+- name: Censys
+  slug: censys
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Centuria
+  slug: centuria
+  platform: lever
+  tiers:
+  - F
+  - C
+  variant: SRE
+  status: verified
+- name: Cerebras
+  slug: cerebras
+  platform: ashby
+  tiers:
+  - B
+  variant: AII
+  status: verified
+- name: CertiK
+  slug: certik
+  platform: lever
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Chainguard
+  slug: chainguard
+  platform: greenhouse
+  tiers:
+  - A
+  - H
+  - S
+  variant: SEC
+  status: verified
+- name: Chaos Industries
+  slug: chaosindustries
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Charles Schwab
+  slug: charles
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Chenega
+  platform: jibe
+  host: careers.chenega.com
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+  aliases:
+  - Chenega MIOS SBU
+- name: Chicago Trading Company
+  slug: ctccampusboard
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - CTC
+- name: Chime
+  slug: chime
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Chubb
+  platform: oracle_cloud
+  host: fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com
+  site: CX_2001
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: Chugach Government Solutions
+  platform: jibe
+  host: careers.chugachgov.com
+  tiers:
+  - F
+  - C
+  variant: SRE
+  status: verified
+  aliases:
+  - Chugach
+  - Chugach Technical Solutions
+- name: Circle
+  slug: circle
+  platform: ashby
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Citi
+  platform: workday
+  tenant: citi
+  wd: wd5
+  site: '2'
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Citizens Financial Group
+  platform: oracle_cloud
+  host: hcgn.fa.us2.oraclecloud.com
+  site: CX_1
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Citizens
+- name: Clay
+  slug: claylabs
+  platform: ashby
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Clear Street
+  slug: clearstreet
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Clearwater Analytics
+  slug: clearwater
+  platform: greenhouse
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Clerk
+  slug: clerk
+  platform: ashby
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: ClickHouse
+  slug: clickhouse
+  platform: ashby
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: Cloudera
+  platform: workday
+  tenant: cloudera
+  wd: wd5
+  site: External_Career
+  tiers:
+  - B
+  - D
+  variant: AII
+  status: verified
+- name: Cloudflare
+  slug: cloudflare
+  platform: greenhouse
+  tiers:
+  - A
+  - D
+  variant: SEC
+  status: verified
+- name: Cloudinary
+  slug: cloudinary
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: CME Group
+  platform: workday
+  tenant: cmegroup
+  wd: wd1
+  site: cme_careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Coalition
+  slug: coalition
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Cockroach Labs
+  slug: cockroachlabs
+  platform: greenhouse
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: Coder
+  slug: coder
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Cogent Communications
+  platform: html_list
+  complete: true
+  tiers:
+  - D
+  - C
+  variant: SEC
+  status: verified
+  url: https://www.cogentco.com/en/about-cogent/careers
+  link: /en/about-cogent/careers\?id=\d+:[a-z0-9-]+
+- name: Cognition
+  slug: cognition
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Cognizant
+  tiers:
+  - G
+  status: pending
+  aliases:
+  - Cognizant Technology Solutions
+- name: Cohere
+  slug: cohere
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Coinbase
+  slug: coinbase
+  platform: greenhouse
+  tiers:
+  - X
+  - A
+  variant: SEC
+  status: verified
+- name: Collaborative Robotics
+  slug: cobot
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Colossal Biosciences
+  slug: colossalbiosciences
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Column
+  slug: column
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Commonwealth Fusion Systems
+  slug: cfsenergy
+  platform: lever
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Confluent
+  slug: confluent
+  platform: ashby
+  tiers:
+  - C
+  - D
+  variant: SRE
+  status: unverified
+- name: Consensys
+  slug: consensys
+  platform: greenhouse
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Corelight
+  slug: corelight
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: CoreWeave
+  slug: coreweave
+  platform: greenhouse
+  tiers:
+  - B
+  variant: AII
+  status: verified
+- name: Coupa
+  slug: coupa
+  platform: lever
+  tiers:
+  - H
+  - C
+  variant: SWE
+  status: verified
+- name: Coupang
+  slug: coupang
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Coursera
+  slug: coursera
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Credence
+  slug: credence
+  platform: workable
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+  aliases:
+  - Credence Management Solutions
+  - Credence Dynamo Solutions
+- name: Cresta
+  slug: cresta
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Criteo
+  tiers:
+  - C
+  status: pending
+- name: Crowley
+  platform: jibe
+  host: careers.crowley.com
+  tiers:
+  - F
+  - H
+  variant: SWE
+  status: verified
+  aliases:
+  - Crowley Government Services
+- name: Crusoe
+  slug: crusoe
+  platform: ashby
+  tiers:
+  - B
+  - D
+  - S
+  variant: AII
+  status: verified
+- name: Crypto.com
+  slug: crypto
+  platform: lever
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Cursor (Anysphere)
+  slug: cursor
+  platform: ashby
+  tiers:
+  - B
+  - C
+  - S
+  variant: AII
+  status: verified
+- name: CX2
+  slug: cx2
+  platform: lever
+  tiers:
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Danaher
+  tiers:
+  - C
+  variant: SWE
+  status: pending
+  aliases:
+  - Danaher Corporation
+- name: Dassault Systemes
+  tiers:
+  - C
+  status: pending
+  aliases:
+  - Dassault Systèmes
+  - 3DS
+  - 3DS Dassault Systemes
+- name: Databricks
+  slug: databricks
+  platform: greenhouse
+  tiers:
+  - B
+  - C
+  variant: AII
+  status: verified
+- name: Datadog
+  slug: datadog
+  platform: greenhouse
+  tiers:
+  - A
+  variant: SEC
+  status: verified
+- name: Dave
+  slug: dave
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Decagon
+  slug: decagon
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Deepgram
+  slug: deepgram
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Deutsche Bank
+  platform: workday
+  tenant: db
+  wd: wd3
+  site: DBWebSite
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: Dexterity
+  slug: dexterity
+  platform: lever
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Diligent Robotics
+  slug: diligentrobotics
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Dimensional Fund Advisors
+  platform: workday
+  tenant: dimensional
+  wd: wd5
+  site: dfa_careers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Discord
+  slug: discord
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Divergent
+  slug: divergent
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+  aliases:
+  - Divergent Technologies
+- name: Doctolib
+  slug: doctolib
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: DoorDash
+  slug: doordashusa
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Dow Jones
+  platform: workday
+  tenant: dowjones
+  wd: wd1
+  site: Dow_Jones_Career
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: market_data
+  variant: SWE
+  status: verified
+- name: Dragos
+  slug: dragos
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Draper
+  platform: workday
+  tenant: draper
+  wd: wd5
+  site: Draper_Careers
+  tiers:
+  - F
+  - A
+  variant: SEC
+  status: verified
+- name: Drata
+  slug: drata
+  platform: ashby
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: DriveWealth
+  slug: drivewealth
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Dropbox
+  slug: dropbox
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Dropzone AI
+  slug: dropzoneai
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: DRW
+  slug: drweng
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: DTCC
+  platform: oracle_cloud
+  host: ebxr.fa.us2.oraclecloud.com
+  site: CX_1
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: exchange
+  variant: SWE
+  status: verified
+- name: Duolingo
+  slug: duolingo
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: DV Trading
+  slug: dvtrading
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Dyna Robotics
+  slug: dyna-robotics
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: E2B
+  slug: e2b
+  platform: ashby
+  tiers:
+  - S
+  - B
+  - D
+  variant: SRE
+  status: verified
+- name: eBay
+  platform: workday
+  tenant: ebay
+  wd: wd5
+  site: apply
+  tiers:
+  - C
+  variant: SWE
+  status: pending
+- name: Eclipse Trading
+  slug: eclipsetrading
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Eigen Labs
+  slug: eigen-labs
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Elastic
+  slug: elastic
+  platform: greenhouse
+  tiers:
+  - A
+  - D
+  variant: SRE
+  status: verified
+- name: ElevenLabs
+  slug: elevenlabs
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Ellipsis Labs
+  slug: ellipsislabs
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Elliptic
+  slug: elliptic
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Endor Labs
+  slug: endorlabs
+  platform: greenhouse
+  tiers:
+  - A
+  - H
+  - S
+  variant: SEC
+  status: verified
+- name: Engineers Gate
+  slug: engineersgate
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Epic Games
+  slug: epicgames
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Epirus
+  slug: epirus
+  platform: greenhouse
+  tiers:
+  - F
+  - S
+  variant: SRE
+  status: verified
+- name: ePlus
+  slug: eplusinc
+  platform: greenhouse
+  tiers:
+  - D
+  - C
+  variant: SRE
+  status: verified
+- name: Equifax
+  platform: workday
+  tenant: equifax
+  wd: wd5
+  site: UR_External
+  tiers:
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Equinix
+  platform: workday
+  tenant: equinix
+  wd: wd1
+  site: External
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: Etched
+  slug: etched
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Exa
+  slug: exa
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Expel
+  slug: expel
+  platform: greenhouse
+  tiers:
+  - A
+  variant: SEC
+  status: verified
+- name: Experian
+  slug: Experian
+  platform: smartrecruiters
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: credit_bureau
+  variant: SWE
+  status: verified
+- name: Extropic
+  slug: extropic
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: EY
+  platform: html_list
+  tiers:
+  - G
+  - C
+  variant: SEC
+  status: verified
+  location: United States
+  link: /ey/job/[^"]+/\d+/
+  pages: 3
+  page_start: 0
+  page_step: 25
+  urls:
+  - https://careers.ey.com/ey/search/?q=cyber&optionsFacetsDD_country=US&sortColumn=referencedate&sortDirection=desc&startrow={page}
+  - https://careers.ey.com/ey/search/?q=technology+consulting&optionsFacetsDD_country=US&sortColumn=referencedate&sortDirection=desc&startrow={page}
+  - https://careers.ey.com/ey/search/?q=technology+risk&optionsFacetsDD_country=US&sortColumn=referencedate&sortDirection=desc&startrow={page}
+  - https://careers.ey.com/ey/search/?q=intern&optionsFacetsDD_country=US&sortColumn=referencedate&sortDirection=desc&startrow={page}
+- name: FactSet
+  platform: workday
+  tenant: factset
+  wd: wd108
+  site: FactSetCareers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: market_data
+  variant: SWE
+  status: verified
+- name: Fannie Mae
+  platform: workday
+  tenant: fanniemae
+  wd: wd1
+  site: FannieMaeCareers
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Fastly
+  slug: fastly
+  platform: greenhouse
+  tiers:
+  - D
+  - A
+  variant: SRE
+  status: verified
+- name: Federal Reserve System
+  platform: workday
+  tenant: rb
+  wd: wd5
+  site: FRS
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+  aliases:
+  - The Federal Reserve System
+  - Federal Reserve Bank of New York
+  - Federal Reserve Bank of Richmond
+  - Federal Reserve Board
+- name: Fidelity Investments
+  platform: workday
+  tenant: fmr
+  wd: wd1
+  site: FidelityCareers
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Fidelity
+- name: Fidelity Investments (campus)
+  platform: workday
+  tenant: fmr
+  wd: wd1
+  site: targeted
+  source: workday-campus:fmr
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Field AI
+  slug: field-ai
+  platform: lever
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Fifth Third Bank
+  platform: workday
+  tenant: fifththird
+  wd: wd5
+  site: 53careers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Figma
+  slug: figma
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Figure AI
+  slug: figureai
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Figure Technologies
+  slug: figure
+  platform: greenhouse
+  tiers:
+  - X
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+  aliases:
+  - Figure Lending
+- name: Fireblocks
+  slug: fireblocks
+  platform: greenhouse
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Fireworks AI
+  slug: fireworks
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: First Citizens Bank
+  platform: jibe
+  host: firstcitizens.jibeapply.com
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - First Citizens BancShares
+- name: FIS
+  platform: workday
+  tenant: fis
+  wd: wd5
+  site: searchjobs
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+  aliases:
+  - Fidelity National Information Services
+- name: Fiserv
+  platform: workday
+  tenant: fiserv
+  wd: wd5
+  site: EXT
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Five Rings
+  slug: fiveringsllc
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Flexe
+  slug: flexe
+  platform: greenhouse
+  tiers:
+  - H
+  variant: SWE
+  status: verified
+- name: Flexport
+  slug: flexport
+  platform: greenhouse
+  tiers:
+  - H
+  - C
+  variant: SWE
+  status: verified
+- name: Flow Traders
+  slug: flowtraders
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Fluidstack
+  slug: fluidstack
+  platform: ashby
+  tiers:
+  - B
+  - D
+  - S
+  variant: SRE
+  status: verified
+- name: Ford Motor Company
+  platform: oracle_cloud
+  host: efds.fa.em5.oraclecloud.com
+  site: CX_1
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Ford
+- name: Formic
+  slug: formic
+  platform: greenhouse
+  tiers:
+  - S
+  - H
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Forterra
+  slug: forterra
+  platform: rippling
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Founders Fund
+  tiers:
+  - S
+  status: pending
+- name: FourKites
+  slug: fourkites
+  platform: greenhouse
+  tiers:
+  - H
+  variant: SWE
+  status: verified
+- name: Freddie Mac
+  platform: workday
+  tenant: freddiemac
+  wd: wd5
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Galaxy Digital
+  slug: galaxydigitalservices
+  platform: greenhouse
+  tiers:
+  - X
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Galaxy
+- name: Garda Capital Partners
+  slug: gardacp
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Gartner
+  platform: workday
+  tenant: gartner
+  wd: wd5
+  site: EXT
+  tiers:
+  - G
+  variant: SWE
+  status: verified
+- name: Gatik
+  slug: gatikaiinc
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: GDIT
+  platform: workday
+  tenant: gdit
+  wd: wd5
+  site: External_Career_Site
+  tiers:
+  - D
+  - F
+  variant: SRE
+  status: verified
+- name: Gecko Robotics
+  slug: gecko-robotics
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: GEICO
+  platform: workday
+  tenant: geico
+  wd: wd1
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: Gemini
+  slug: gemini
+  platform: greenhouse
+  tiers:
+  - X
+  - A
+  variant: SEC
+  status: verified
+- name: General Atlantic
+  slug: generalatlantic
+  platform: greenhouse
+  tiers:
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Generalist AI
+  slug: generalist
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Genesis AI
+  slug: genesis
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Geneva Trading
+  slug: genevatrading
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Ghost Robotics
+  platform: paylocity
+  guid: 3cda40d5-c81c-47e7-943a-37b673cc4d1b
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: GitLab
+  slug: gitlab
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Global Payments
+  platform: workday
+  tenant: tsys
+  wd: wd1
+  site: TSYS
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+  aliases:
+  - TSYS
+- name: Glydways
+  slug: glydways
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: GM Financial
+  platform: oracle_cloud
+  host: fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com
+  site: CX_1
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Goldman Sachs
+  platform: oracle_cloud
+  host: hdpc.fa.us2.oraclecloud.com
+  site: LateralHiring
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Google DeepMind
+  tiers:
+  - B
+  status: pending
+  aliases:
+  - DeepMind
+- name: GovCIO
+  platform: jibe
+  host: careers.govcio.com
+  tiers:
+  - F
+  - C
+  variant: SWE
+  status: verified
+- name: Govini
+  slug: air
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  variant: AII
+  status: verified
+- name: Grafana Labs
+  slug: grafanalabs
+  platform: greenhouse
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: Graham Capital
+  slug: grahamcapitalmanagement
+  platform: greenhouse
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Graphite
+  slug: graphite
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: unverified
+- name: Grayscale
+  slug: grayscaleinvestments
+  platform: greenhouse
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+  aliases:
+  - Grayscale Investments
+- name: Greenlight
+  slug: greenlight
+  platform: lever
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: GreyNoise
+  slug: greynoiseintelligence
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: GSA Capital
+  slug: gsacapital
+  platform: greenhouse
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Guardian Life
+  platform: workday
+  tenant: guardianlife
+  wd: wd5
+  site: Guardian-Life-Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SEC
+  status: verified
+- name: Guggenheim Investments
+  platform: workday
+  tenant: guggenheiminvestment
+  wd: wd5
+  site: External
+  tiers:
+  - C
+  sector: finance
+  subsector: asset_manager
+  variant: SWE
+  status: verified
+- name: Guggenheim Partners
+  platform: workday
+  tenant: guggenheim
+  wd: wd1
+  site: Guggenheim_Partners
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: Guidehouse
+  platform: workday
+  tenant: guidehouse
+  wd: wd1
+  site: External
+  tiers:
+  - G
+  - F
+  variant: SEC
+  status: verified
+- name: Gusto
+  slug: gusto
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+  aliases:
+  - Gusto Inc
+- name: Hadrian
+  slug: hadrian-automation
+  platform: ashby
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Haize Labs
+  slug: haizelabs
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: SEC
+  status: verified
+- name: Halborn
+  platform: rippling
+  slug: halborn-inc
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Hamilton Lane
+  platform: workday
+  tenant: hamiltonlane
+  wd: wd108
+  site: search
+  tiers:
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Handshake
+  slug: handshake
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: SWE
+  status: verified
+- name: Harvey
+  slug: harvey
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: HavocAI
+  slug: havocai
+  platform: ashby
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: HawkEye 360
+  slug: hawkeye360
+  platform: greenhouse
+  tiers:
+  - F
+  - S
+  variant: SRE
+  status: verified
+- name: Headlands Technologies
+  slug: headlandstechnologiesllc
+  platform: greenhouse
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Helion
+  slug: helion
+  platform: ashby
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Helius
+  slug: helius
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Hermeus
+  slug: hermeus
+  platform: lever
+  tiers:
+  - F
+  - S
+  variant: SWE
+  status: verified
+- name: Hewlett Packard Enterprise
+  platform: workday
+  tenant: hpe
+  wd: wd5
+  site: ACJobSite
+  tiers:
+  - D
+  - C
+  variant: SRE
+  status: verified
+- name: Hex
+  slug: hex
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: HeyGen
+  slug: heygen
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: HiddenLayer
+  slug: hiddenlayer
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SEC
+  status: verified
+- name: Highnote
+  slug: highnote
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Hive Financial Systems
+  slug: hivefinancialsystems
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Horizon3.ai
+  slug: horizon3ai
+  platform: ashby
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Houlihan Lokey
+  platform: workday
+  tenant: hl
+  wd: wd1
+  site: Campus
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: Howmet Aerospace
+  tiers:
+  - C
+  variant: SWE
+  status: pending
+  aliases:
+  - Howmet
+  - Howmet Aerospace Inc
+- name: HP Inc
+  platform: workday
+  tenant: hp
+  wd: wd5
+  site: ExternalCareerSite
+  tiers:
+  - D
+  - C
+  variant: SRE
+  status: verified
+- name: HSBC
+  platform: eightfold
+  host: hsbc.eightfold.ai
+  domain: hsbc.com
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: bank
+  variant: SWE
+  status: verified
+- name: Hudson River Trading
+  slug: wehrtyou
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - HRT
+- name: Hugging Face
+  slug: huggingface
+  platform: workable
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Huntington
+  platform: workday
+  tenant: huntington
+  wd: wd12
+  site: HNBcareers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Huntington Bancshares
+  - Huntington National Bank
+- name: Huntress
+  slug: huntress
+  platform: greenhouse
+  tiers:
+  - A
+  variant: SEC
+  status: verified
+- name: IBM
+  tiers:
+  - C
+  - G
+  status: pending
+  aliases:
+  - International Business Machines
+- name: iCapital
+  slug: icapitalnetwork
+  platform: greenhouse
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+  aliases:
+  - iCapital Network
+- name: IEX
+  slug: iex
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: exchange
+  variant: SWE
+  status: verified
+- name: IMC Trading
+  slug: imc
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Imprint
+  slug: imprint
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Impulse Space
+  slug: impulse
+  platform: ashby
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Infosys
+  tiers:
+  - G
+  status: pending
+  aliases:
+  - Infosys Limited
+- name: Instacart
+  slug: instacart
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Intel
+  platform: workday
+  tenant: intel
+  wd: wd1
+  site: External
+  tiers:
+  - B
+  - C
+  variant: AII
+  status: verified
+- name: Intercontinental Exchange
+  platform: jibe
+  host: ice.jibeapply.com
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - ICE
+  - NYSE
+- name: Intuitive Surgical
+  slug: Intuitive
+  platform: smartrecruiters
+  tiers:
+  - C
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Inversion Space
+  slug: inversionspace
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Invesco
+  platform: workday
+  tenant: invesco
+  wd: wd1
+  site: IVZ
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: asset_manager
+  variant: SWE
+  status: verified
+- name: Iron Mountain
+  platform: workday
+  tenant: ironmountain
+  wd: wd5
+  site: iron-mountain-jobs
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: Island
+  slug: island
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Jain Global
+  platform: workday
+  tenant: jainglobal
+  wd: wd5
+  site: LinkedInCareerSite
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Jane Street
+  slug: janestreet
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: JFrog
+  slug: jfrog
+  platform: greenhouse
+  tiers:
+  - A
+  - H
+  variant: SEC
+  status: verified
+- name: Jito
+  slug: jito
+  platform: lever
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: JPMorgan Chase
+  platform: oracle_cloud
+  host: jpmc.fa.oraclecloud.com
+  site: CX_1001
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+  aliases:
+  - JPMorganChase
+  - JPMC
+  - J.P. Morgan
+  - JPMorgan Chase & Co
+- name: Jump Trading
+  slug: jumptrading
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Kalgard
+  platform: html_list
+  complete: true
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+  url: https://kalgard.ai/
+  link: /careers/[a-z0-9-]+
+  title: <h3[^>]*>(.*?)</h3>
+  loc: <!-- --> · <!-- -->([^<]+)<!-- --> · <!-- -->
+  location: Paris, France
+  aliases:
+  - Kalgard SAS
+- name: Kalshi
+  slug: kalshi
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: KAYAK
+  slug: kayak
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: KBR
+  platform: workday
+  tenant: kbr
+  wd: wd5
+  site: kbr_careers
+  tiers:
+  - F
+  - G
+  variant: SRE
+  status: verified
+- name: KeyBank
+  platform: workday
+  tenant: keybank
+  wd: wd5
+  site: External_Career_Site
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Keyrock
+  slug: keyrock
+  platform: ashby
+  tiers:
+  - E
+  - X
+  variant: SWE
+  status: verified
+- name: KKR
+  slug: stage
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Kodiak
+  slug: kodiak
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Kpler
+  slug: kpler
+  platform: lever
+  tiers:
+  - C
+  sector: finance
+  subsector: market_data
+  variant: SWE
+  status: verified
+- name: Kraken
+  slug: kraken.com
+  platform: ashby
+  tiers:
+  - X
+  - A
+  variant: SEC
+  status: verified
+- name: L3Harris
+  platform: html_list
+  tiers:
+  - F
+  variant: SWE
+  status: verified
+  link: /job/[^"]+/\d+/
+  loc: section-location-value">([^<]+)<
+  pages: 25
+  page_start: 0
+  page_step: 100
+  urls:
+  - https://jobs.l3harris.com/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow={page}
+- name: Labelbox
+  slug: labelbox
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Lambda
+  slug: lambda
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: LangChain
+  slug: langchain
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Lazard
+  platform: oracle_cloud
+  host: icbpjb.fa.ocs.oraclecloud.com
+  site: LazardProfessionalCareers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: Ledger
+  slug: ledger
+  platform: ashby
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Leidos
+  platform: workday
+  tenant: leidos
+  wd: wd5
+  site: External
+  tiers:
+  - F
+  variant: SEC
+  status: verified
+- name: Lightmatter
+  slug: lightmatter
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Lightning AI
+  slug: lightningai
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Lightning Labs
+  slug: lightning
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Lightspeed Venture Partners
+  tiers:
+  - S
+  status: pending
+  aliases:
+  - Lightspeed
+  - Lightspeed VP
+- name: Lila Sciences
+  slug: lilasciences
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Linear
+  slug: linear
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Liquid AI
+  slug: liquid-ai
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Lithic
+  slug: lithic
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Loadsmart
+  slug: loadsmart
+  platform: lever
+  tiers:
+  - H
+  variant: SWE
+  status: verified
+- name: LPL Financial
+  platform: workday
+  tenant: lplfinancial
+  wd: wd1
+  site: university
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - LPL Financial Holdings
+- name: LSEG
+  platform: workday
+  tenant: lseg
+  wd: wd3
+  site: Careers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - London Stock Exchange Group
+- name: Lucid Motors
+  slug: lucidmotors
+  platform: greenhouse
+  tiers:
+  - C
+  - D
+  variant: SRE
+  status: verified
+- name: Lyft
+  slug: lyft
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: M&T Bank
+  platform: workday
+  tenant: mtb
+  wd: wd5
+  site: MTB
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: M&T Bank (campus)
+  platform: workday
+  tenant: mtb
+  wd: wd5
+  site: Campus
+  source: workday-campus:mtb
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: M.C. Dean
+  platform: jibe
+  host: careers.mcdean.com
+  tiers:
+  - D
+  - F
+  - C
+  variant: SRE
+  status: verified
+  aliases:
+  - M.C. Dean, Inc.
+- name: Mach Industries
+  slug: machindustries
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: Machina Labs
+  slug: machina-labs
+  platform: ashby
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Maersk
+  platform: workday
+  tenant: maersk
+  wd: wd3
+  site: maersk_careers
+  tiers:
+  - H
+  - D
+  variant: SRE
+  status: verified
+- name: Mako Trading
+  slug: mako
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Man Group
+  slug: mangroup
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: ManTech
+  platform: html_list
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+  link: https://careers\.mantech\.com/en_US/careers/JobDetail/[^"?#]+/\d+
+  loc: list-item-location">\s*Location:\s*([^<]+)<
+  pages: 8
+  page_start: 0
+  page_step: 6
+  urls:
+  - https://careers.mantech.com/en_US/careers/SearchJobs/software?jobOffset={page}
+  - https://careers.mantech.com/en_US/careers/SearchJobs/cyber?jobOffset={page}
+  - https://careers.mantech.com/en_US/careers/SearchJobs/intern?jobOffset={page}
+  - https://careers.mantech.com/en_US/careers/SearchJobs/junior?jobOffset={page}
+- name: Markel
+  platform: workday
+  tenant: markelcorp
+  wd: wd5
+  site: GlobalCareers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: MarketAxess
+  slug: marketaxesscorporation
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: exchange
+  variant: SWE
+  status: verified
+- name: Mastercard
+  platform: workday
+  tenant: mastercard
+  wd: wd1
+  site: CorporateCareers
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Mastercard (campus)
+  platform: workday
+  tenant: mastercard
+  wd: wd1
+  site: Campus
+  source: workday-campus:mastercard
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Material Security
+  slug: materialsecurity
+  platform: ashby
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Matic Robots
+  slug: maticrobots
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Matter Labs
+  slug: matter-labs
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: MatX
+  slug: matx
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Maven Securities
+  slug: mavensecuritiesholdingltd
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: May Mobility
+  slug: maymobility
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Mercor
+  slug: mercor
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Mercury
+  slug: mercury
+  platform: greenhouse
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Merge Labs
+  slug: Merge Labs
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Merlin Labs
+  slug: merlinlabs
+  platform: lever
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Mesh
+  slug: mesh
+  platform: greenhouse
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+  aliases:
+  - Mesh Connect
+- name: MFS Investment Management
+  platform: workday
+  tenant: mfs
+  wd: wd1
+  site: mfs-Careers
+  tiers:
+  - C
+  sector: finance
+  subsector: asset_manager
+  variant: SWE
+  status: verified
+- name: Micron
+  platform: workday
+  tenant: micron
+  wd: wd1
+  site: External
+  tiers:
+  - B
+  - D
+  variant: AII
+  status: verified
+- name: Microsoft
+  platform: pcsx
+  host: apply.careers.microsoft.com
+  domain: microsoft.com
+  seniority:
+  - Entry
+  - Intern
+  tiers:
+  - A
+  - C
+  - D
+  variant: SWE
+  status: verified
+- name: Middesk
+  slug: middesk
+  platform: ashby
+  tiers:
+  - A
+  - S
+  sector: fintech
+  variant: SEC
+  status: verified
+- name: Millennium
+  platform: eightfold
+  host: mlp.eightfold.ai
+  domain: mlp.com
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Mind Robotics
+  slug: mindrobotics
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Mintlify
+  slug: mintlify
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Mistral AI
+  slug: mistral.ai
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: MITRE
+  platform: phenom
+  host: careers.mitre.org
+  tiers:
+  - C
+  - F
+  variant: SEC
+  status: verified
+- name: Mizuho Americas
+  platform: workday
+  tenant: mizuho
+  wd: wd1
+  site: mizuhoamericas
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: Modal
+  slug: modal
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Modern Treasury
+  slug: moderntreasury
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Moelis
+  platform: workday
+  tenant: moelis
+  wd: wd1
+  site: Experienced-Hires
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: MongoDB
+  slug: mongodb
+  platform: greenhouse
+  tiers:
+  - C
+  - D
+  variant: SWE
+  status: verified
+- name: Morgan Stanley
+  platform: workday
+  tenant: ms
+  wd: wd5
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Morningstar
+  platform: workday
+  tenant: morningstar
+  wd: wd5
+  site: Morningstar
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Motional
+  slug: motional
+  platform: greenhouse
+  tiers:
+  - C
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Motive
+  slug: motive
+  platform: greenhouse
+  tiers:
+  - H
+  - D
+  variant: SRE
+  status: verified
+- name: MUFG
+  platform: workday
+  tenant: mufgub
+  wd: wd3
+  site: MUFG-Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: bank
+  variant: SWE
+  status: verified
+- name: Muon Space
+  slug: muonspace
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Mysten Labs
+  slug: mystenlabs
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Mytra
+  slug: mytra
+  platform: rippling
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: n8n
+  slug: n8n
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Nasdaq
+  platform: workday
+  tenant: nasdaq
+  wd: wd1
+  site: Global_External_Site
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Nationwide
+  platform: workday
+  tenant: nationwide
+  wd: wd1
+  site: Nationwide_Career
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: Navy Federal Credit Union
+  platform: oracle_cloud
+  host: fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com
+  site: CX_1001
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+  aliases:
+  - Navy Federal
+- name: NCC Group
+  platform: pinpoint
+  host: nccgroup.pinpointhq.com
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Nebius
+  slug: nebius
+  platform: greenhouse
+  tiers:
+  - B
+  variant: AII
+  status: verified
+- name: Neros
+  slug: nerostechnologies
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Netflix
+  platform: eightfold
+  host: explore.jobs.netflix.net
+  domain: netflix.com
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Neuberger Berman
+  platform: workday
+  tenant: nb
+  wd: wd1
+  site: nbcareers
+  tiers:
+  - C
+  sector: finance
+  subsector: asset_manager
+  variant: SWE
+  status: verified
+- name: Neuralink
+  slug: neuralink
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: New York Life
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: pending
+  aliases:
+  - New York Life Insurance
+  - New York Life Insurance Company
+  - NYL
+- name: Nimble Robotics
+  slug: nimblerobotics
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Nintendo
+  slug: nintendo
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Nintendo of America
+  - Nintendo of America Inc
+- name: Normal Computing
+  slug: normalcomputing
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Northern Trust
+  platform: workday
+  tenant: ntrs
+  wd: wd1
+  site: northerntrust
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Northrop Grumman
+  platform: workday
+  tenant: ngc
+  wd: wd1
+  site: Northrop_Grumman_External_Site
+  tiers:
+  - F
+  - A
+  variant: SEC
+  status: verified
+- name: Northwestern Mutual
+  platform: workday
+  tenant: northwesternmutual
+  wd: wd5
+  site: CORPORATE-CAREERS
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Northwood Space
+  slug: northwoodspace
+  platform: ashby
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Notion
+  slug: notion
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Nous Research
+  slug: nousresearch
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Nozomi Networks
+  slug: nozominetworks
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: NSA
+  platform: ic_careers
+  agencies:
+  - NSA
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+- name: Nubank
+  slug: nubank
+  platform: ashby
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Nuro
+  slug: nuro
+  platform: greenhouse
+  tiers:
+  - B
+  - C
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: NVIDIA
+  platform: workday
+  tenant: nvidia
+  wd: wd5
+  site: NVIDIAExternalCareerSite
+  tiers:
+  - B
+  - C
+  variant: AII
+  status: verified
+- name: OANDA
+  platform: workday
+  tenant: oanda
+  wd: wd10
+  site: External
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Observe.AI
+  slug: observeai
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Oceaneering
+  platform: oracle_cloud
+  host: ebfr.fa.us2.oraclecloud.com
+  site: CX_1
+  tiers:
+  - F
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Oceaneering International
+- name: Offchain Labs
+  slug: offchainlabs
+  platform: lever
+  tiers:
+  - X
+  - S
+  variant: SEC
+  status: verified
+- name: Okta
+  slug: okta
+  platform: greenhouse
+  tiers:
+  - A
+  variant: SEC
+  status: verified
+- name: OKX
+  slug: okx
+  platform: greenhouse
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Old Mission Capital
+  slug: old-mission-capital
+  platform: ashby
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Ondo Finance
+  slug: ondofinance
+  platform: greenhouse
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: OP Labs
+  slug: oplabs
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: OpenAI
+  slug: openai
+  platform: ashby
+  tiers:
+  - B
+  variant: AII
+  status: verified
+- name: OpenEvidence
+  slug: openevidence
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: OpenRouter
+  slug: openrouter
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: OpenTable
+  slug: opentable
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: OpenZeppelin
+  slug: openzeppelin
+  platform: greenhouse
+  tiers:
+  - X
+  - S
+  variant: SEC
+  status: verified
+- name: Optiver US
+  slug: optiverus
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Oracle
+  tiers:
+  - C
+  - D
+  status: pending
+  aliases:
+  - Oracle America
+  - Oracle Corporation
+- name: Overland AI
+  slug: overland-ai
+  platform: rippling
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Owner
+  slug: owner
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Pacific Northwest National Laboratory
+  tiers:
+  - C
+  variant: SEC
+  status: pending
+  aliases:
+  - PNNL
+  - Pacific Northwest National Lab
+  - Battelle Memorial Institute
+- name: Palantir
+  slug: palantir
+  platform: lever
+  tiers:
+  - C
+  - F
+  variant: SWE
+  status: verified
+- name: Paradigm
+  slug: paradigm
+  platform: ashby
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Parallel Systems
+  slug: parallel
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Parallel Web Systems
+  slug: parallel
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Parsons
+  platform: workday
+  tenant: parsons
+  wd: wd5
+  site: Search
+  tiers:
+  - F
+  - G
+  variant: SEC
+  status: verified
+- name: Path Robotics
+  slug: pathrobotics
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Paxos
+  slug: paxos
+  platform: ashby
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: Payoneer
+  slug: payoneer
+  platform: greenhouse
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: PayPal
+  platform: workday
+  tenant: paypal
+  wd: wd1
+  site: jobs
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: PDT Partners
+  slug: pdtpartners
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Peraton
+  platform: jibe
+  host: peraton.jibeapply.com
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+- name: Perpay
+  slug: perpay
+  platform: greenhouse
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Perplexity
+  slug: perplexity
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Persona
+  slug: persona
+  platform: ashby
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Phaidra
+  slug: phaidra
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Phantom
+  slug: phantom
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Physical Intelligence
+  slug: physicalintelligence
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Pickle Robot
+  slug: picklerobot
+  platform: lever
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Picogrid
+  slug: picogrid
+  platform: ashby
+  tiers:
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: PIMCO
+  platform: workday
+  tenant: pimco
+  wd: wd1
+  site: pimco-careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: asset_manager
+  variant: SWE
+  status: verified
+- name: Pinecone
+  slug: pinecone
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Pinterest
+  slug: pinterest
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: PJT Partners
+  platform: workday
+  tenant: pjtpartners
+  wd: wd1
+  site: Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: investment_bank
+  variant: SWE
+  status: verified
+- name: Plaid
+  slug: plaid
+  platform: ashby
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SEC
+  status: verified
+- name: PlanetScale
+  slug: planetscale
+  platform: greenhouse
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: PlusAI
+  slug: plus-2
+  platform: lever
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: PNC
+  platform: workday
+  tenant: pnc
+  wd: wd5
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Point72
+  slug: point72
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Polygon Labs
+  slug: polygon-labs
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Polymarket
+  slug: polymarket
+  platform: ashby
+  tiers:
+  - X
+  - E
+  - S
+  variant: SWE
+  status: verified
+- name: Prime Intellect
+  slug: primeintellect
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Primer
+  slug: primer
+  platform: ashby
+  tiers:
+  - F
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: project44
+  slug: project44
+  platform: greenhouse
+  tiers:
+  - H
+  variant: SWE
+  status: verified
+- name: Prolific
+  slug: prolific
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Prophet Security
+  slug: prophet-security
+  platform: ashby
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Prudential Financial
+  platform: workday
+  tenant: pru
+  wd: wd5
+  site: Careers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Prudential
+- name: PsiQuantum
+  slug: psiquantum
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Pure Storage
+  slug: purestorage
+  platform: greenhouse
+  tiers:
+  - D
+  - B
+  variant: SRE
+  status: verified
+- name: Qonto
+  slug: qonto
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+  sector: fintech
+- name: QTS Data Centers
+  platform: workday
+  tenant: qtsdatacenters
+  wd: wd5
+  site: qts
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: Quadrature Capital
+  slug: quadraturecapital
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - Quadrature
+- name: Rackspace
+  platform: workday
+  tenant: rackspace
+  wd: wd1
+  site: External
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: Radix Trading
+  slug: radixexperienced
+  platform: greenhouse
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Radix Trading (university)
+  slug: radixuniversity
+  platform: greenhouse
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Railway
+  slug: railway
+  platform: ashby
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: Ramp
+  slug: ramp
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Raymond James
+  platform: workday
+  tenant: raymondjames
+  wd: wd1
+  site: RaymondJamesCareers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Raymond James Financial
+- name: RBC
+  platform: workday
+  tenant: rbc
+  wd: wd3
+  site: rbcglobal1
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Royal Bank of Canada
+- name: RBC (early talent)
+  platform: workday
+  tenant: rbc
+  wd: wd3
+  site: RBCEARLYTALENT1
+  source: workday-campus:rbc
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Red Hat
+  platform: workday
+  tenant: redhat
+  wd: wd5
+  site: jobs
+  tiers:
+  - D
+  - C
+  variant: SRE
+  status: verified
+- name: Reddit
+  slug: reddit
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Reflect Orbital
+  slug: reflect-orbital
+  platform: ashby
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Reflection AI
+  slug: reflectionai
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Regions Bank
+  platform: workday
+  tenant: regions
+  wd: wd5
+  site: regions_careers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Reka
+  slug: reka
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Relativity Space
+  slug: relativity
+  platform: greenhouse
+  tiers:
+  - F
+  - S
+  variant: SWE
+  status: verified
+- name: Reliable Robotics
+  slug: reliable-robotics
+  platform: ashby
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Renaissance Technologies
+  platform: html_list
+  complete: true
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  location: East Setauket, NY
+  url: https://www.rentec.com/Careers.action?jobs=true
+  link: /Careers\.action\?jobs=true&(?:amp;)?selectedPosition=\w+
+  aliases:
+  - RenTech
+- name: Render
+  slug: render
+  platform: ashby
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: Replit
+  slug: replit
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Resend
+  slug: resend
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Rho
+  slug: rho
+  platform: ashby
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Rhoda AI
+  slug: rhoda-ai
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Riot Games
+  slug: riotgames
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Ripple
+  slug: ripple
+  platform: greenhouse
+  tiers:
+  - X
+  - A
+  variant: SEC
+  status: verified
+- name: Rippling
+  slug: rippling
+  platform: rippling
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: River Financial
+  slug: river
+  platform: ashby
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+  aliases:
+  - River
+- name: Robinhood
+  slug: robinhood
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SEC
+  status: verified
+- name: Roblox
+  slug: roblox
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Rocket Lab
+  slug: rocketlab
+  platform: greenhouse
+  tiers:
+  - F
+  variant: SWE
+  status: verified
+- name: RTX
+  platform: workday
+  tenant: globalhr
+  wd: wd5
+  site: REC_RTX_Ext_Gateway
+  tiers:
+  - F
+  variant: SWE
+  status: verified
+  aliases:
+  - Raytheon
+  - Raytheon Technologies
+  - Collins Aerospace
+  - Pratt & Whitney
+- name: Rubrik
+  slug: rubrik
+  platform: greenhouse
+  tiers:
+  - A
+  - D
+  variant: SEC
+  status: verified
+- name: RunPod
+  slug: runpod
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Ryder
+  platform: workday
+  tenant: ryder
+  wd: wd5
+  site: ryderCareers
+  tiers:
+  - H
+  - D
+  variant: SRE
+  status: verified
+- name: S&P Global
+  platform: workday
+  tenant: spgi
+  wd: wd5
+  site: SPGI_Careers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: SAIC
+  platform: oracle_cloud
+  host: eihu.fa.us8.oraclecloud.com
+  site: CX
+  tiers:
+  - F
+  - C
+  variant: SEC
+  status: verified
+- name: Saildrone
+  slug: saildroneinc
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Salesforce
+  platform: workday
+  tenant: salesforce
+  wd: wd12
+  site: External_Career_Site
+  tiers:
+  - A
+  - C
+  variant: SEC
+  status: verified
+- name: SambaNova
+  slug: sambanovasystems
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Samsara
+  slug: samsara
+  platform: greenhouse
+  tiers:
+  - H
+  - D
+  variant: SRE
+  status: verified
+- name: Sanity
+  slug: sanity
+  platform: ashby
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: SAP
+  tiers:
+  - C
+  status: pending
+  aliases:
+  - SAP America
+  - SAP SE
+- name: Sardine
+  slug: sardine
+  platform: ashby
+  tiers:
+  - A
+  - S
+  sector: fintech
+  variant: SEC
+  status: verified
+- name: Saronic
+  slug: saronic
+  platform: ashby
+  tiers:
+  - F
+  - D
+  - S
+  sector: robotics
+  variant: SRE
+  status: verified
+- name: Scale AI
+  slug: scaleai
+  platform: greenhouse
+  tiers:
+  - B
+  variant: AII
+  status: verified
+- name: Schonfeld
+  slug: schonfeld
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Scout AI
+  slug: scout-ai
+  platform: ashby
+  tiers:
+  - S
+  - F
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Second Front Systems
+  slug: second-front-systems
+  platform: ashby
+  tiers:
+  - F
+  - A
+  - S
+  variant: SEC
+  status: verified
+- name: Securitize
+  slug: securitize
+  platform: greenhouse
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Semgrep
+  slug: semgrep
+  platform: ashby
+  tiers:
+  - A
+  - S
+  variant: SEC
+  status: verified
+- name: Sequoia Capital
+  tiers:
+  - S
+  status: pending
+  aliases:
+  - Sequoia
+- name: Serco
+  platform: phenom
+  host: careers.serco-na.com
+  tiers:
+  - F
+  - C
+  variant: SRE
+  status: verified
+  aliases:
+  - Serco Inc
+  - Serco North America
+- name: Serve Robotics
+  slug: serverobotics
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: ServiceNow
+  slug: servicenow
+  platform: smartrecruiters
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: SF Compute
+  slug: sfcompute
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Shield AI
+  slug: shield
+  platform: ashby
+  tiers:
+  - F
+  - B
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Shift5
+  slug: shift5
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  - F
+  variant: SEC
+  status: verified
+- name: Sierra
+  slug: sierra
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Sierra Nevada Corporation
+  platform: workday
+  tenant: snc
+  wd: wd1
+  site: SNC_External_Career_Site
+  tiers:
+  - F
+  variant: SEC
+  status: verified
+  aliases:
+  - SNC
+- name: SIG
+  platform: jibe
+  host: careers.sig.com
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - Susquehanna International Group
+  - Susquehanna International Group (SIG)
+  - Susquehanna
+- name: Sigma Defense
+  slug: sigmadefense
+  platform: workable
+  tiers:
+  - F
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Sigma Defense Systems
+  - Sigma Defense Systems LLC
+- name: Simplex Trading
+  slug: simplextrading
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Skild AI
+  slug: skildai-careers
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Skydio
+  slug: skydio
+  platform: ashby
+  tiers:
+  - F
+  - B
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Skyryse
+  slug: skyryse
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: SmarterDx
+  slug: smarterdx
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Snap
+  platform: workday
+  tenant: snapchat
+  wd: wd1
+  site: snap
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Snap Inc.
+  - Snapchat
+- name: Snowflake
+  slug: snowflake
+  platform: ashby
+  tiers:
+  - B
+  - C
+  variant: AII
+  status: verified
+- name: Socket
+  slug: socket
+  platform: ashby
+  tiers:
+  - A
+  - H
+  - S
+  variant: SEC
+  status: verified
+- name: Socure
+  slug: socure
+  platform: ashby
+  tiers:
+  - A
+  - S
+  sector: fintech
+  variant: SEC
+  status: verified
+- name: SoFi
+  slug: sofi
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: SoftBank
+  tiers:
+  - S
+  status: pending
+  aliases:
+  - SoftBank Group
+  - SoftBank Investment Advisers
+  - SoftBank Vision Fund
+- name: Solace Health
+  slug: solace
+  platform: ashby
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Sonatype
+  slug: sonatype
+  platform: lever
+  tiers:
+  - A
+  - H
+  variant: SEC
+  status: verified
+- name: Sopra Steria
+  tiers:
+  - G
+  status: pending
+  aliases:
+  - Sopra Steria I2S
+- name: Sourcegraph
+  slug: sourcegraph91
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Spotify
+  slug: spotify
+  platform: lever
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Squarepoint Capital
+  slug: squarepointcapital
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Squarespace
+  slug: squarespace
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: SSAI
+  platform: adp
+  cid: a40f480a-47ae-461b-bf11-ceedb843d226
+  tiers:
+  - F
+  - C
+  variant: SWE
+  status: verified
+  aliases:
+  - Science Systems and Applications
+- name: Stack AV
+  slug: stackav
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Standard Bots
+  slug: standardbots
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: State Farm
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: pending
+  aliases:
+  - State Farm Insurance
+  - State Farm Insurance Companies
+  - State Farm Mutual
+- name: State Street
+  platform: workday
+  tenant: statestreet
+  wd: wd1
+  site: Global
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Stellantis
+  platform: workday
+  tenant: stellantis
+  wd: wd3
+  site: External_Career_Site_ID01
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Strike
+  slug: strike
+  platform: greenhouse
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Stripe
+  slug: stripe
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Succinct
+  slug: succinct
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Sunday Robotics
+  slug: sunday
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Suno
+  slug: suno
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Supabase
+  slug: supabase
+  platform: ashby
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: Superstate
+  slug: superstate
+  platform: lever
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Synchrony Financial
+  platform: workday
+  tenant: synchronyfinancial
+  wd: wd5
+  site: careers
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+  aliases:
+  - Synchrony
+- name: T. Rowe Price
+  platform: workday
+  tenant: troweprice
+  wd: wd5
+  site: TRowePrice
+  tiers:
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Tailscale
+  slug: tailscale
+  platform: greenhouse
+  tiers:
+  - A
+  - D
+  - S
+  variant: SRE
+  status: verified
+- name: tastytrade
+  slug: tastytrade
+  platform: greenhouse
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: TD Bank
+  platform: workday
+  tenant: td
+  wd: wd3
+  site: TD_Bank_Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: TEKsystems
+  platform: phenom
+  host: careers.teksystems.com
+  tiers:
+  - F
+  - C
+  variant: SRE
+  status: verified
+  keywords:
+  - software engineer
+  - cyber security
+  - systems administrator
+- name: Temporal
+  slug: temporal
+  platform: ashby
+  tiers:
+  - S
+  - D
+  variant: SRE
+  status: verified
+- name: TensorWave
+  slug: tensorwave
+  platform: ashby
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Tenstorrent
+  slug: tenstorrent
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Tesla
+  tiers:
+  - C
+  status: pending
+- name: The Bot Company
+  slug: thebotcompany
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: The Hartford
+  platform: workday
+  tenant: thehartford
+  wd: wd5
+  site: Careers_External
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: Thinking Machines Lab
+  slug: thinkingmachines
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Thoughtworks
+  slug: thoughtworks
+  platform: greenhouse
+  tiers:
+  - G
+  - C
+  variant: SWE
+  status: unverified
+- name: TIAA and Nuveen
+  platform: workday
+  tenant: tiaa
+  wd: wd1
+  site: Search
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: asset_manager
+  variant: SWE
+  status: verified
+- name: Tines
+  slug: tines
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Toast
+  slug: toast
+  platform: greenhouse
+  tiers:
+  - A
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Together AI
+  slug: togetherai
+  platform: greenhouse
+  tiers:
+  - B
+  - S
+  variant: AII
+  status: verified
+- name: Toloka
+  slug: toloka
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Torc Robotics
+  slug: torcrobotics
+  platform: greenhouse
+  tiers:
+  - C
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Torq
+  slug: torq
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Tower Research Capital
+  slug: towerresearchcapital
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: TPG
+  slug: tpgcareers
+  platform: greenhouse
+  tiers:
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Trail of Bits
+  platform: workable
+  slug: trailofbits
+  tiers:
+  - X
+  variant: SEC
+  status: verified
+- name: TransMarket Group
+  slug: transmarketgroup
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: TransUnion
+  platform: workday
+  tenant: transunion
+  wd: wd5
+  site: TransUnion
+  tiers:
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Travelers
+  platform: workday
+  tenant: travelers
+  wd: wd5
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: insurance
+  variant: SWE
+  status: verified
+- name: TRM Labs
+  slug: trm-labs
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: True Anomaly
+  slug: trueanomalyinc
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  variant: SEC
+  status: verified
+- name: Truist
+  platform: workday
+  tenant: truist
+  wd: wd1
+  site: Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: TSMC
+  tiers:
+  - C
+  status: pending
+  aliases:
+  - Taiwan Semiconductor
+  - Taiwan Semiconductor Manufacturing
+- name: Tudor Investment
+  slug: tudorgroup
+  platform: greenhouse
+  tiers:
+  - E
+  sector: finance
+  subsector: hedge_fund
+  variant: SWE
+  status: verified
+- name: Turing
+  slug: turing
+  platform: greenhouse
+  tiers:
+  - S
+  variant: AII
+  status: verified
+- name: Turnkey
+  slug: turnkey
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Tutor Intelligence
+  slug: tutor-intelligence
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Twilio
+  slug: twilio
+  platform: greenhouse
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: Twitch
+  slug: twitch
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Two Sigma
+  platform: html_list
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  link: https://careers\.twosigma\.com/careers/JobDetail/[^"?#]+/\d+
+  loc: paragraph_inner-span">([^<]+)<
+  pages: 40
+  page_start: 0
+  page_step: 10
+  urls:
+  - https://careers.twosigma.com/careers/OpenRoles/?jobOffset={page}
+  aliases:
+  - Two Sigma Investments
+  - Two Sigma Securities
+- name: Two Six Technologies
+  slug: twosixtechnologies
+  platform: greenhouse
+  tiers:
+  - F
+  variant: SEC
+  status: verified
+- name: U.S. Bank
+  platform: workday
+  tenant: usbank
+  wd: wd1
+  site: US_Bank_Careers
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+  aliases:
+  - US Bank
+- name: Uber
+  tiers:
+  - C
+  status: pending
+  aliases:
+  - Uber Technologies
+- name: Udemy
+  slug: udemy
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Unchained
+  slug: unchained
+  platform: rippling
+  tiers:
+  - X
+  - S
+  variant: SWE
+  status: verified
+- name: Uniswap Labs
+  slug: uniswap
+  platform: ashby
+  tiers:
+  - S
+  - X
+  variant: SEC
+  status: verified
+- name: Upstart
+  slug: upstart
+  platform: greenhouse
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Ursa Major
+  slug: ursamajor
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  variant: SWE
+  status: verified
+- name: USAA
+  platform: workday
+  tenant: usaa
+  wd: wd1
+  site: USAAJOBSWD
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: USAJOBS
+  platform: custom
+  tiers:
+  - F
+  variant: SEC
+  status: key
+  url: https://data.usajobs.gov/api/search?Keyword={q}&JobCategoryCode=2210;1550;0855&PayGradeLow=GS05&PayGradeHigh=GS09&HiringPath=student&ResultsPerPage=100
+  auth: 'free key from developer.usajobs.gov; send User-Agent: <your email> and Authorization-Key: <key>'
+- name: V2X
+  platform: jibe
+  host: careers.gov2x.com
+  tiers:
+  - F
+  - C
+  variant: SRE
+  status: verified
+  aliases:
+  - Vectrus
+  - Vertex Aerospace
+- name: Valar Atomics
+  slug: valaratomics
+  platform: greenhouse
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+- name: Vanguard
+  platform: workday
+  tenant: vanguard
+  wd: wd5
+  site: vanguard_external
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SWE
+  status: verified
+- name: Vannevar Labs
+  slug: vannevarlabs
+  platform: greenhouse
+  tiers:
+  - F
+  - A
+  - S
+  variant: SEC
+  status: verified
+- name: Vanta
+  slug: vanta
+  platform: ashby
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Vapi
+  slug: vapi
+  platform: ashby
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: Varda Space
+  slug: vardaspace
+  platform: greenhouse
+  tiers:
+  - F
+  - S
+  variant: SWE
+  status: verified
+- name: Vatic Labs
+  slug: vaticlabs
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Vercel
+  slug: vercel
+  platform: greenhouse
+  tiers:
+  - C
+  variant: SWE
+  status: verified
+- name: Verisk
+  platform: oracle_cloud
+  host: fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com
+  site: CX_1
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: market_data
+  variant: SWE
+  status: verified
+- name: Verizon
+  platform: workday
+  tenant: verizon
+  wd: wd12
+  site: verizon-careers
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: Verkada
+  slug: verkada
+  platform: greenhouse
+  tiers:
+  - A
+  - D
+  variant: SEC
+  status: verified
+- name: Viam
+  slug: viamrobotics
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Virtu Financial
+  slug: virtu
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Visa
+  platform: workday
+  tenant: visa
+  wd: wd5
+  site: Visa
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Voleon
+  slug: voleon
+  platform: ashby
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Vultr
+  slug: vultr
+  platform: ashby
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: Waabi
+  slug: waabi
+  platform: lever
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Walmart
+  platform: workday
+  tenant: walmart
+  wd: wd5
+  site: WalmartExternal
+  tiers:
+  - C
+  variant: SWE
+  status: pending
+  aliases:
+  - Walmart Global Tech
+- name: Warburg Pincus
+  slug: warburgpincusllc
+  platform: greenhouse
+  tiers:
+  - C
+  sector: finance
+  subsector: private_equity
+  variant: SWE
+  status: verified
+- name: Wasabi
+  slug: wasabi
+  platform: greenhouse
+  tiers:
+  - D
+  variant: SRE
+  status: verified
+- name: Watney
+  slug: watney
+  platform: ashby
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Waymo
+  slug: waymo
+  platform: greenhouse
+  tiers:
+  - B
+  - C
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Wayve
+  slug: wayve
+  platform: ashby
+  tiers:
+  - S
+  - B
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Wealthfront
+  slug: wealthfront
+  platform: lever
+  tiers:
+  - C
+  - S
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Webull
+  slug: webull
+  platform: rippling
+  tiers:
+  - C
+  sector: fintech
+  variant: SWE
+  status: verified
+- name: Wellington Management
+  platform: workday
+  tenant: wellington
+  wd: wd5
+  site: External
+  tiers:
+  - A
+  - C
+  sector: finance
+  subsector: asset_manager
+  variant: SWE
+  status: verified
+- name: Wells Fargo
+  platform: workday
+  tenant: wf
+  wd: wd1
+  site: WellsFargoJobs
+  tiers:
+  - A
+  - C
+  sector: finance
+  variant: SEC
+  status: verified
+- name: Western Digital
+  slug: westerndigital
+  platform: smartrecruiters
+  tiers:
+  - D
+  - B
+  variant: SRE
+  status: verified
+- name: Wing
+  slug: wing
+  platform: greenhouse
+  tiers:
+  - C
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Wipro
+  tiers:
+  - G
+  status: pending
+  aliases:
+  - Wipro Limited
+- name: Wiz
+  slug: wizinc
+  platform: greenhouse
+  tiers:
+  - S
+  - A
+  variant: SEC
+  status: verified
+- name: Wolverine Trading
+  platform: pinpoint
+  host: wolve.pinpointhq.com
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+  aliases:
+  - Wolverine
+- name: Workday
+  platform: workday
+  tenant: workday
+  wd: wd5
+  site: Workday
+  tiers:
+  - C
+  - A
+  variant: SWE
+  status: verified
+- name: WorldQuant
+  slug: worldquant
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: xAI
+  slug: xai
+  platform: greenhouse
+  tiers:
+  - S
+  - B
+  variant: AII
+  status: verified
+- name: XTX Markets
+  slug: xtxmarketstechnologies
+  platform: greenhouse
+  tiers:
+  - E
+  variant: SWE
+  status: verified
+- name: Y Combinator
+  slug: ycombinator
+  platform: ashby
+  tiers:
+  - S
+  variant: SWE
+  status: verified
+  aliases:
+  - YC
+- name: Zed Industries
+  slug: zed
+  platform: ashby
+  tiers:
+  - S
+  - C
+  variant: SWE
+  status: verified
+- name: Zipline
+  slug: flyzipline
+  platform: greenhouse
+  tiers:
+  - S
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Zone 5 Technologies
+  slug: zone5technologies
+  platform: greenhouse
+  tiers:
+  - S
+  - F
+  sector: robotics
+  variant: SWE
+  status: verified
+- name: Zoox
+  slug: zoox
+  platform: lever
+  tiers:
+  - B
+  - C
+  sector: robotics
+  variant: AII
+  status: verified
+- name: Zscaler
+  slug: zscaler
+  platform: greenhouse
+  tiers:
+  - A
+  variant: SEC
+  status: verified
+
+# Companies never listed or applied to, e.g.  - {name: Example Corp, aliases: [Example]}
+banned_companies: []
+
+# No public feed: checked as web pages (python -m jobfinder watches check), or by hand.
+unresolved:
+- name: Google
+  url: https://www.google.com/about/careers/applications/jobs/results/?target_level=INTERN_AND_APPRENTICE&target_level=EARLY
+  tiers:
+  - A
+  - C
+  - D
+- name: Meta
+  url: https://www.metacareers.com/jobs/
+  tiers:
+  - A
+  - C
+  - D
+- name: Apple
+  url: https://jobs.apple.com/en-us/search?team=software-and-services
+  tiers:
+  - A
+  - C
+- name: Goldman Sachs
+  url: https://higher.gs.com/roles
+  tiers:
+  - A
+  - C
+  sector: finance
+- name: Morgan Stanley
+  url: https://www.morganstanley.com/careers/career-opportunities-search
+  tiers:
+  - A
+  - C
+  sector: finance
+- name: JHU APL
+  url: https://secure.jhuapl.edu/Careers
+  tiers:
+  - F
+- name: Peraton
+  url: https://careers.peraton.com
+  tiers:
+  - F
+- name: Digital Realty
+  url: https://careers.digitalrealty.com
+  tiers:
+  - D
+- name: Vantage Data Ctrs
+  url: https://vantage-dc.com/careers/
+  tiers:
+  - D
+- name: Citadel
+  aliases:
+  - Citadel LLC
+  url: https://www.citadel.com/careers/open-opportunities/
+  tiers:
+  - E
+- name: Citadel Securities
+  url: https://www.citadelsecurities.com/careers/open-opportunities/
+  tiers:
+  - E
+- name: Hudson River Trading
+  aliases:
+  - HRT
+  url: https://www.hudsonrivertrading.com/careers/
+  tiers:
+  - E
+- name: D. E. Shaw
+  aliases:
+  - The D. E. Shaw Group
+  - D. E. Shaw Research
+  - DE Shaw
+  url: https://www.deshaw.com/careers
+  tiers:
+  - E
+- name: Zellic
+  url: https://www.zellic.io/careers
+  tiers:
+  - X
+  - S
+- name: Dedaub
+  url: https://dedaub.com/careers
+  tiers:
+  - X
+  - S
+- name: ClearanceJobs
+  url: https://www.clearancejobs.com/jobs?keywords=cyber&clearance=none
+  tiers:
+  - F
+- name: ClearedJobs.net
+  url: https://clearedjobs.net/jobs
+  tiers:
+  - F
+- name: Scotiabank
+  url: https://jobs.scotiabank.com/search/?q=security&sortColumn=referencedate&sortDirection=desc
+  tiers:
+  - A
+  sector: finance
+- name: Lockheed Martin
+  url: https://www.lockheedmartinjobs.com/search-jobs/security
+  tiers:
+  - F
+  - A
+- name: Northrop Grumman
+  url: https://www.northropgrumman.com/jobs/
+  tiers:
+  - F
+  - A
+- name: Citi
+  url: https://jobs.citi.com/search-jobs/security
+  tiers:
+  - A
+  - C
+  sector: finance
+- name: American Express
+  url: https://aexp.eightfold.ai/careers
+  tiers:
+  - A
+  - C
+  sector: finance
+- name: AMD
+  url: https://careers.amd.com/careers-home/jobs
+  tiers:
+  - B
+  - C
+- name: Rivian
+  url: https://careers.rivian.com/jobs
+  tiers:
+  - C
+  - D
+- name: Grammarly
+  url: https://www.grammarly.com/jobs
+  tiers:
+  - C
+  - B
+- name: YC Work at a Startup
+  url: https://www.workatastartup.com/jobs?role=eng&jobType=fulltime&minExperience=0
+  tiers:
+  - S
+- name: a16z portfolio jobs
+  url: https://jobs.a16z.com/jobs
+  tiers:
+  - S
+  - X
+- name: Lux Capital portfolio jobs
+  url: https://jobs.luxcapital.com/jobs
+  tiers:
+  - S
+- name: Space Capital portfolio jobs
+  url: https://jobs.spacecapital.com/jobs
+  tiers:
+  - S
+- name: intelligencecareers.gov
+  url: https://www.intelligencecareers.gov/nsa
+  tiers:
+  - F
+
+trackers:
+- name: SimplifyJobs/Summer2027-Internships
+  json: https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json
+  branch: dev
+  status: verified
+- name: SimplifyJobs/New-Grad-Positions
+  json: https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json
+  branch: dev
+  status: verified
+- name: speedyapply/2027-SWE-College-Jobs
+  markdown:
+  - NEW_GRAD_USA.md
+  - INTERN_INTL.md
+  - NEW_GRAD_INTL.md
+  raw_base: https://raw.githubusercontent.com/speedyapply/2027-SWE-College-Jobs/main/
+  status: verified
+- name: vanshb03/New-Grad-2027
+  markdown:
+  - README.md
+  - Canada.md
+  raw_base: https://raw.githubusercontent.com/vanshb03/New-Grad-2027/main/
+  status: verified
+
+linkedin_alerts:
+  max_age_days: 45
+  skip_companies:
+  - Lensa
+  - Jobright.ai
+  - Talentify.io
+  - Jobgether
+  - Dice
+  - Jobs via Dice
+  - ZipRecruiter
+  - Jooble
+  - Talent.com
+  - hackajob
+  - AI Jobs
+  - Remote Worker US
+  - ExecutivePlacements.com
+  - Inside Higher Ed
+  - TalentAlly
+  - RemoteHunter
+  - DataAnnotation
+  - Data Annotation
+  - Opinion Focus Panel LLC
+  - Jobs for Humanity
+  - Energy Jobline
+  - Get It Recruit
+
+# What the list and the application bot prefer. Floors are the least a role family can weigh; boosts multiply a rank.
+role_focus:
+  floors:
+    security: 0.25
+    ai_ml: 0.25
+    infra: 0.25
+    data_eng: 0.2
+  bot_min_score: 0.4
+  bot_skip_families:
+  - other_engineering
+  - non_tech
+  bot_other_share: 1.0
+  bot_family_share: 0.5
+  bot_finance_share: 0.7
+  bot_prefer_days: 30
+  bot_max_age_days: 180
+  bot_fresh_boost:
+    7: 1.1
+    30: 1.05
+  bot_level_boost: 1.05
+  outreach_hold_hours: 0
+  boost:
+    fin_security: 1.0
+    fin_backend: 1.0
+    local: 1.15
+    defense: 1.0
+
+jobspy:
+  searches:
+  - - SEC
+    - security engineer new grad
+    - - A
+  - - SEC
+    - threat intelligence analyst
+    - - A
+  - - SEC
+    - security analyst entry level
+    - - A
+  - - SEC
+    - junior cybersecurity analyst
+    - - A
+  - - AII
+    - machine learning infrastructure engineer new grad
+    - - B
+  - - AII
+    - machine learning engineer entry level
+    - - B
+  - - AII
+    - AI engineer new grad
+    - - B
+  - - SWE
+    - software engineer new grad 2027
+    - - C
+  - - SWE
+    - entry level software engineer
+    - - C
+  - - SWE
+    - junior software developer
+    - - C
+  - - SWE
+    - associate software engineer
+    - - C
+  - - SWE
+    - data engineer new grad
+    - - C
+  - - SRE
+    - site reliability engineer new grad
+    - - D
+  - - SRE
+    - cloud engineer entry level
+    - - D
+  - - SRE
+    - devops engineer junior
+    - - D
+  - - SWE
+    - software engineer new grad startup
+    - - S
+
+feeds:
+- name: Cryptocurrency Jobs
+  url: https://cryptocurrencyjobs.co/index.xml
+  type: rss
+  tiers:
+  - X
+  status: verified
+- name: We Work Remotely - Programming
+  url: https://weworkremotely.com/categories/remote-programming-jobs.rss
+  type: rss
+  tiers:
+  - C
+  status: verified
+- name: RemoteOK
+  url: https://remoteok.com/api
+  type: json
+  tiers:
+  - C
+  status: verified
+- name: HN Who Is Hiring
+  url: https://hn.algolia.com/api/v1/search_by_date?tags=story&query=Ask%20HN%20Who%20is%20hiring
+  type: json
+  tiers:
+  - B
+  - C
+  - X
+  - S
+  status: verified
+- name: Simplify commits (Summer 2027)
+  url: https://github.com/SimplifyJobs/Summer2027-Internships/commits/dev.atom
+  type: rss
+  status: unverified
+- name: CryptoJobsList
+  url: https://cryptojobslist.com/
+  type: html
+  tiers:
+  - X
+  status: unresolved
+- name: web3.career
+  url: https://web3.career/
+  type: html
+  tiers:
+  - X
+  status: unresolved
+
+boolean_searches:
+- site:job-boards.greenhouse.io ("new grad" OR "2027") (security OR cryptography)
+- site:job-boards.greenhouse.io ("new grad" OR "2027") ("machine learning" OR "ML infrastructure" OR inference)
+- site:jobs.lever.co ("university graduate" OR "new grad") (inference OR GPU OR "ML systems")
+- site:jobs.ashbyhq.com ("new grad" OR "university") (security OR inference OR infrastructure)
+- site:myworkdayjobs.com "university graduate" (cyber OR security)
+- site:job-boards.greenhouse.io (blockchain OR "smart contract") security
+- site:apply.workable.com (security OR cryptography) ("new grad" OR junior)
+
+contest_funnels:
+- name: Cantina
+  url: https://cantina.xyz/competitions
+- name: Code4rena
+  url: https://code4rena.com/audits
+- name: Sherlock
+  url: https://audits.sherlock.xyz/contests
+
+discovery:
+  weekly_register: 150
+  probe_per_run: 600
+  common_crawl_hosts:
+  - jobs.ashbyhq.com
+  - job-boards.greenhouse.io
+  - boards.greenhouse.io
+  - jobs.lever.co
+  - apply.workable.com
+  - ats.rippling.com
+  vc_boards:
+  - name: Multicoin
+    host: jobs.multicoin.capital
+    platform: getro
+    focus: crypto
+  - name: Polychain
+    host: jobs.polychain.capital
+    platform: getro
+    focus: crypto
+  - name: Dragonfly
+    host: jobs.dragonfly.xyz
+    platform: getro
+    focus: crypto
+  - name: Variant
+    host: jobs.variant.fund
+    platform: getro
+    focus: crypto
+  - name: Electric Capital
+    host: jobs.electriccapital.com
+    platform: getro
+    focus: crypto
+  - name: Framework Ventures
+    host: jobs.framework.ventures
+    platform: getro
+    focus: crypto
+  - name: Placeholder
+    host: jobs.placeholder.vc
+    platform: getro
+    focus: crypto
+  - name: Pantera
+    host: jobs.panteracapital.com
+    platform: consider
+    focus: crypto
+  - name: Blockchain Association
+    host: jobs.theblockchainassociation.org
+    platform: getro
+    focus: crypto
+  - name: Galaxy Ventures
+    host: venturecareers.galaxy.com
+    platform: getro
+    focus: crypto
+  - name: Castle Island Ventures
+    host: jobs.castleisland.vc
+    platform: getro
+    focus: crypto
+  - name: Nyca
+    host: jobs.nyca.com
+    platform: getro
+    focus: fintech
+  - name: Better Tomorrow Ventures
+    host: jobs.btv.vc
+    platform: getro
+    focus: fintech
+  - name: Anthemis
+    host: jobs.anthemis.com
+    platform: consider
+    focus: fintech
+  - name: Flourish Ventures
+    host: jobs.flourishventures.com
+    platform: getro
+    focus: fintech
+  - name: Fintech Collective
+    host: jobs.fintech.io
+    platform: getro
+    focus: fintech
+  - name: ForgePoint
+    host: jobs.forgepointcap.com
+    platform: getro
+    focus: security
+  - name: Ten Eleven Ventures
+    host: jobs.1011vc.com
+    platform: getro
+    focus: security
+  - name: Sapphire Ventures
+    host: jobs.sapphireventures.com
+    platform: getro
+    focus: security
+  - name: Menlo Ventures
+    host: jobs.menlovc.com
+    platform: getro
+    focus: security
+  - name: SignalFire
+    host: jobs.signalfire.com
+    platform: getro
+    focus: security
+  - name: General Catalyst
+    host: jobs.generalcatalyst.com
+    platform: getro
+    focus: general
+  - name: Khosla Ventures
+    host: jobs.khoslaventures.com
+    platform: getro
+    focus: general
+  - name: Accel
+    host: jobs.accel.com
+    platform: getro
+    focus: general
+  - name: Insight Partners
+    host: jobs.insightpartners.com
+    platform: getro
+    focus: general
+  - name: Thrive Capital
+    host: jobs.thrivecap.com
+    platform: getro
+    focus: general
+  - name: Drive Capital
+    host: jobs.drivecapital.com
+    platform: getro
+    focus: general
+  - name: Redpoint
+    host: careers.redpoint.com
+    platform: getro
+    focus: general
+  - name: SV Angel
+    host: jobs.svangel.com
+    platform: getro
+    focus: general
+  - name: Greycroft
+    host: jobs.greycroft.com
+    platform: getro
+    focus: general
+  - name: Lerer Hippeau
+    host: jobs.lererhippeau.com
+    platform: getro
+    focus: general
+  - name: Craft Ventures
+    host: jobs.craftventures.com
+    platform: getro
+    focus: general
+  - name: Madrona
+    host: jobs.madrona.com
+    platform: getro
+    focus: general
+  - name: Primary Venture Partners
+    host: jobs.primary.vc
+    platform: getro
+    focus: general
+  - name: a16z
+    host: jobs.a16z.com
+    platform: consider
+    focus: general
+  - name: Kleiner Perkins
+    host: jobs.kleinerperkins.com
+    platform: consider
+    focus: general
+  - name: Bessemer
+    host: jobs.bvp.com
+    platform: consider
+    focus: general
+  - name: Lightspeed
+    host: jobs.lsvp.com
+    platform: consider
+    focus: general
+  - name: GV
+    host: jobs.gv.com
+    platform: consider
+    focus: general
+  - name: Felicis
+    host: jobs.felicis.com
+    platform: consider
+    focus: general
+  - name: Costanoa
+    host: jobs.costanoa.vc
+    platform: consider
+    focus: general
+  - name: USV
+    host: jobs.usv.com
+    platform: consider
+    focus: general
+    portfolio: https://www.usv.com/portfolio
+  - name: First Round
+    host: jobs.firstround.com
+    platform: consider
+    focus: general
+  - name: Battery Ventures
+    host: jobs.battery.com
+    platform: consider
+    focus: general
+  - name: Contrary
+    host: jobs.contrary.com
+    platform: consider
+    focus: general
+  - name: Initialized
+    host: jobs.initialized.com
+    platform: consider
+    focus: general
+  - name: Lux Capital
+    host: jobs.luxcapital.com
+    platform: getro
+    focus: deeptech
+  - name: DCVC
+    host: jobs.dcvc.com
+    platform: getro
+    focus: deeptech
+  - name: 8VC
+    host: jobs.8vc.com
+    platform: getro
+    focus: deeptech
+  - name: Space Capital
+    host: jobs.spacecapital.com
+    platform: getro
+    focus: deeptech

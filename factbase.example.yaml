@@ -1,0 +1,188 @@
+# What you can truthfully claim. Copy to factbase.yaml (git-ignored; `python -m jobfinder init` does it) and fill it in.
+#
+# This is an allowlist. JobFinder suggests a posting's word for your resume, or tells a form you have used a tool, only
+# when the term is in `safe` or `cert` here with your evidence. Everything else a posting asks for goes to the gap report.
+#
+#   safe       you have done it. {term: Python, families: [B, C], evidence: "course projects and a web scraper"}
+#   cert       covered by a certification or course; be ready to discuss it
+#   confirm    probably true; you are asked once in the dashboard. {term: PyTorch, question: "Used it yourself?"}
+#   forbidden  never claim it. {term: Kubernetes, reason: "no hands-on use"}
+#   tracked    not a claim, only words the gap report counts. Move a term up to `safe` when it becomes true.
+#
+# families: A security, B AI infrastructure, C general software, D cloud and SRE, X crypto. Optional: aliases, pattern (a
+# regular expression, for names such as C++), case_sensitive.
+
+safe: []
+cert: []
+confirm: []
+forbidden: []
+
+tracked:
+  languages:
+  - Python
+  - Java
+  - term: C++
+    pattern: C\+\+
+  - JavaScript
+  - TypeScript
+  - term: Go
+    pattern: (?<![\w-])(Go|Golang|golang)(?![\w-])
+    case_sensitive: true
+  - Rust
+  - term: C#
+    pattern: C#
+  - SQL
+  - Bash
+  - Kotlin
+  - Swift
+  - Ruby
+  - PHP
+  - Scala
+  - Perl
+  - Haskell
+  - Elixir
+  - Clojure
+  - Objective-C
+  - MATLAB
+  - Verilog
+  - VHDL
+  - SystemVerilog
+  - Assembly
+  cloud:
+  - term: Kubernetes
+    aliases:
+    - K8s
+  - Docker
+  - Linux
+  - Terraform
+  - term: AWS
+    aliases:
+    - Amazon Web Services
+  - Azure
+  - Git
+  - GitHub Actions
+  - term: CI/CD
+    aliases:
+    - continuous integration
+  - GCP
+  - CloudFormation
+  - Pulumi
+  - Ansible
+  - Helm
+  - ArgoCD
+  - Istio
+  - Envoy
+  - OpenShift
+  - Lambda
+  - EC2
+  - S3
+  - EKS
+  - Fargate
+  - CloudWatch
+  data:
+  - PostgreSQL
+  - Redis
+  - MySQL
+  - MongoDB
+  - Cassandra
+  - DynamoDB
+  - Kafka
+  - RabbitMQ
+  - Spark
+  - Hadoop
+  - Airflow
+  - dbt
+  - Snowflake
+  - BigQuery
+  - Databricks
+  - Elasticsearch
+  - ClickHouse
+  ml:
+  - PyTorch
+  - TensorFlow
+  - CUDA
+  - vLLM
+  - TensorRT
+  - JAX
+  - ONNX
+  - DeepSpeed
+  - Megatron
+  - Ray
+  - Kubeflow
+  - MLflow
+  - Weights & Biases
+  - Hugging Face
+  - LangChain
+  - RAG
+  - fine-tuning
+  - RLHF
+  - LoRA
+  - diffusion models
+  - transformers
+  - ROCm
+  - XLA
+  - MLIR
+  - OpenXLA
+  security:
+  - SIEM
+  - Splunk
+  - EDR
+  - incident response
+  - penetration testing
+  - Burp Suite
+  - Metasploit
+  - Nmap
+  - Wireshark
+  - Ghidra
+  - IDA Pro
+  - Frida
+  - SAST
+  - DAST
+  - SBOM
+  - SOC 2
+  - FedRAMP
+  - PCI DSS
+  - HIPAA
+  - GDPR
+  - Zero Trust
+  - SAML
+  - OAuth
+  - OIDC
+  - PKI
+  - HSM
+  - CrowdStrike
+  - Sentinel
+  - Falco
+  - eBPF
+  - seccomp
+  - SELinux
+  practices:
+  - Agile
+  - Scrum
+  - Kanban
+  - TDD
+  - pair programming
+  - design docs
+  - mentoring
+  - technical writing
+  - incident postmortems
+  - A/B testing
+  - feature flags
+  web:
+  - React
+  - Node.js
+  - FastAPI
+  - Flask
+  - Next.js
+  - Vue
+  - Angular
+  - Svelte
+  - GraphQL
+  - Redux
+  - Webpack
+  - Vite
+  - Django
+  - Rails
+  - Spring
+  - .NET
+  - Express

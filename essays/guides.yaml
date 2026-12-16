@@ -1,0 +1,132 @@
+# Essay guides: the instructions the local model is given for each kind of essay question (jobfinder/essays.py).
+# `match` sorts a question into a type; the first type that matches wins, so specific types come before general ones.
+# you can say it; the bot leaves it for you unless about.facts covers it.
+
+types:
+
+  why_role:
+    match: "why (this|the) (role|position|internship|team)|why does (this|the) (role|position|team|job|internship) interest you|what interests you (in|about) (this|the) (role|position)|explain why you selected|why are you a good fit|good fit for (this|the) (role|position)|makes you a (great|good|strong) fit"
+    employer: true
+    guide: >-
+      Two to four sentences. Name one duty from the POSTING and the matching work from the bank
+      essay, with what the applicant did. No claims of fit or talent. If the question also asks why
+      this company or "why now", answer with a fact from the POSTING and one from FACTS (the graduation date), not a feeling.
+
+  why_company:
+    match: "^\\s*why [\\w&.' -]{2,40}\\?\\s*$|^\\s*why (?!(?:do|did|does|are|is|am|should|would|will|have|has|was|were|not|you|your|we|leave|leaving)\\b)[\\w&.'-]+(?: [\\w&.'-]+){0,2}\\s*\\*?\\s*$|why (do you want to|are you (interested|applying)|would you like to|this company|us\\b)|what (excites|interests|draws|attracts) you|interest(s|ed)? you (in|about)|motivation to join|tell us what interested you|what about (our|the) mission|why (this|our) (company|team)|why .{0,40} at this moment"
+    employer: true
+    guide: >-
+      Two to four sentences. The first names one thing the POSTING says this team builds or does,
+      in the posting's own words. Then say which project in the bank essay is closest to it and what
+      the applicant did there, with one concrete detail. Do not praise the company, its mission or
+      its people. Do not say the applicant is excited or passionate. If the question also asks "why
+      now" or "why this role", answer that with a fact (the graduation date), not a feeling.
+
+  field_interest:
+    match: "interest in (the )?([\\w/ -]{2,30})(industry|field|space)|why (blockchain|crypto|web3|security|robotics|ai|fintech)|what (type of )?problems .{0,30}(passionate|excited|want) to"
+    employer: false
+    guide: >-
+      Say what the applicant has done in the field and what they want to work on next, from the bank
+      essay and the POSTING. Keep the bank essay's facts and wording where they fit.
+
+  failure:
+    match: "fail(ure|ed)|mistake|went wrong|didn.?t go (as|according)"
+    employer: false
+    guide: >-
+      Use the bank essay: what went wrong, how the applicant found the cause, what they changed so it
+      would be caught next time. Do not call it a "learning experience" or sum up a lesson.
+
+  decision_tradeoff:
+    match: "trade-?offs?|incomplete information|tough decision|difficult decision|decision you (made|had to)|weigh(ed)? (the )?options"
+    employer: false
+    guide: >-
+      Use the bank essay: the choice, the options, what was measured or known, and what was chosen.
+      If the question asks about "incomplete information", say plainly what was not known, from the
+      bank essay only; never invent an unknown.
+
+  teamwork:
+    match: "(with|on) (a )?team|with others|collaborat|group project|team ?work|worked with someone"
+    employer: false
+    guide: >-
+      Use the bank essay. Say what the team did and what the applicant's own part was. Do not invent
+      team size, roles, conflicts or a lesson.
+
+  learned_alone:
+    match: "learn(ed)? (a )?new (skill|tool|technology|language)|on your own|taught yourself|self-taught|outside (of )?(class|school)"
+    employer: false
+    guide: >-
+      Use the bank essay: what had to be learned, for what, and what was built with it.
+
+  extracurriculars:
+    match: "extracurricular|student (groups?|organi[sz]ations?|clubs?|societ(y|ies))|(clubs?|societ(y|ies)) (or|and|/) (organi[sz]ations?|activities|groups?)|activities outside (of )?(class|school|work)"
+    borrow: [own_initiative, built_something]
+    employer: false
+    guide: >-
+      One or two sentences. Name only what the applicant does outside class that FACTS or the bank
+      essay state: personal projects, open-source work, competitions. Never name a club, society,
+      team, office or role the facts do not state, and never say the applicant belongs to a group.
+
+  ai_tools_work:
+    # using AI-assisted development tools. What tools did you use, what problem did you solve, and what was your
+    borrow: [ai_project, built_something]
+    match: "(built|made|created|developed|implemented|shipped)\\b.{0,60}\\b(using|with)\\b.{0,20}\\b(ai[- ]assisted|ai|genai|generative ai|llm)\\b.{0,30}\\b(tools?|development|coding|assistants?)|ai[- ]assisted (development|coding|software)|(ai|genai|llm)[- ]?(powered )?(coding|development) tools"
+    employer: false
+    guide: >-
+      Pick one project from the bank essay. Say what problem it solved, what the applicant built
+      themselves, step by step, and which tools and models it used, naming only tools the bank essay
+      or FACTS name. Never name an AI coding assistant and never say how the code was written.
+
+  ai_project:
+    match: "\\bai\\b.{0,30}project|project.{0,40}\\b(ai|machine learning|ml|llm|genai|agentic)\\b|built .{0,30}(agent|model)"
+    employer: false
+    guide: >-
+      Use the bank essay. Describe what the system does and how, step by step. Never name an AI
+      coding assistant.
+
+  robotics_experience:
+    match: "experience with (real-world )?robot|robotics (project|experience)|previous experience with robots|hands-on .{0,30}(robot|hardware)"
+    employer: false
+    guide: >-
+      If the bank essay shows no work on a physical robot, say so in the first sentence. Then give the
+      closest real work from the bank essay (real-time perception, hardware tuning). Never imply
+      robot experience.
+
+  accomplishment:
+    match: "most impressive|proud(est)? (of|moments?)|accomplish|achievement|exceptional (work|ability)|something (cool|interesting) you (built|made)|best work"
+    employer: false
+    guide: >-
+      Use the bank essay. Say what was built or done, how, and what it does now. Keep its numbers
+      exactly as written. If the question asks for two or three, use that many bank essays, one
+      short paragraph each.
+
+  built_something:
+    match: "(tell|describe).{0,30}(something|a project|what) you('ve| have)? (built|made|created|shipped)|personal project|side project"
+    employer: false
+    guide: >-
+      Use the bank essay. What it is, who it is for, how it works, what the applicant wrote.
+
+  own_initiative:
+    match: "own initiative|outside of required|self-directed|on your own time|not (part of|required for) (school|class|work)"
+    employer: false
+    guide: >-
+      Use the bank essay. Say that it is the applicant's own project, then what it does and how.
+
+  relevant_experience:
+    match: "relevant (work|experience|project)|experience (you have )?(that is )?relevant|detail the experience|describe your (previous |prior )?experience|what experience"
+    employer: true
+    guide: >-
+      Pick the duty in the POSTING closest to the bank essay and describe that work. Two to five
+      sentences. If the posting asks for something the applicant has not done, do not claim it.
+
+  challenge:
+    match: "challenge|hardest|difficult (problem|project|situation)|obstacle|worked the hardest"
+    employer: false
+    guide: >-
+      Use the bank essay: the problem, what made it hard in concrete terms, what the applicant did.
+
+  owner_only:
+    match: "not (reflected )?on your (resume|linkedin)|can.?t find on your resume|about yourself|fun fact|hobbies|outside of work|personal (life|story)|what skill .{0,30}(gain|learn|develop|leave with)|by the end of this internship"
+    owner: true
+    guide: >-
+      Only the applicant can answer this. Use about.facts if it answers the question; otherwise
+      reply NEED_OWNER.

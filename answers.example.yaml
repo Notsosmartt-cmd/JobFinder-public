@@ -1,0 +1,186 @@
+# Answer profile for application forms - the EXAMPLE copy.
+#
+# The real file is answers.local.yaml (git-ignored, like mail.local.yaml):
+# it holds demographic answers, so it never goes into the repository. The
+# Answers tab in the dashboard edits it; you can also edit it by hand.
+# Put your own answers THERE, not here: this file is committed, and any value
+# set here becomes the default for a key missing from the local file.
+#
+# Any value left as null means "the bot stops and asks me". Nothing is ever
+# guessed - in particular the eeo block is only ever what you set here.
+# Quote yes/no words ("no", "yes"): bare YAML reads them as true/false.
+
+identity:
+  first_name: null
+  last_name: null
+  preferred_name: null
+  email: null
+  phone: null              # many forms require one even though the resume has none
+  location: null           # e.g. "Columbus, OH"
+  hometown: null           # e.g. "Columbus, OH": for "where is your hometown / where are you from"
+  street_address: null     # for forms with separate address boxes
+  city: null               # null = the part of location before the comma
+  county: null             # for address forms that ask; null = the city (right for an independent city such as Baltimore)
+  zip: null
+  state: null              # e.g. "Ohio"
+  country: null            # e.g. "United States"
+  linkedin: null
+  github: null
+  website: null
+  name_pronunciation: null # e.g. "AL-iks"; optional boxes are skipped while null
+
+education:
+  school: null
+  degree: null             # e.g. "Bachelor of Science"
+  major: null
+  start: null              # YYYY-MM you started this degree; education "start date" boxes use it
+  graduation: null         # YYYY-MM, e.g. 2027-05
+  gpa: null                # cumulative, a string, e.g. "3.5"
+  gpa_major: null          # GPA in the major; "major GPA" questions use only this
+  highest_completed: null  # high_school | some_college | associate | bachelor | master | doctorate (completed, not in progress)
+  certifications: null     # list as on the resume, e.g. ["CompTIA Security+"]; [] for none ("select None" lists)
+  high_school: null        # its name, for "High School Name" boxes
+  high_school_graduation: null   # YYYY-MM or a year, for "when did you graduate from high school" lists
+  graduation_day: null     # 1-31: the day of graduation, for forms with Day / Month / Year lists
+  test_scores: null        # false: you have no SAT, ACT or GRE score to report
+  further_education: null  # no / considering / committed: "further education immediately after your current studies?"
+
+work_eligibility:
+  us_citizen: null         # true / false
+  authorized_us: null      # legally authorized to work in the US
+  needs_sponsorship: null  # now or in the future
+  clearance_active: null   # holds an active clearance today
+  clearance_eligible: null # able to obtain one
+  other_citizenship: null  # "none", or the other country; export-control questions need it
+  age_18_plus: null
+
+preferences:
+  relocate: null           # true / false
+  needs_relocation_assistance: null  # true / false: "Do you require relocation assistance?"
+  ready_for_assessment: null   # true / false: "our timed technical test is sent right after you apply; are you ready?"
+  future_consideration: null   # true / false: "consider me for other jobs" and "keep my data to tell me of roles"; mailing lists and texts are still declined
+  onsite: null             # willing to work in an office some days a week
+  remote_ok: null          # true / false: fully remote work is fine
+  work_arrangement: null   # onsite | hybrid | remote: "What types of schedules are you willing to work?" when only one
+                           # can be picked; null = hybrid when onsite and remote_ok are both true
+  full_time_ok: null       # true / false: can work 40 hours a week, Monday to Friday
+  travel_percent: null     # the most travel you accept, 0-100
+  start_date: null         # free text, e.g. "June 2027"
+  always_available: null   # true / false: every yes/no "are you available / can you start / can you commit" question
+                           # is answered Yes, whatever date or hours it names; lists of months or terms still take start_date
+  salary: null             # free text; null = asked on every form; "auto" = the posting's range, else a banked range (jobfinder/pay.py)
+  salary_sd: null          # with "auto": standard deviations above the center to ask for; null = 0.5, 0 = midpoint, -1 = low side
+  years_experience: null   # a number, e.g. 0 (internships and research only)
+  notice_period: null
+  current_company: null
+  current_title: null
+  preferred_language: null # the programming language you prefer, e.g. "Python"; "preferred coding language" questions get it
+  outstanding_offers: null # true / false: you hold an offer or a deadline from another employer. false = every form is told No
+
+history:
+  worked_at: null          # employers you have actually worked for ([] for none); "worked here before?" is Yes only for these
+  relatives_employed: null
+  criminal_record: null    # true / false; asked on every form while null
+  government_employee: null
+  may_contact_employer: null  # true / false: "May we contact your current employer?"
+  clearance_denied: null   # true / false: ever had a clearance denied, revoked or suspended
+  clearance_ever_held: null  # true / false: ever held a security clearance ("what level have you held?")
+  applied_at: null         # employers applied to before JobFinder ([] for none); JobFinder adds its own
+  interviewed_at: null     # employers interviewed with ([] for none)
+  license_action: null     # true / false: ever had a professional licence or certification revoked, suspended or restricted
+  non_compete: null        # true / false: bound by a non-compete, non-solicit, garden leave or notice agreement
+  outside_business_activities: null  # true / false: a business you own or run, a board seat, consulting or other outside work (conflict-of-interest questions)
+  has_passport: null       # true / false: a valid passport
+  has_references: null     # true / false: a list of professional references to upload. false: an upload "if available" gets a note saying there are none; a required one makes the posting ineligible
+  has_recommendation_letters: null  # true / false: a letter of recommendation to upload (false: as has_references)
+  drivers_license: null    # true / false: a valid driver's licence
+  reliable_transportation: null  # true / false: "Do you have reliable transportation to and from work?"
+  interviewing_elsewhere: null   # true / false: interviews in progress or in late stages at other employers
+  return_offer: null       # true / false: a return offer from your last internship
+  employment: null         # jobs and internships, most recent first; forms with a job-history block and "current or most recent employer" use the first.
+                           # On the command line: answers set history.employment "Company | Title | 2026-05 | 2026-08; Next | Title | 2025-06 | 2025-08"
+                           # In this file, a list: [{company: ..., title: ..., start: YYYY-MM, end: YYYY-MM}]
+
+# Self-identification. Each takes one of the listed values, "decline", or null.
+eeo:
+  gender: null             # male | female | nonbinary | decline
+  hispanic_latino: null    # yes | no | decline
+  race: null               # white | black | asian | native_american | pacific_islander | hispanic | two_or_more | decline
+  veteran: null            # not_protected | protected | decline
+  military_spouse: null    # true | false: "Are you a military spouse?" (not the veteran question)
+  disability: null         # no | yes | decline
+  pronouns: null           # free text, or decline
+  sexual_orientation: null # free text, or decline
+  transgender: null        # yes | no | decline
+
+# Agreements on the form itself. null = asked every time; "acknowledge" = the
+# bot ticks the box. Arbitration agreements give up the right to sue in court,
+# so they default to asking.
+acknowledgements:
+  privacy_notice: null
+  certify_accurate: null   # "acknowledge" = also sign and tick plain "I have read" and "this is accurate" statements
+  arbitration: null
+  background_check: null   # consent to a pre-hire background check; "can you pass one?" also needs history.criminal_record
+  interview_recording: null    # true / false: consent to recorded interviews and AI notetakers
+  ai_evaluation_consent: null  # true / false: consent to AI review of the application
+  ai_policy: null          # "acknowledge" = tick employer AI-use policies, only on forms with no model-written answer
+  sms_opt_in: null         # true = say Yes to a REQUIRED "receive recruiting text messages?"; false or null = No (optional ones are always left unticked)
+# Human-or-bot questions and text aimed at AI always go to the owner.
+
+# Told to the local model with the resume when it answers a question the bank
+# cannot (jobfinder/drafts.py facts()). Plain sentences, true as written.
+about:
+  uses_microsoft_office: null   # true: you use Microsoft Office / Microsoft 365; lists asking which systems you have used take that row
+  uses_ai_tools: null      # true / false: you use AI tools in your work; "experience using AI tools" questions
+  languages: null          # languages you are fluent in besides English; [] (or "none") for only English
+  facts: null              # more about you the model may use, e.g. ["Built two PCs", "Tutored calculus for a year"]; ";" between them on the command line
+  never: null              # things the model must never claim, e.g. ["No professional Java experience"]
+  awards: null             # awards, honors and scholarships, e.g. ["Dean's List, Fall 2025"]; null or [] = "None" (nothing is claimed)
+
+# "How did you hear about this job?" - null uses where JobFinder found the
+# posting (the company's careers site, LinkedIn, a GitHub list).
+hear_about_default: null
+
+# The application filler (python -m jobfinder apply).
+filler:
+  greenhouse_autofill_button: null  # true = click "Autofill my application"; MyGreenhouse's agreement forbids automated use
+  cover_letter: null       # always | required | never: attach a cover letter made for the posting (cover_letters/presets.yaml); null = required
+  cover_letter_format: null   # pdf | docx: the file uploaded; null = pdf (through Word), .docx when Word cannot make one
+  transcript_file: null    # full path to a transcript PDF; "upload your transcript" fields get it. null = those are left for you
+  no_ai_requests: null     # answer | owner: a question that says "please don't use AI". answer = the local model answers anyway, with the note taken out of what it sees; owner (or null) = left for you. Text aimed at AI and bot tests are always yours; so is an attestation that no AI was used.
+  event_waits: null        # false = the fixed waits after typing into a list or when a pick did not take (filler/waits.py); null = event-driven
+  box_no_list_exit: null   # true = a box that shows no list 300 ms after typing keeps what was typed at once; null = off until a walk shows it
+
+# Answer bank storage, version 2 (jobfinder/bankdb.py). null = the
+# layer's default (on, except focused_prompts). `python -m jobfinder storage rollback` turns them all off at once.
+storage:
+  facts: null               # true / false: "experience with X" answered from factbase.yaml (default on)
+  routing: null             # true / false: a question no rule names takes the topic of its nearest examples by meaning (default on)
+  review_before_reuse: null # true / false: a model's kept pick is not reused until the after-run review (default on)
+  focused_prompts: null     # true / false: the last resort is told only the facts that bear on the question (default off)
+
+# Posting snapshots for offline replay (filler/capture.py, snapstore.py, replay.py). Every walk and real run
+# records each posting (its pages, scripts, server answers and Submit) into logs/replays, compressed with xz, with no
+# size cap. Passwords, codes and login cookies are never kept. `python -m jobfinder snapshot list|replay ...`.
+snapshots:
+  capture: null             # true / false: record postings during walks and runs (default on)
+  mhtml: null               # true / false: also keep a one-file MHTML copy of each form page (default on)
+  recorder: null            # true: record each batch worker's network on a recorder thread of its own (filler/recorder.py); null = inline
+
+# Candidate accounts the filler signs in to or creates. Passwords are never
+# written here: they live in Windows Credential Manager, set once with
+#   python -m jobfinder accounts password --shared workday
+accounts:
+  workday_login: null      # the email every Workday account uses; null = identity.email
+  shared_password_sites: [workday]   # sites where every account uses the one password in "jobfinder:<site>:shared";
+                                     # add "all" to register on every other careers site with the Workday shared entry too
+
+# Reviewed answers: questions no setting above covers, kept as patterns so the model is not asked
+# (jobfinder/answers.py known_answer). Each entry: id, ask (a pattern the question must match), optional not,
+# options (a pattern an option must match), company; then answer (text, Yes/No or {section.key}) or choose (option
+# patterns, in order), with why and topic. Example:
+#   - id: finance-licences
+#     ask: 'FINRA|\bSeries\s?\d+\b|\bSIE\b'
+#     answer: 'No'
+#     why: 'You hold no finance licence.'
+known: []

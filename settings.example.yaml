@@ -1,0 +1,39 @@
+# Who the search is for. Copy this file to settings.local.yaml and edit the copy; it is git-ignored.
+# Answers to application questions go in answers.local.yaml (see answers.example.yaml).
+
+target:
+  # YYYY-MM. Decides which class years, graduation windows and internship terms are knocked out.
+  graduation: "2027-05"
+
+# Your home area. Postings there get their own tab, a small boost, and keep their score as they age.
+# Leave `cities` empty to turn the whole feature off.
+local_area:
+  name: "Local"          # shown on the tab, e.g. "Greater Columbus"
+  state: null            # two letters, e.g. OH
+  state_name: null       # e.g. Ohio
+  cities: []             # e.g. [Columbus, Dublin, Westerville]
+  regions: []            # names that need no state beside them, e.g. ["greater columbus"]
+
+# Used by the People tab's LinkedIn searches and message drafts. Nothing is ever sent for you.
+outreach:
+  from_name: null        # the name mail drafts are written from
+  school_name: null      # e.g. "Example State University"; null hides the alumni searches
+  school_short: null     # e.g. "ESU"
+  school_slug: null      # the last part of linkedin.com/school/<slug>/
+  intro: "I'm a computer science student"
+  # One true, checkable sentence about you for each kind of role. Empty ones are left out.
+  facts:
+    security: ""
+    ai_ml: ""
+    infra: ""
+    data_eng: ""
+    hardware: ""
+    swe: ""
+
+# File names inside resumes/ and cover_letters/. Each .docx needs a .pdf of the same name beside it: the PDF is uploaded.
+files:
+  resume: Resume.docx                     # the general page
+  resume_security: Resume_Security.docx   # optional; the general page is sent when it is missing
+  resume_ai: Resume_AI.docx               # optional
+  resume_full: Resume_Full.docx           # optional long version; never sent, only read for facts
+  cover_letter: Cover_Letter.docx         # optional; its layout is copied for generated letters
